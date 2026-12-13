@@ -1,34 +1,38 @@
 /*
- * Arranque — sistema visual
- * Idea: energía de "arrancar". Fondos de color llenos, bordes de tinta y sombras duras
- * tipo sticker, botones gorditos que se hunden al tocarlos.
+ * Revendé — sistema visual
+ * Idea: la etiqueta de precio. Tinta negra, papel blanco, tomate de "liquidación",
+ * limón para lo que se festeja y cobalto para la IA. Bordes de tinta y sombras duras, como un sticker.
  */
 export const colors = {
-  paper: '#F4F2FF', // fondo general, lavanda muy clara
+  paper: '#F3F2EE',
   card: '#FFFFFF',
-  ink: '#16123A', // texto y bordes
-  muted: '#6A6690',
-  line: '#DCD8F2',
-  lima: '#C8F53C', // color dominante (héroe)
-  limaDark: '#9BC51D',
-  violeta: '#6B4EFF', // acciones
-  violetaDark: '#4A2FD6',
-  violetaSoft: '#E6E0FF',
-  chicle: '#FF5C9D', // acento
-  chicleSoft: '#FFE0EC',
-  sol: '#FFC83D',
-  solSoft: '#FFF2CC',
-  ok: '#17B26A',
-  okSoft: '#D9F7E8',
+  ink: '#111014',
+  ink2: '#2A2930',
+  muted: '#6E6D76',
+  line: '#E2E1DC',
+  tomate: '#FF4F2B',
+  tomateDark: '#D2380F',
+  tomateSoft: '#FFE3DA',
+  limon: '#E4FF3F',
+  limonDark: '#B5CE12',
+  limonSoft: '#F7FFD0',
+  cobalto: '#3341FF',
+  cobaltoDark: '#1F2AD1',
+  cobaltoSoft: '#E4E6FF',
+  rosa: '#FF8AD0',
+  rosaSoft: '#FFE6F5',
+  ok: '#14B26B',
+  okSoft: '#DAF6E8',
+  sol: '#FFB21F',
+  solSoft: '#FFF0D1',
 };
 
 export const fonts = {
-  display: 'Unbounded_800ExtraBold',
-  displayMid: 'Unbounded_600SemiBold',
-  body: 'Figtree_500Medium',
-  bodyBold: 'Figtree_700Bold',
-  bodyBlack: 'Figtree_800ExtraBold',
+  display: 'ArchivoBlack_400Regular',
+  body: 'Manrope_500Medium',
+  bodyBold: 'Manrope_700Bold',
+  bodyBlack: 'Manrope_800ExtraBold',
 };
 
-export const radius = { sm: 12, md: 18, lg: 28, pill: 999 };
+export const radius = { sm: 12, md: 18, lg: 26, xl: 34, pill: 999 };
 export const space = (n: number) => n * 4;

@@ -1,42 +1,55 @@
 import * as Clipboard from 'expo-clipboard';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Dimensions, Pressable, ScrollView, Share, StyleSheet, TextInput, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Confeti } from '../components/Confeti';
 import { Foto } from '../components/Foto';
-import { TopBar } from '../components/TopBar';
-import { Bar, Button, Field, Icon, Pill, Screen, Sticker, T, tap } from '../components/ui';
-import { pesos, redondear } from '../lib/catalogo';
+import { STATUS } from '../components/Fila';
+import { Button, festejo, Icon, IconBtn, Pill, Rise, Segmented, T, tap, useToast } from '../components/ui';
+import { VistaInstagram, VistaTienda, VistaWhatsApp } from '../components/Vistas';
+import { diasParaVender, pesos, redondear } from '../lib/catalogo';
 import { textoParaCompartir } from '../lib/ia';
 import { useStore } from '../lib/store';
 import { colors, fonts, radius, space } from '../lib/theme';
+
+type Vista = 'ig' | 'tienda' | 'wa';
+const ANCHO = Math.min(Dimensions.get('window').width, 480);
 
 export default function PublicacionScreen() {
   const { id, nueva } = useLocalSearchParams<{ id: string; nueva?: string }>();
   const s = useStore();
   const p = s.publicaciones.find((x) => x.id === id);
-  const [aviso, setAviso] = useState<string | null>(nueva ? '¡Listo! Revisala y compartila.' : null);
+  const toast = useToast();
+  const [vista, setVista] = useState<Vista>('ig');
+  const [editando, setEditando] = useState(false);
+  const [foto, setFoto] = useState(0);
+
+  useEffect(() => {
+    if (nueva) festejo();
+  }, [nueva]);
 
   if (!p)
     return (
-      <Screen edges={['top', 'bottom', 'left', 'right']}>
-        <TopBar />
-        <T v="body">No encontramos esta publicación.</T>
-      </Screen>
+      <SafeAreaView style={{ flex: 1, padding: space(5) }}>
+        <IconBtn icon="arrow-back" label="Volver" onPress={() => router.replace('/')} />
+        <T v="body" style={{ marginTop: space(5) }}>No encontramos esta publicación.</T>
+      </SafeAreaView>
     );
 
   const set = (c: Partial<typeof p>) => s.actualizar(p.id, c);
-  const avisar = (t: string) => {
-    setAviso(t);
-    setTimeout(() => setAviso(null), 2500);
-  };
   const texto = textoParaCompartir(p, s.plan === 'gratis');
-  const rango = p.precioMax - p.precioMin || 1;
-  const pos = ((p.precio - p.precioMin) / rango) * 100;
+  const rango = Math.max(1, p.precioMax - p.precioMin);
+  const pos = Math.max(0, Math.min(1, (p.precio - p.precioMin) / rango));
+  const dias = diasParaVender(pos);
+  const zona = pos < 0.34 ? 'Precio para vender rápido' : pos < 0.67 ? 'Precio justo' : 'Precio con paciencia';
   const paso = p.precio >= 50000 ? 1000 : 500;
+  const fotos = p.fotos.length ? p.fotos : [''];
+  const status = STATUS[p.status];
 
   const copiar = async () => {
     await Clipboard.setStringAsync(texto);
-    avisar('Copiado. Pegalo en Instagram, WhatsApp o Marketplace.');
+    toast.show('Copiado. Pegalo donde quieras.');
   };
   const compartir = async () => {
     try {
@@ -48,115 +61,184 @@ export default function PublicacionScreen() {
   };
 
   return (
-    <Screen edges={['top', 'bottom', 'left', 'right']}>
-      <TopBar title="Tu publicación" />
-
-      {aviso ? (
-        <View style={st.aviso}>
-          <Icon name="checkmark-circle" size={20} color={colors.ink} />
-          <T v="strong" style={{ flex: 1, fontSize: 14.5 }}>{aviso}</T>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.paper }} edges={['top', 'left', 'right', 'bottom']}>
+      <ScrollView contentContainerStyle={{ paddingBottom: space(8) }} showsVerticalScrollIndicator={false}>
+        {/* Fotos */}
+        <View>
+          <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} onScroll={(e) => setFoto(Math.round(e.nativeEvent.contentOffset.x / ANCHO))} scrollEventThrottle={32}>
+            {fotos.map((u, i) => (
+              <View key={i} style={{ width: ANCHO, padding: space(4), paddingBottom: 0 }}>
+                <Foto uri={u || undefined} cat={p.categoria} size={ANCHO - space(8)} h={330} radius={radius.xl} />
+              </View>
+            ))}
+          </ScrollView>
+          <View style={st.fotoTop}>
+            <IconBtn icon="arrow-back" label="Volver" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+            <Pill text={status.text} bg={status.bg} fg={status.fg} />
+          </View>
+          {fotos.length > 1 ? (
+            <View style={st.dots}>
+              {fotos.map((_, i) => <View key={i} style={[st.dot, i === foto && { width: 20, backgroundColor: colors.ink }]} />)}
+            </View>
+          ) : null}
         </View>
-      ) : null}
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space(3), marginBottom: space(5) }}>
-        {(p.fotos.length ? p.fotos : ['']).map((u, i) => (
-          <Foto key={i} uri={u || undefined} cat={p.categoria} size={p.fotos.length > 1 ? 180 : 230} radius={radius.lg} />
-        ))}
+        <View style={{ paddingHorizontal: space(5) }}>
+          {nueva ? (
+            <Rise>
+              <View style={st.lista}>
+                <Icon name="sparkles" size={18} color={colors.ink} />
+                <T v="strong" style={{ flex: 1 }}>¡Lista para vender! La armó la IA, revisala.</T>
+              </View>
+            </Rise>
+          ) : null}
+
+          {/* Título */}
+          <Rise delay={60}>
+            {editando ? (
+              <TextInput value={p.titulo} onChangeText={(t) => set({ titulo: t })} maxLength={60} style={st.tituloInput} autoFocus multiline />
+            ) : (
+              <T v="title" style={{ marginTop: space(4) }}>{p.titulo}</T>
+            )}
+            <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap', marginTop: space(2) }}>
+              {[p.estado, p.talle && `Talle ${p.talle}`, p.marca, p.color].filter(Boolean).map((x) => (
+                <Pill key={String(x)} text={String(x)} bg="#fff" fg={colors.ink} />
+              ))}
+            </View>
+          </Rise>
+
+          {/* Precio */}
+          <Rise delay={120}>
+            <View style={st.precio}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <T v="strong" color="#B9B8C0">Precio sugerido</T>
+                <Pill text={`vendés en ~${dias} ${dias === 1 ? 'día' : 'días'}`} icon="time" bg={colors.limon} fg={colors.ink} />
+              </View>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginVertical: space(4) }}>
+                <IconBtn icon="remove" label="Bajar precio" onPress={() => set({ precio: Math.max(500, redondear(p.precio - paso)) })} bg={colors.ink2} fg="#fff" border={false} size={46} />
+                <T v="display" color={colors.limon} style={{ fontSize: 40, lineHeight: 46 }}>{pesos(p.precio)}</T>
+                <IconBtn icon="add" label="Subir precio" onPress={() => set({ precio: redondear(p.precio + paso) })} bg={colors.ink2} fg="#fff" border={false} size={46} />
+              </View>
+              <View style={st.zonas}>
+                <View style={[st.zona, { backgroundColor: colors.ok }]} />
+                <View style={[st.zona, { backgroundColor: colors.sol }]} />
+                <View style={[st.zona, { backgroundColor: colors.tomate }]} />
+                <View style={[st.marcador, { left: `${pos * 100}%` }]} />
+              </View>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}>
+                <T v="tiny" color="#B9B8C0">{pesos(p.precioMin)}</T>
+                <T v="tiny" color="#fff">{zona}</T>
+                <T v="tiny" color="#B9B8C0">{pesos(p.precioMax)}</T>
+              </View>
+            </View>
+          </Rise>
+
+          {/* Vista previa */}
+          <T v="h" style={{ marginTop: space(6), marginBottom: space(3) }}>Así se va a ver</T>
+          <Segmented<Vista>
+            options={[
+              { key: 'ig', label: 'Instagram', icon: 'logo-instagram' },
+              { key: 'tienda', label: 'Tienda', icon: 'storefront' },
+              { key: 'wa', label: 'WhatsApp', icon: 'logo-whatsapp' },
+            ]}
+            value={vista}
+            onChange={setVista}
+          />
+          <View style={{ marginTop: space(3) }}>
+            {vista === 'ig' ? <VistaInstagram p={p} nombre={s.nombre} texto={p.descripcion} /> : vista === 'tienda' ? <VistaTienda p={p} /> : <VistaWhatsApp p={p} texto={texto} />}
+          </View>
+
+          {/* Texto */}
+          <View style={st.secHead}>
+            <T v="h">Descripción</T>
+            <Pressable onPress={() => { tap(); setEditando(!editando); }} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <Icon name={editando ? 'checkmark' : 'create-outline'} size={18} color={colors.cobalto} />
+              <T v="strong" color={colors.cobalto}>{editando ? 'Listo' : 'Editar'}</T>
+            </Pressable>
+          </View>
+          {editando ? (
+            <TextInput value={p.descripcion} onChangeText={(t) => set({ descripcion: t })} multiline style={st.desc} />
+          ) : (
+            <View style={st.descVer}>
+              <T v="body" style={{ fontSize: 15, lineHeight: 22 }}>{p.descripcion}</T>
+              <T v="body" color={colors.cobalto} style={{ fontSize: 14, marginTop: space(2) }}>{p.hashtags.join(' ')}</T>
+            </View>
+          )}
+
+          {/* Estado de la venta */}
+          <View style={st.secHead}>
+            <T v="h">¿Cómo va la venta?</T>
+          </View>
+          {p.status === 'vendida' ? (
+            <View style={st.vendida}>
+              <Icon name="trophy" size={26} color="#0B7A47" />
+              <View style={{ flex: 1 }}>
+                <T v="h" color="#0B7A47">Vendida por {pesos(p.precio)}</T>
+                <T v="small" color="#0B7A47">Sumada a lo que ganaste este mes.</T>
+              </View>
+            </View>
+          ) : (
+            <View style={{ flexDirection: 'row', gap: space(3) }}>
+              <Button
+                title="¡La vendí!"
+                icon="cash"
+                variant="limon"
+                style={{ flex: 1 }}
+                onPress={() => {
+                  set({ status: 'vendida', vendidaEn: Date.now() });
+                  festejo();
+                  toast.show(`¡Bien ahí! Sumaste ${pesos(p.precio)}.`);
+                }}
+              />
+              {p.status === 'borrador' ? (
+                <Button title="Ya la subí" icon="checkmark" variant="ghost" style={{ flex: 1 }} onPress={() => set({ status: 'publicada' })} />
+              ) : null}
+            </View>
+          )}
+
+          {s.plan === 'gratis' ? (
+            <Pressable onPress={() => { tap(); router.push('/pro'); }} style={st.pro}>
+              <Icon name="flash" size={22} color={colors.limon} />
+              <View style={{ flex: 1 }}>
+                <T v="strong" color="#fff">Sacá “Publicado con Revendé”</T>
+                <T v="small" color="#B9B8C0">Con Pro tus textos salen sin marca.</T>
+              </View>
+              <Icon name="chevron-forward" size={20} color="#fff" />
+            </Pressable>
+          ) : null}
+
+          <Pressable onPress={() => { tap(); s.borrar(p.id); router.replace('/'); }} style={{ alignSelf: 'center', padding: space(5) }}>
+            <T v="strong" color={colors.tomateDark} style={{ fontSize: 14 }}>Borrar publicación</T>
+          </Pressable>
+        </View>
       </ScrollView>
 
-      <Pill text="Armada con IA · podés editar todo" icon="sparkles" />
-      <View style={{ height: space(3) }} />
-
-      {/* Precio */}
-      <Sticker bg={colors.lima} offset={5}>
-        <T v="small" color={colors.ink}>Precio sugerido</T>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginVertical: space(2) }}>
-          <Redondo icon="remove" onPress={() => set({ precio: redondear(p.precio - paso) })} label="Bajar precio" />
-          <T v="display" style={{ fontSize: 36 }}>{pesos(p.precio)}</T>
-          <Redondo icon="add" onPress={() => set({ precio: redondear(p.precio + paso) })} label="Subir precio" />
-        </View>
-        <Bar value={pos} color={colors.ink} track="rgba(22,18,58,0.15)" height={10} />
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 }}>
-          <T v="small" color={colors.ink}>Se vende rápido {pesos(p.precioMin)}</T>
-          <T v="small" color={colors.ink}>{pesos(p.precioMax)} Paciencia</T>
-        </View>
-      </Sticker>
-
-      <Field label="Título" value={p.titulo} onChangeText={(t) => set({ titulo: t })} maxLength={60} />
-      <Field label="Descripción" value={p.descripcion} onChangeText={(t) => set({ descripcion: t })} multiline />
-      <View style={st.tags}>
-        {p.hashtags.map((h) => (
-          <Pill key={h} text={h} bg={colors.card} fg={colors.violetaDark} />
-        ))}
+      {/* Barra de acciones */}
+      <View style={st.acciones}>
+        <IconBtn icon="copy-outline" label="Copiar texto" onPress={copiar} size={56} />
+        <Button title="Compartir" icon="share-social" onPress={compartir} style={{ flex: 1, marginTop: 0 }} />
       </View>
 
-      {/* Acciones */}
-      <Button title="Compartir (Instagram, WhatsApp…)" icon="share-social" onPress={compartir} />
-      <Button title="Copiar texto" icon="copy" variant="ghost" onPress={copiar} />
-      <Button
-        title="Publicar en Mercado Libre"
-        icon="storefront"
-        variant="ghost"
-        onPress={() => avisar('Muy pronto: publicar en Mercado Libre con un toque.')}
-      />
-
-      <View style={st.estado}>
-        <T v="h" style={{ marginBottom: space(2) }}>¿Cómo va?</T>
-        {p.status !== 'vendida' ? (
-          <Button
-            title="¡La vendí!"
-            icon="cash"
-            variant="chicle"
-            onPress={() => {
-              set({ status: 'vendida', vendidaEn: Date.now() });
-              avisar(`¡Bien ahí! Sumaste ${pesos(p.precio)}.`);
-            }}
-          />
-        ) : (
-          <View style={st.vendida}>
-            <Icon name="trophy" size={22} color="#0B7A47" />
-            <T v="strong" color="#0B7A47">Vendida por {pesos(p.precio)}</T>
-          </View>
-        )}
-        <Pressable
-          onPress={() => {
-            tap();
-            s.borrar(p.id);
-            router.replace('/');
-          }}
-          style={{ alignSelf: 'center', padding: space(4) }}
-        >
-          <T v="small" color={colors.chicle} style={{ fontFamily: fonts.bodyBold }}>Borrar publicación</T>
-        </Pressable>
-      </View>
-
-      {s.plan === 'gratis' ? (
-        <Sticker bg={colors.ink} shadow={colors.violeta} onPress={() => router.push('/pro')}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(3) }}>
-            <Icon name="flash" size={24} color={colors.lima} />
-            <View style={{ flex: 1 }}>
-              <T v="strong" color="#fff">Sacá la marca “Publicado con Revendé”</T>
-              <T v="small" color="#B9B5DA">Con Pro: publicaciones ilimitadas y sin marca.</T>
-            </View>
-          </View>
-        </Sticker>
-      ) : null}
-    </Screen>
-  );
-}
-
-function Redondo({ icon, onPress, label }: { icon: 'add' | 'remove'; onPress: () => void; label: string }) {
-  return (
-    <Pressable onPress={() => { tap(); onPress(); }} style={st.redondo} accessibilityLabel={label} hitSlop={6}>
-      <Icon name={icon} size={24} color={colors.lima} />
-    </Pressable>
+      {nueva ? <Confeti /> : null}
+      {toast.node}
+    </SafeAreaView>
   );
 }
 
 const st = StyleSheet.create({
-  aviso: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.lima, borderWidth: 2, borderColor: colors.ink, borderRadius: radius.md, padding: space(3), marginBottom: space(4) },
-  redondo: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: -space(2), marginBottom: space(3) },
-  estado: { marginTop: space(6), marginBottom: space(4), padding: space(4), borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.line },
-  vendida: { flexDirection: 'row', alignItems: 'center', gap: 8, justifyContent: 'center', backgroundColor: colors.okSoft, borderRadius: radius.md, padding: space(4) },
+  fotoTop: { position: 'absolute', top: space(7), left: space(7), right: space(7), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  dots: { flexDirection: 'row', gap: 5, alignSelf: 'center', marginTop: space(3) },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#C9C8C2' },
+  lista: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.limon, borderWidth: 2, borderColor: colors.ink, borderRadius: radius.md, padding: space(3), marginTop: space(4) },
+  tituloInput: { marginTop: space(4), fontFamily: fonts.display, fontSize: 23, lineHeight: 27, color: colors.ink, borderBottomWidth: 2, borderBottomColor: colors.cobalto, paddingBottom: 6 },
+  precio: { backgroundColor: colors.ink, borderRadius: radius.lg, padding: space(5), marginTop: space(5) },
+  zonas: { flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'visible', gap: 3 },
+  zona: { flex: 1, borderRadius: 5 },
+  marcador: { position: 'absolute', top: -7, marginLeft: -12, width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff', borderWidth: 4, borderColor: colors.ink },
+  secHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: space(7), marginBottom: space(3) },
+  desc: { backgroundColor: '#fff', borderWidth: 2, borderColor: colors.cobalto, borderRadius: radius.md, padding: space(4), minHeight: 180, textAlignVertical: 'top', fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: colors.ink },
+  descVer: { backgroundColor: '#fff', borderRadius: radius.md, padding: space(4), borderWidth: 2, borderColor: colors.line },
+  vendida: { flexDirection: 'row', alignItems: 'center', gap: space(3), backgroundColor: colors.okSoft, borderRadius: radius.md, padding: space(4), borderWidth: 2, borderColor: colors.ok },
+  pro: { flexDirection: 'row', alignItems: 'center', gap: space(3), backgroundColor: colors.ink, borderRadius: radius.md, padding: space(4), marginTop: space(6) },
+  acciones: { flexDirection: 'row', gap: space(3), alignItems: 'center', paddingHorizontal: space(5), paddingTop: space(3), paddingBottom: space(3), backgroundColor: '#fff', borderTopWidth: 2, borderTopColor: colors.ink },
 });

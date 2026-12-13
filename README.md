@@ -4,12 +4,17 @@ App para vender ropa y cosas usadas en Argentina. Sacás una foto, elegís qué 
 y la IA te arma la publicación: título, descripción, hashtags y precio sugerido. Después la compartís
 en Instagram, WhatsApp o Marketplace con un toque.
 
-## Qué hay en esta versión (v0.1, prototipo)
-- **Inicio**: tus publicaciones, cuántas tenés en venta, vendidas y cuánta plata hiciste.
-- **Nueva publicación**: hasta 4 fotos (cámara o galería), tipo, estado, marca, talle y color.
-- **Tu publicación**: precio sugerido con rango ("se vende rápido" ↔ "paciencia"), título y descripción editables, copiar, compartir, marcar como vendida.
-- **Plan gratis**: 5 publicaciones por mes, con la marca "Publicado con Revendé" al final del texto.
-- **Pro**: pantalla de suscripción. En esta versión es de prueba: no cobra nada.
+## Qué hay en esta versión (v0.2)
+- **Identidad propia**: logo de etiqueta de precio, ícono de la app, splash, colores tomate/limón/cobalto y tipografías Archivo Black + Manrope.
+- **Bienvenida**: 3 pantallas ilustradas, tu nombre y tu meta de plata por mes.
+- **Inicio**: cuánto ganaste en el mes contra tu meta, lo que más se vende (datos de ejemplo) y lo que tenés en venta.
+- **Vender (botón de la cámara)**: cámara dentro de la app con marco guía y consejos, hasta 4 fotos o galería.
+- **Preguntas de a una**: qué es, estado, marca, talle y color, con un toque cada una.
+- **La IA arma todo**: animación de escaneo y la publicación lista con papelitos.
+- **Tu publicación**: precio sugerido con zonas (rápido / justo / paciencia) y días estimados para vender, vista previa de cómo queda en Instagram, en una tienda tipo Mercado Libre y en WhatsApp, texto editable, compartir, copiar y "¡La vendí!".
+- **Mis ventas**: total ganado, promedio, gráfico de las últimas 6 semanas y filtros.
+- **Perfil**: plan, invitar amigos con código (1 mes de Pro), meta del mes y ajustes.
+- **Pro**: comparación gratis vs Pro y planes. En esta versión es de prueba: no cobra nada.
 
 ## Cómo probarla en el celular
 1. Instalá **Expo Go** en el celular (Play Store o App Store).
@@ -26,7 +31,7 @@ en Instagram, WhatsApp o Marketplace con un toque.
   Después se pone la dirección de la función en `EXPO_PUBLIC_IA_URL` (archivo `.env`) y la app la usa sola.
 
 ## Dónde está cada cosa
-- `src/app/` — una pantalla por archivo (`index`, `nueva`, `publicacion`, `pro`).
+- `src/app/` — una pantalla por archivo. Las pestañas están en `src/app/(tabs)/` (inicio, ventas, perfil); el flujo de vender es `camara` → `preguntas` → `armando` → `publicacion`.
 - `src/lib/theme.ts` — colores y tipografías. Cambiás un color ahí y cambia en toda la app.
 - `src/components/ui.tsx` — botones, tarjetas y demás piezas.
 - `src/lib/store.tsx` — guarda todo en el celular y cuenta las publicaciones gratis del mes.
@@ -35,4 +40,3 @@ en Instagram, WhatsApp o Marketplace con un toque.
 1. Supabase + clave de Claude para la IA real.
 2. Publicar en Mercado Libre con un toque (cuenta de desarrollador de Mercado Libre).
 3. Cobro real del plan Pro con RevenueCat (App Store y Google Play).
-4. Ícono y pantalla de inicio propios de Revendé.

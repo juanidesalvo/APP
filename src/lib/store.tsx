@@ -12,12 +12,14 @@ type Store = AppState & {
   borrar: (id: string) => void;
   activarPro: () => void;
   volverAGratis: () => void;
+  setPerfil: (c: Partial<Pick<AppState, 'nombre' | 'bienvenida' | 'meta'>>) => void;
+  resetAll: () => void;
   usadasEsteMes: number;
   quedanGratis: number;
   puedeCrear: boolean;
 };
 
-const initial: AppState = { publicaciones: [], plan: 'gratis', uso: {} };
+const initial: AppState = { publicaciones: [], plan: 'gratis', uso: {}, nombre: '', bienvenida: false, meta: 150000 };
 const Ctx = createContext<Store | null>(null);
 
 export const mesActual = () => {
@@ -65,6 +67,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     borrar: (id) => update((s) => ({ ...s, publicaciones: s.publicaciones.filter((p) => p.id !== id) })),
     activarPro: () => update((s) => ({ ...s, plan: 'pro' })),
     volverAGratis: () => update((s) => ({ ...s, plan: 'gratis' })),
+    setPerfil: (c) => update((s) => ({ ...s, ...c })),
+    resetAll: () => update(() => initial),
   };
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

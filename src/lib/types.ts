@@ -37,4 +37,7 @@ export type AppState = {
   plan: Plan;
   /** Cuántas publicaciones armó con IA en cada mes ("2027-01": 3). */
   uso: Record<string, number>;
+  nombre: string;
+  bienvenida: boolean; // ya vio la bienvenida
+  meta: number; // meta de plata por mes
 };

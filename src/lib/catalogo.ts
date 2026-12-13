@@ -22,7 +22,33 @@ export const ESTADOS: { label: Estado; icon: IconName; factor: number; frase: st
 
 export const TALLES_ROPA = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Único'];
 export const TALLES_CALZADO = ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45'];
-export const COLORES = ['Negro', 'Blanco', 'Gris', 'Azul', 'Rojo', 'Verde', 'Beige', 'Rosa', 'Multicolor'];
+export const COLORES: { label: string; hex: string }[] = [
+  { label: 'Negro', hex: '#151515' },
+  { label: 'Blanco', hex: '#FFFFFF' },
+  { label: 'Gris', hex: '#9A9AA0' },
+  { label: 'Azul', hex: '#2747C9' },
+  { label: 'Celeste', hex: '#8EC9F2' },
+  { label: 'Rojo', hex: '#E0302B' },
+  { label: 'Verde', hex: '#2E8B57' },
+  { label: 'Beige', hex: '#D9C3A0' },
+  { label: 'Marrón', hex: '#7A4E2D' },
+  { label: 'Rosa', hex: '#F59AC4' },
+  { label: 'Amarillo', hex: '#F6CF2B' },
+  { label: 'Multicolor', hex: 'multi' },
+];
+
+/** Ideas para la pantalla de inicio. Datos de ejemplo, no de mercado. */
+export const IDEAS: { cat: string; titulo: string; dias: number; desde: number; bg: string }[] = [
+  { cat: 'Zapatillas', titulo: 'Zapatillas de marca', dias: 4, desde: 45000, bg: '#E4FF3F' },
+  { cat: 'Buzo / Campera', titulo: 'Camperas de invierno', dias: 6, desde: 30000, bg: '#FFE3DA' },
+  { cat: 'Jean / Pantalón', titulo: 'Jeans Levi\'s', dias: 5, desde: 35000, bg: '#E4E6FF' },
+  { cat: 'Cartera / Mochila', titulo: 'Carteras y mochilas', dias: 7, desde: 20000, bg: '#FFE6F5' },
+];
+
+/** Días estimados para vender según dónde cae el precio dentro del rango (0 = barato, 1 = caro). */
+export function diasParaVender(pos: number) {
+  return Math.max(1, Math.round(2 + pos * 12));
+}
 
 const PREMIUM = ['nike', 'adidas', 'the north face', "levi's", 'levis', 'vans', 'converse', 'new balance', 'puma', 'tommy hilfiger', 'lacoste', 'rapsodia', 'kosiuko', 'wanama', 'prüne', 'prune', 'jazmín chebar', 'jazmin chebar', 'ver', 'complot', 'akiabara', 'mishka', 'paula cahen d\'anvers', 'calvin klein', 'ralph lauren', 'columbia'];
 const MEDIAS = ['zara', 'h&m', 'mango', 'bershka', 'pull&bear', 'stradivarius', 'uniqlo', 'topper', 'reebok', 'fila', 'kappa', 'gap', 'forever 21'];
