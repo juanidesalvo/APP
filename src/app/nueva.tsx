@@ -1,6 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Foto } from '../components/Foto';
@@ -133,8 +133,8 @@ const PASOS = ['Mirando la foto…', 'Buscando precios parecidos…', 'Escribien
 
 function Pensando({ foto, cat }: { foto?: string; cat?: string }) {
   const [i, setI] = useState(0);
-  const giro = useRef(new Animated.Value(0)).current;
-  const pulso = useRef(new Animated.Value(0)).current;
+  const [giro] = useState(() => new Animated.Value(0));
+  const [pulso] = useState(() => new Animated.Value(0));
   useEffect(() => {
     const t = setInterval(() => setI((x) => Math.min(x + 1, PASOS.length - 1)), 800);
     Animated.loop(Animated.timing(giro, { toValue: 1, duration: 2400, easing: Easing.linear, useNativeDriver: true })).start();
@@ -145,7 +145,7 @@ function Pensando({ foto, cat }: { foto?: string; cat?: string }) {
       ]),
     ).start();
     return () => clearInterval(t);
-  }, []);
+  }, [giro, pulso]);
   const rotate = giro.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
   const scale = pulso.interpolate({ inputRange: [0, 1], outputRange: [1, 1.06] });
   return (

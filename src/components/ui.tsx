@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
-import { ComponentProps, ReactNode, useEffect, useRef, useState } from 'react';
+import { ComponentProps, ReactNode, useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -279,10 +279,10 @@ export function Pill({ text, bg = colors.violetaSoft, fg = colors.violetaDark, i
 
 /** Barra de progreso animada. */
 export function Bar({ value, color = colors.violeta, track = colors.line, height = 14 }: { value: number; color?: string; track?: string; height?: number }) {
-  const w = useRef(new Animated.Value(0)).current;
+  const [w] = useState(() => new Animated.Value(0));
   useEffect(() => {
     Animated.timing(w, { toValue: Math.max(0, Math.min(100, value)), duration: 600, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
-  }, [value]);
+  }, [value, w]);
   return (
     <View style={{ height, borderRadius: radius.pill, backgroundColor: track, overflow: 'hidden' }}>
       <Animated.View

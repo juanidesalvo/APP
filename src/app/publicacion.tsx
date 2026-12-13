@@ -135,7 +135,7 @@ export default function PublicacionScreen() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(3) }}>
             <Icon name="flash" size={24} color={colors.lima} />
             <View style={{ flex: 1 }}>
-              <T v="strong" color="#fff">Sacá la marca "Publicado con Revendé"</T>
+              <T v="strong" color="#fff">Sacá la marca “Publicado con Revendé”</T>
               <T v="small" color="#B9B5DA">Con Pro: publicaciones ilimitadas y sin marca.</T>
             </View>
           </View>
