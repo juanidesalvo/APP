@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Confeti } from '../components/Confeti';
 import { Foto } from '../components/Foto';
 import { STATUS } from '../components/Fila';
+import { PrecioTag } from '../components/PrecioTag';
 import { Button, festejo, Icon, IconBtn, Pill, Rise, Segmented, T, tap, useToast } from '../components/ui';
 import { VistaInstagram, VistaTienda, VistaWhatsApp } from '../components/Vistas';
 import { diasParaVender, pesos, redondear } from '../lib/catalogo';
@@ -94,44 +95,44 @@ export default function PublicacionScreen() {
           ) : null}
 
           {/* Título */}
-          <Rise delay={60}>
-            {editando ? (
-              <TextInput value={p.titulo} onChangeText={(t) => set({ titulo: t })} maxLength={60} style={st.tituloInput} autoFocus multiline />
-            ) : (
-              <T v="title" style={{ marginTop: space(4) }}>{p.titulo}</T>
-            )}
-            <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap', marginTop: space(2) }}>
-              {[p.estado, p.talle && `Talle ${p.talle}`, p.marca, p.color].filter(Boolean).map((x) => (
-                <Pill key={String(x)} text={String(x)} bg="#fff" fg={colors.ink} />
-              ))}
-            </View>
-          </Rise>
+          {editando ? (
+            <TextInput value={p.titulo} onChangeText={(t) => set({ titulo: t })} maxLength={60} style={st.tituloInput} autoFocus multiline />
+          ) : (
+            <T v="title" style={{ marginTop: space(4) }}>{p.titulo}</T>
+          )}
+          <View style={{ flexDirection: 'row', gap: 6, flexWrap: 'wrap', marginTop: space(2) }}>
+            {[p.estado, p.talle && `Talle ${p.talle}`, p.marca, p.color].filter(Boolean).map((x) => (
+              <Pill key={String(x)} text={String(x)} bg="#fff" fg={colors.ink} />
+            ))}
+          </View>
 
-          {/* Precio */}
-          <Rise delay={120}>
-            <View style={st.precio}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <T v="strong" color="#B9B8C0">Precio sugerido</T>
-                <Pill text={`vendés en ~${dias} ${dias === 1 ? 'día' : 'días'}`} icon="time" bg={colors.limon} fg={colors.ink} />
-              </View>
-              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginVertical: space(4) }}>
-                <IconBtn icon="remove" label="Bajar precio" onPress={() => set({ precio: Math.max(500, redondear(p.precio - paso)) })} bg={colors.ink2} fg="#fff" border={false} size={46} />
-                <T v="display" color={colors.limon} style={{ fontSize: 40, lineHeight: 46 }}>{pesos(p.precio)}</T>
-                <IconBtn icon="add" label="Subir precio" onPress={() => set({ precio: redondear(p.precio + paso) })} bg={colors.ink2} fg="#fff" border={false} size={46} />
-              </View>
-              <View style={st.zonas}>
-                <View style={[st.zona, { backgroundColor: colors.ok }]} />
-                <View style={[st.zona, { backgroundColor: colors.sol }]} />
-                <View style={[st.zona, { backgroundColor: colors.tomate }]} />
-                <View style={[st.marcador, { left: `${pos * 100}%` }]} />
-              </View>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}>
-                <T v="tiny" color="#B9B8C0">{pesos(p.precioMin)}</T>
-                <T v="tiny" color="#fff">{zona}</T>
-                <T v="tiny" color="#B9B8C0">{pesos(p.precioMax)}</T>
-              </View>
+          {/* Precio: la etiqueta colgante */}
+          <View style={st.precio}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+              <T v="strong">Precio sugerido</T>
+              <Pill text={`vendés en ~${dias} ${dias === 1 ? 'día' : 'días'}`} icon="time" bg={colors.limon} fg={colors.ink} />
             </View>
-          </Rise>
+            <View style={{ alignItems: 'center', marginTop: space(5), marginBottom: space(6) }}>
+              <PrecioTag precio={pesos(p.precio)} size="lg" tilt={-4} />
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(3) }}>
+              <IconBtn icon="remove" label="Bajar precio" onPress={() => set({ precio: Math.max(500, redondear(p.precio - paso)) })} size={40} />
+              <View style={{ flex: 1, paddingTop: 16 }}>
+                <View style={st.zonas}>
+                  <View style={[st.zona, { backgroundColor: colors.ok }]} />
+                  <View style={[st.zona, { backgroundColor: colors.sol }]} />
+                  <View style={[st.zona, { backgroundColor: colors.tomate }]} />
+                  <View style={[st.marcador, { left: `${pos * 100}%` }]} />
+                </View>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}>
+                  <T v="tiny">{pesos(p.precioMin)}</T>
+                  <T v="tiny" color={colors.ink}>{zona}</T>
+                  <T v="tiny">{pesos(p.precioMax)}</T>
+                </View>
+              </View>
+              <IconBtn icon="add" label="Subir precio" onPress={() => set({ precio: redondear(p.precio + paso) })} size={40} />
+            </View>
+          </View>
 
           {/* Vista previa */}
           <T v="h" style={{ marginTop: space(6), marginBottom: space(3) }}>Así se va a ver</T>
@@ -171,10 +172,10 @@ export default function PublicacionScreen() {
           </View>
           {p.status === 'vendida' ? (
             <View style={st.vendida}>
-              <Icon name="trophy" size={26} color="#0B7A47" />
+              <Icon name="trophy" size={26} color={colors.okDark} />
               <View style={{ flex: 1 }}>
-                <T v="h" color="#0B7A47">Vendida por {pesos(p.precio)}</T>
-                <T v="small" color="#0B7A47">Sumada a lo que ganaste este mes.</T>
+                <T v="h" color={colors.okDark}>Vendida por {pesos(p.precio)}</T>
+                <T v="small" color={colors.okDark}>Sumada a lo que ganaste este mes.</T>
               </View>
             </View>
           ) : (
@@ -201,7 +202,7 @@ export default function PublicacionScreen() {
               <Icon name="flash" size={22} color={colors.limon} />
               <View style={{ flex: 1 }}>
                 <T v="strong" color="#fff">Sacá “Publicado con Revendé”</T>
-                <T v="small" color="#B9B8C0">Con Pro tus textos salen sin marca.</T>
+                <T v="small" color={colors.onDark}>Con Pro tus textos salen sin marca.</T>
               </View>
               <Icon name="chevron-forward" size={20} color="#fff" />
             </Pressable>
@@ -228,10 +229,10 @@ export default function PublicacionScreen() {
 const st = StyleSheet.create({
   fotoTop: { position: 'absolute', top: space(7), left: space(7), right: space(7), flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   dots: { flexDirection: 'row', gap: 5, alignSelf: 'center', marginTop: space(3) },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#C9C8C2' },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.disabledEdge },
   lista: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.limon, borderWidth: 2, borderColor: colors.ink, borderRadius: radius.md, padding: space(3), marginTop: space(4) },
   tituloInput: { marginTop: space(4), fontFamily: fonts.display, fontSize: 23, lineHeight: 27, color: colors.ink, borderBottomWidth: 2, borderBottomColor: colors.cobalto, paddingBottom: 6 },
-  precio: { backgroundColor: colors.ink, borderRadius: radius.lg, padding: space(5), marginTop: space(5) },
+  precio: { backgroundColor: '#fff', borderRadius: radius.lg, padding: space(5), marginTop: space(5), borderWidth: 2, borderColor: colors.ink },
   zonas: { flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'visible', gap: 3 },
   zona: { flex: 1, borderRadius: 5 },
   marcador: { position: 'absolute', top: -7, marginLeft: -12, width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff', borderWidth: 4, borderColor: colors.ink },

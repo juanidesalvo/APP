@@ -170,7 +170,7 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const [down, setDown] = useState(false);
-  const [bg, edge, fg] = disabled ? ['#E3E2DD', '#CFCEC8', '#A3A2A9'] : PAL[variant];
+  const [bg, edge, fg] = disabled ? [colors.disabled, colors.disabledEdge, colors.disabledText] : PAL[variant];
   return (
     <Pressable
       disabled={disabled}
@@ -247,7 +247,7 @@ export function Field({ label, hint, ...props }: TextInputProps & { label?: stri
       {label ? <T v="strong" style={{ marginBottom: 6 }}>{label}</T> : null}
       {hint ? <T v="small" style={{ marginBottom: 8 }}>{hint}</T> : null}
       <TextInput
-        placeholderTextColor="#A6A5AD"
+        placeholderTextColor={colors.placeholder}
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
         {...props}
@@ -308,8 +308,8 @@ export function Segmented<K extends string>({ options, value, onChange, dark }: 
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
           >
-            {o.icon ? <Ionicons name={o.icon} size={15} color={on ? (dark ? colors.ink : '#fff') : dark ? '#B9B8C0' : colors.muted} /> : null}
-            <Text style={[s.segText, { color: on ? (dark ? colors.ink : '#fff') : dark ? '#B9B8C0' : colors.muted }]}>{o.label}</Text>
+            {o.icon ? <Ionicons name={o.icon} size={15} color={on ? (dark ? colors.ink : '#fff') : dark ? colors.onDark : colors.muted} /> : null}
+            <Text style={[s.segText, { color: on ? (dark ? colors.ink : '#fff') : dark ? colors.onDark : colors.muted }]}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -380,7 +380,7 @@ const s = StyleSheet.create({
   chipText: { fontFamily: fonts.bodyBold, fontSize: 14.5, color: colors.ink },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
   pillText: { fontFamily: fonts.bodyBlack, fontSize: 12.5 },
-  seg: { flexDirection: 'row', backgroundColor: '#E8E7E2', borderRadius: radius.pill, padding: 4 },
+  seg: { flexDirection: 'row', backgroundColor: colors.disabled, borderRadius: radius.pill, padding: 4 },
   segItem: { flex: 1, flexDirection: 'row', gap: 5, alignItems: 'center', justifyContent: 'center', paddingVertical: 9, borderRadius: radius.pill },
   segText: { fontFamily: fonts.bodyBlack, fontSize: 13.5 },
   toast: { position: 'absolute', top: 54, left: 20, right: 20, zIndex: 50, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.ink, borderRadius: radius.md, paddingVertical: 14, paddingHorizontal: 16 },

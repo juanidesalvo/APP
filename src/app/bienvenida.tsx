@@ -3,6 +3,7 @@ import { ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Foto } from '../components/Foto';
+import { PrecioTag } from '../components/PrecioTag';
 import { Logo, Tag } from '../components/Logo';
 import { Button, Icon, IconName, Rise, T, tap } from '../components/ui';
 import { pesos } from '../lib/catalogo';
@@ -70,7 +71,7 @@ export default function Bienvenida() {
             value={nombre}
             onChangeText={setNombre}
             placeholder="Tu nombre"
-            placeholderTextColor="#B5B4BB"
+            placeholderTextColor={colors.placeholder}
             autoFocus
             autoCapitalize="words"
             style={st.nombre}
@@ -92,7 +93,7 @@ export default function Bienvenida() {
         </Rise>
       </View>
       <View style={{ padding: space(5) }}>
-        <Button title="Empezar a vender" iconRight="arrow-forward" onPress={listo} />
+        <Button title="Empezar a vender" onPress={listo} />
       </View>
     </SafeAreaView>
   );
@@ -100,13 +101,6 @@ export default function Bienvenida() {
 
 /* ---------- Ilustraciones ---------- */
 
-function Precio({ text, rot, bg = colors.limon, style }: { text: string; rot: string; bg?: string; style?: object }) {
-  return (
-    <View style={[st.precio, { backgroundColor: bg, transform: [{ rotate: rot }] }, style]}>
-      <T v="strong" style={{ fontFamily: fonts.bodyBlack, fontSize: 15 }}>{text}</T>
-    </View>
-  );
-}
 
 function ArtePlacard() {
   return (
@@ -120,8 +114,8 @@ function ArtePlacard() {
       <View style={[st.abs, { left: 84, top: 140, transform: [{ rotate: '-2deg' }] }]}>
         <Foto cat="Cartera / Mochila" size={138} radius={22} seed={3} />
       </View>
-      <Precio text="$ 45.000" rot="-8deg" style={{ position: 'absolute', right: 16, top: 150 }} />
-      <Precio text="$ 30.000" rot="6deg" bg="#fff" style={{ position: 'absolute', left: 0, top: 18 }} />
+      <PrecioTag precio="$ 45.000" size="md" tilt={-8} bg={colors.limon} style={{ position: 'absolute', right: 0, top: 150 }} />
+      <PrecioTag precio="$ 30.000" size="sm" tilt={6} style={{ position: 'absolute', left: -6, top: 18 }} />
     </View>
   );
 }

@@ -32,8 +32,8 @@ export default function Perfil() {
           <T v="display" color="#fff">{(s.nombre.trim()[0] ?? 'R').toUpperCase()}</T>
         </View>
         <View style={{ flex: 1 }}>
-          <TextInput value={s.nombre} onChangeText={(t) => s.setPerfil({ nombre: t })} placeholder="Tu nombre" placeholderTextColor="#A6A5AD" style={st.nombre} />
-          <T v="small">{vendidas} {vendidas === 1 ? 'venta' : 'ventas'} · {s.publicaciones.length} publicaciones</T>
+          <TextInput value={s.nombre} onChangeText={(t) => s.setPerfil({ nombre: t })} placeholder="Tu nombre" placeholderTextColor={colors.placeholder} style={st.nombre} />
+          <T v="small">{vendidas} {vendidas === 1 ? 'venta' : 'ventas'} y {s.publicaciones.length} {s.publicaciones.length === 1 ? 'publicación' : 'publicaciones'}</T>
         </View>
       </View>
 
@@ -44,7 +44,7 @@ export default function Perfil() {
             <Icon name="flash" size={26} color={colors.limon} />
             <View style={{ flex: 1 }}>
               <T v="h" color="#fff">Revendé Pro</T>
-              <T v="small" color="#B9B8C0">Publicaciones ilimitadas y sin marca.</T>
+              <T v="small" color={colors.onDark}>Publicaciones ilimitadas y sin marca.</T>
             </View>
             <Pill text="ACTIVO" bg={colors.limon} fg={colors.ink} />
           </View>
@@ -82,7 +82,7 @@ export default function Perfil() {
       <T v="h" style={{ marginTop: space(7), marginBottom: space(3) }}>Ajustes</T>
       <View style={st.lista}>
         <Item icon="flag-outline" t="Meta del mes" valor={pesos(s.meta)} onPress={siguienteMeta} />
-        <Item icon="notifications-outline" t="Avisarme cuando conviene bajar el precio" derecha={<Switch value={avisos} onValueChange={setAvisos} trackColor={{ true: colors.ok, false: '#D0CFC9' }} />} />
+        <Item icon="notifications-outline" t="Avisarme cuando conviene bajar el precio" derecha={<Switch value={avisos} onValueChange={setAvisos} trackColor={{ true: colors.ok, false: colors.disabledEdge }} />} />
         <Item icon="sparkles-outline" t="Ver la bienvenida de nuevo" onPress={() => { s.setPerfil({ bienvenida: false }); router.replace('/bienvenida'); }} />
         <Item icon="help-circle-outline" t="Ayuda" onPress={() => toast.show('Pronto: ayuda por WhatsApp.')} />
         <Item
@@ -97,7 +97,7 @@ export default function Perfil() {
           }}
         />
       </View>
-      <T v="tiny" center style={{ marginTop: space(6) }}>Revendé v0.2 · prototipo</T>
+      <T v="tiny" center style={{ marginTop: space(6) }}>Revendé v0.3, prototipo</T>
       {toast.node}
     </Screen>
   );

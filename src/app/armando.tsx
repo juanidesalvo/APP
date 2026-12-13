@@ -80,7 +80,7 @@ export default function Armando() {
           );
         })}
       </View>
-      {modoIA === 'demo' ? <T v="tiny" color="#AFB5FF" center style={{ marginTop: space(6) }}>Versión de prueba: la IA real se conecta en el próximo paso.</T> : null}
+      {modoIA === 'demo' ? <T v="tiny" color={colors.onDark} center style={{ marginTop: space(6) }}>Versión de prueba: la IA real se conecta en el próximo paso.</T> : null}
     </SafeAreaView>
   );
 }
@@ -90,5 +90,5 @@ const st = StyleSheet.create({
   chispa: { position: 'absolute', top: -14, right: -14, width: 52, height: 52, borderRadius: 26, backgroundColor: colors.limon, borderWidth: 2, borderColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
   lista: { marginTop: space(8), gap: space(3), alignSelf: 'center' },
   paso: { flexDirection: 'row', alignItems: 'center', gap: space(3) },
-  check: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: '#AFB5FF', alignItems: 'center', justifyContent: 'center' },
+  check: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: colors.onDark, alignItems: 'center', justifyContent: 'center' },
 });

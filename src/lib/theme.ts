@@ -1,37 +1,50 @@
 /*
- * Revendé — sistema visual
- * Idea: la etiqueta de precio. Tinta negra, papel blanco, tomate de "liquidación",
- * limón para lo que se festeja y cobalto para la IA. Bordes de tinta y sombras duras, como un sticker.
+ * Revendé — sistema visual v0.3 "feria"
+ * Sale del mundo de la ropa usada: la etiqueta colgante escrita con birome y marcador,
+ * el cartel de liquidación en tomate y el resaltador amarillo para lo que se festeja.
+ * Tinta = azul birome (no negro). Un solo gesto fuerte: los precios escritos a mano.
  */
 export const colors = {
-  paper: '#F3F2EE',
+  paper: '#EDEFF5',
   card: '#FFFFFF',
-  ink: '#111014',
-  ink2: '#2A2930',
-  muted: '#6E6D76',
-  line: '#E2E1DC',
+  ink: '#18216E',
+  ink2: '#26318A',
+  muted: '#5B6290',
+  line: '#DCDFEA',
   tomate: '#FF4F2B',
   tomateDark: '#D2380F',
   tomateSoft: '#FFE3DA',
-  limon: '#E4FF3F',
-  limonDark: '#B5CE12',
-  limonSoft: '#F7FFD0',
+  limon: '#FFE94D',
+  limonDark: '#E3C400',
+  limonSoft: '#FFF8C7',
   cobalto: '#3341FF',
   cobaltoDark: '#1F2AD1',
   cobaltoSoft: '#E4E6FF',
   rosa: '#FF8AD0',
   rosaSoft: '#FFE6F5',
-  ok: '#14B26B',
+  ok: '#13A35E',
+  okDark: '#0B7A47',
   okSoft: '#DAF6E8',
   sol: '#FFB21F',
+  solDark: '#8A5A00',
   solSoft: '#FFF0D1',
+  // sobre fondo birome
+  onDark: '#C9CEF2',
+  onDarkMuted: '#8D95CB',
+  darkCard: '#212C80',
+  darkLine: '#323E96',
+  disabled: '#E1E3EC',
+  disabledEdge: '#C9CDDB',
+  disabledText: '#9EA3BF',
+  placeholder: '#A2A7C2',
 };
 
 export const fonts = {
-  display: 'ArchivoBlack_400Regular',
-  body: 'Manrope_500Medium',
-  bodyBold: 'Manrope_700Bold',
-  bodyBlack: 'Manrope_800ExtraBold',
+  display: 'Archivo_900Black',
+  body: 'Archivo_500Medium',
+  bodyBold: 'Archivo_700Bold',
+  bodyBlack: 'Archivo_800ExtraBold',
+  mano: 'PermanentMarker_400Regular',
 };
 
 export const radius = { sm: 12, md: 18, lg: 26, xl: 34, pill: 999 };

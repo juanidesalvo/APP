@@ -57,7 +57,7 @@ export default function Preguntas() {
 
       <ScrollView contentContainerStyle={{ padding: space(5), paddingBottom: space(10) }} keyboardShouldPersistTaps="handled">
         <Rise key={paso}>
-          <T v="tiny" style={{ marginBottom: 6 }}>PASO 2 DE 2 · PREGUNTA {i + 1} DE {PASOS.length}</T>
+          <T v="tiny" style={{ marginBottom: 6 }}>Pregunta {i + 1} de {PASOS.length}</T>
           <T v="display">{TITULOS[paso]}</T>
           <T v="small" style={{ marginTop: 6, marginBottom: space(6) }}>{AYUDA[paso]}</T>
 
@@ -88,7 +88,7 @@ export default function Preguntas() {
                     </View>
                     <View style={{ flex: 1 }}>
                       <T v="h" color={on ? '#fff' : colors.ink} style={{ fontSize: 17 }}>{e.label}</T>
-                      <T v="small" color={on ? '#C9C8D0' : colors.muted}>{e.frase.charAt(0).toUpperCase() + e.frase.slice(1)}</T>
+                      <T v="small" color={on ? colors.onDark : colors.muted}>{e.frase.charAt(0).toUpperCase() + e.frase.slice(1)}</T>
                     </View>
                     {on ? <Icon name="checkmark-circle" size={24} color={colors.limon} /> : null}
                   </Pressable>
@@ -105,7 +105,7 @@ export default function Preguntas() {
                   value={d.marca}
                   onChangeText={(t) => set({ marca: t })}
                   placeholder="Escribí la marca"
-                  placeholderTextColor="#A6A5AD"
+                  placeholderTextColor={colors.placeholder}
                   autoCapitalize="words"
                   style={st.buscarInput}
                   returnKeyType="next"
@@ -122,7 +122,7 @@ export default function Preguntas() {
                   );
                 })}
               </View>
-              <Button title={d.marca ? 'Seguir' : 'No sé / sin marca'} variant={d.marca ? 'dark' : 'ghost'} iconRight="arrow-forward" onPress={() => { if (!d.marca) set({ marca: 'Sin marca' }); siguiente(); }} />
+              <Button title={d.marca ? 'Seguir' : 'No sé / sin marca'} variant={d.marca ? 'dark' : 'ghost'} onPress={() => { if (!d.marca) set({ marca: 'Sin marca' }); siguiente(); }} />
             </View>
           ) : null}
 
@@ -154,7 +154,7 @@ export default function Preguntas() {
                       <View style={[st.swatch, on && st.swatchOn]}>
                         {c.hex === 'multi' ? (
                           <View style={{ flex: 1, flexDirection: 'row', borderRadius: 30, overflow: 'hidden' }}>
-                            {['#FF4F2B', '#FFB21F', '#E4FF3F', '#3341FF', '#FF8AD0'].map((h) => <View key={h} style={{ flex: 1, backgroundColor: h }} />)}
+                            {['#FF4F2B', '#FFB21F', '#FFE94D', '#3341FF', '#FF8AD0'].map((h) => <View key={h} style={{ flex: 1, backgroundColor: h }} />)}
                           </View>
                         ) : (
                           <View style={{ flex: 1, borderRadius: 30, backgroundColor: c.hex }} />

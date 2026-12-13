@@ -1,15 +1,16 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { pesos } from '../lib/catalogo';
-import { colors, fonts, space } from '../lib/theme';
+import { colors, space } from '../lib/theme';
 import { Publicacion } from '../lib/types';
 import { Foto, hace } from './Foto';
+import { PrecioTag } from './PrecioTag';
 import { Icon, Pill, Sticker, T } from './ui';
 
 export const STATUS = {
-  borrador: { text: 'Lista para subir', bg: colors.solSoft, fg: '#8A5A00' },
+  borrador: { text: 'Lista para subir', bg: colors.solSoft, fg: colors.solDark },
   publicada: { text: 'En venta', bg: colors.cobaltoSoft, fg: colors.cobaltoDark },
-  vendida: { text: 'Vendida', bg: colors.okSoft, fg: '#0B7A47' },
+  vendida: { text: 'Vendida', bg: colors.okSoft, fg: colors.okDark },
 } as const;
 
 /** Una publicación en una lista. */
@@ -22,7 +23,7 @@ export function Fila({ p, i }: { p: Publicacion; i: number }) {
         <View style={{ flex: 1, gap: 3 }}>
           <T v="strong" style={{ fontSize: 15 }} numberOfLines={2}>{p.titulo}</T>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <T v="strong" style={{ fontFamily: fonts.bodyBlack, fontSize: 16 }}>{pesos(p.precio)}</T>
+            <PrecioTag precio={pesos(p.precio)} size="sm" tilt={-3} hilo={false} />
             <Pill text={status.text} bg={status.bg} fg={status.fg} />
           </View>
           <T v="tiny">{hace(p.vendidaEn ?? p.creada)}</T>

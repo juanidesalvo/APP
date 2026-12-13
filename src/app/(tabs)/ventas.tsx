@@ -34,7 +34,7 @@ export default function Ventas() {
       <T v="display" style={{ marginBottom: space(5) }}>Mis ventas</T>
 
       <View style={st.total}>
-        <T v="strong" color="#B9B8C0">Ganaste en total</T>
+        <T v="strong" color={colors.onDark}>Ganaste en total</T>
         <T v="hero" color={colors.limon} style={{ marginTop: 4 }}>{pesos(total)}</T>
         <View style={st.kpis}>
           <Kpi n={String(vendidas.length)} l="vendidas" />
@@ -42,13 +42,13 @@ export default function Ventas() {
           <Kpi n={prom ? pesos(prom) : '–'} l="promedio" />
         </View>
 
-        <T v="tiny" color="#B9B8C0" style={{ marginTop: space(5), marginBottom: space(2) }}>ÚLTIMAS 6 SEMANAS</T>
+        <T v="tiny" color={colors.onDark} style={{ marginTop: space(5), marginBottom: space(2) }}>Últimas 6 semanas</T>
         <View style={st.chart}>
           {semanas.map((w, i) => (
             <View key={i} style={st.col}>
-              <T v="tiny" color={w.monto ? '#fff' : '#6E6D76'} style={{ fontSize: 10 }}>{w.monto ? `${Math.round(w.monto / 1000)}k` : ''}</T>
+              <T v="tiny" color={w.monto ? '#fff' : colors.onDarkMuted} style={{ fontSize: 10 }}>{w.monto ? `${Math.round(w.monto / 1000)}k` : ''}</T>
               <View style={[st.barra, { height: Math.max(6, (w.monto / max) * 110), backgroundColor: i === 5 ? colors.limon : w.monto ? colors.tomate : colors.ink2 }]} />
-              <T v="tiny" color="#B9B8C0" style={{ fontSize: 11 }}>{w.label}</T>
+              <T v="tiny" color={colors.onDark} style={{ fontSize: 11 }}>{w.label}</T>
             </View>
           ))}
         </View>
@@ -83,16 +83,16 @@ function Kpi({ n, l }: { n: string; l: string }) {
   return (
     <View style={{ flex: 1 }}>
       <T v="h" color="#fff" numberOfLines={1}>{n}</T>
-      <T v="tiny" color="#B9B8C0">{l}</T>
+      <T v="tiny" color={colors.onDark}>{l}</T>
     </View>
   );
 }
 
 const st = StyleSheet.create({
   total: { backgroundColor: colors.ink, borderRadius: radius.lg, padding: space(5) },
-  kpis: { flexDirection: 'row', gap: space(3), marginTop: space(4), paddingTop: space(4), borderTopWidth: 1, borderTopColor: '#2E2D35' },
+  kpis: { flexDirection: 'row', gap: space(3), marginTop: space(4), paddingTop: space(4), borderTopWidth: 1, borderTopColor: colors.darkLine },
   chart: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', height: 150, gap: 8 },
   col: { flex: 1, alignItems: 'center', justifyContent: 'flex-end', gap: 4 },
   barra: { width: '100%', borderRadius: 8 },
-  vacio: { alignItems: 'center', padding: space(6), borderRadius: radius.lg, borderWidth: 2, borderStyle: 'dashed', borderColor: '#CFCEC8' },
+  vacio: { alignItems: 'center', padding: space(6), borderRadius: radius.lg, borderWidth: 2, borderStyle: 'dashed', borderColor: colors.disabledEdge },
 });

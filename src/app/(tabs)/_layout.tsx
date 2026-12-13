@@ -43,8 +43,8 @@ function Barra({ state, navigateToTab }: BottomTabBarProps) {
         accessibilityState={{ selected: on }}
         accessibilityLabel={conf.label}
       >
-        <Icon name={on ? conf.iconOn : conf.icon} size={23} color={on ? colors.ink : '#8F8E97'} />
-        <Text style={[st.label, { color: on ? colors.ink : '#8F8E97' }]}>{conf.label}</Text>
+        <Icon name={on ? conf.iconOn : conf.icon} size={23} color={on ? colors.ink : colors.onDarkMuted} />
+        <Text style={[st.label, { color: on ? colors.ink : colors.onDarkMuted }]}>{conf.label}</Text>
       </Pressable>
     );
   });

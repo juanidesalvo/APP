@@ -1,7 +1,8 @@
-import { ArchivoBlack_400Regular } from '@expo-google-fonts/archivo-black/400Regular';
-import { Manrope_500Medium } from '@expo-google-fonts/manrope/500Medium';
-import { Manrope_700Bold } from '@expo-google-fonts/manrope/700Bold';
-import { Manrope_800ExtraBold } from '@expo-google-fonts/manrope/800ExtraBold';
+import { Archivo_500Medium } from '@expo-google-fonts/archivo/500Medium';
+import { Archivo_700Bold } from '@expo-google-fonts/archivo/700Bold';
+import { Archivo_800ExtraBold } from '@expo-google-fonts/archivo/800ExtraBold';
+import { Archivo_900Black } from '@expo-google-fonts/archivo/900Black';
+import { PermanentMarker_400Regular } from '@expo-google-fonts/permanent-marker/400Regular';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -11,7 +12,7 @@ import { StoreProvider } from '../lib/store';
 import { colors } from '../lib/theme';
 
 export default function RootLayout() {
-  const [loaded] = useFonts({ ArchivoBlack_400Regular, Manrope_500Medium, Manrope_700Bold, Manrope_800ExtraBold });
+  const [loaded] = useFonts({ Archivo_500Medium, Archivo_700Bold, Archivo_800ExtraBold, Archivo_900Black, PermanentMarker_400Regular });
 
   if (!loaded)
     return (

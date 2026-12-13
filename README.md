@@ -4,7 +4,7 @@ App para vender ropa y cosas usadas en Argentina. Sacás una foto, elegís qué 
 y la IA te arma la publicación: título, descripción, hashtags y precio sugerido. Después la compartís
 en Instagram, WhatsApp o Marketplace con un toque.
 
-## Qué hay en esta versión (v0.2)
+## Qué hay en esta versión (v0.3)
 - **Identidad propia**: logo de etiqueta de precio, ícono de la app, splash, colores tomate/limón/cobalto y tipografías Archivo Black + Manrope.
 - **Bienvenida**: 3 pantallas ilustradas, tu nombre y tu meta de plata por mes.
 - **Inicio**: cuánto ganaste en el mes contra tu meta, lo que más se vende (datos de ejemplo) y lo que tenés en venta.

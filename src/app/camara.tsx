@@ -46,7 +46,7 @@ export default function Camara() {
       <View style={st.top}>
         <IconBtn icon="close" label="Cerrar" onPress={() => router.back()} bg="rgba(255,255,255,0.12)" fg="#fff" border={false} />
         <View style={{ alignItems: 'center' }}>
-          <T v="tiny" color="#9D9CA6">PASO 1 DE 2</T>
+          <T v="tiny" color={colors.onDarkMuted}>Paso 1 de 2</T>
           <T v="strong" color="#fff">Fotos</T>
         </View>
         <View style={st.contador}>
@@ -62,14 +62,14 @@ export default function Camara() {
           <View style={st.sinPermiso}>
             <Icon name="camera-outline" size={44} color="#fff" />
             <T v="h" color="#fff" center style={{ marginTop: space(3) }}>Necesitamos la cámara</T>
-            <T v="small" color="#B9B8C0" center style={{ marginTop: 4, marginBottom: space(4) }}>Solo para sacarle fotos a lo que vendés.</T>
+            <T v="small" color={colors.onDark} center style={{ marginTop: 4, marginBottom: space(4) }}>Solo para sacarle fotos a lo que vendés.</T>
             <Button title="Permitir cámara" variant="limon" small onPress={pedirPermiso} />
           </View>
         ) : (
           <View style={st.sinPermiso}>
             <Tag size={70} color={colors.limon} hole={colors.ink} stroke={colors.ink} />
             <T v="h" color="#fff" center style={{ marginTop: space(4) }}>Elegí fotos de tu compu</T>
-            <T v="small" color="#B9B8C0" center style={{ marginTop: 4, marginBottom: space(4) }}>En el celular se abre la cámara acá mismo.</T>
+            <T v="small" color={colors.onDark} center style={{ marginTop: 4, marginBottom: space(4) }}>En el celular se abre la cámara acá mismo.</T>
             <Button title="Elegir fotos" icon="images" variant="limon" small onPress={galeria} />
           </View>
         )}
@@ -121,7 +121,7 @@ export default function Camara() {
           accessibilityRole="button"
           accessibilityLabel={fotos.length ? 'Seguir' : 'Seguir sin foto'}
         >
-          {fotos.length ? <Icon name="arrow-forward" size={26} color={colors.ink} /> : <T v="tiny" color="#fff" center>Sin{'\n'}foto</T>}
+          {fotos.length ? <Icon name="checkmark" size={30} color={colors.ink} /> : <T v="tiny" color="#fff" center>Sin{'\n'}foto</T>}
         </Pressable>
       </View>
     </SafeAreaView>
@@ -131,13 +131,13 @@ export default function Camara() {
 const st = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space(5), paddingVertical: space(2) },
   contador: { backgroundColor: colors.limon, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6, minWidth: 44, alignItems: 'center' },
-  visor: { flex: 1, marginHorizontal: space(4), borderRadius: radius.xl, overflow: 'hidden', backgroundColor: '#1D1C22' },
+  visor: { flex: 1, marginHorizontal: space(4), borderRadius: radius.xl, overflow: 'hidden', backgroundColor: colors.darkCard },
   sinPermiso: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space(8) },
   marco: { position: 'absolute', top: '14%', bottom: '14%', left: '12%', right: '12%' },
   esq: { position: 'absolute', width: 44, height: 44, borderColor: colors.limon },
   hint: { position: 'absolute', bottom: 16, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.limon, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 7 },
   mini: { width: 64, height: 64, borderRadius: 14, borderWidth: 2, borderColor: '#fff' },
-  miniVacia: { borderStyle: 'dashed', borderColor: '#4A4952', backgroundColor: 'transparent' },
+  miniVacia: { borderStyle: 'dashed', borderColor: colors.darkLine, backgroundColor: 'transparent' },
   quitar: { position: 'absolute', top: -6, right: -6, width: 22, height: 22, borderRadius: 11, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   controles: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space(8), paddingVertical: space(5) },
   disparo: { width: 82, height: 82, borderRadius: 41, borderWidth: 5, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },

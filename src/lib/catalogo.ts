@@ -39,7 +39,7 @@ export const COLORES: { label: string; hex: string }[] = [
 
 /** Ideas para la pantalla de inicio. Datos de ejemplo, no de mercado. */
 export const IDEAS: { cat: string; titulo: string; dias: number; desde: number; bg: string }[] = [
-  { cat: 'Zapatillas', titulo: 'Zapatillas de marca', dias: 4, desde: 45000, bg: '#E4FF3F' },
+  { cat: 'Zapatillas', titulo: 'Zapatillas de marca', dias: 4, desde: 45000, bg: '#FFE94D' },
   { cat: 'Buzo / Campera', titulo: 'Camperas de invierno', dias: 6, desde: 30000, bg: '#FFE3DA' },
   { cat: 'Jean / Pantalón', titulo: 'Jeans Levi\'s', dias: 5, desde: 35000, bg: '#E4E6FF' },
   { cat: 'Cartera / Mochila', titulo: 'Carteras y mochilas', dias: 7, desde: 20000, bg: '#FFE6F5' },

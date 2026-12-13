@@ -50,7 +50,7 @@ function armarLocal(e: Entrada): Borrador {
     .filter(Boolean)
     .join(' ');
   const talle = e.talle ? (cat.calzado ? ` talle ${e.talle}` : e.talle === 'Único' ? ' talle único' : ` talle ${e.talle}`) : '';
-  const titulo = `${partes}${talle} · ${e.estado.toLowerCase()}`.slice(0, 60);
+  const titulo = `${partes}${talle}, ${e.estado.toLowerCase()}`.slice(0, 60);
 
   const lineas = [
     `${cat.singular}${marca && marca.toLowerCase() !== 'sin marca' ? ` ${marca}` : ''}${e.color ? ` color ${e.color.toLowerCase()}` : ''}, ${est.frase}.`,

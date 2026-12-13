@@ -2,11 +2,12 @@ import { Redirect, router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Fila } from '../../components/Fila';
 import { Logo, Tag } from '../../components/Logo';
-import { Bar, Button, Icon, Pill, Rise, Screen, Sticker, T, tap } from '../../components/ui';
+import { PrecioTag } from '../../components/PrecioTag';
+import { Bar, Button, Icon, Pill, Screen, Sticker, T, tap } from '../../components/ui';
 import { categoria, IDEAS, pesos } from '../../lib/catalogo';
 import { useDraft } from '../../lib/draft';
 import { LIMITE_GRATIS, mesActual, useStore } from '../../lib/store';
-import { colors, fonts, radius, space } from '../../lib/theme';
+import { colors, radius, space } from '../../lib/theme';
 
 export default function Inicio() {
   const s = useStore();
@@ -31,21 +32,18 @@ export default function Inicio() {
         <Logo size={24} />
         <Pressable onPress={() => { tap(); router.push('/pro'); }} hitSlop={8}>
           {s.plan === 'pro' ? (
-            <Pill text="PRO" icon="flash" bg={colors.ink} fg={colors.limon} />
+            <Pill text="Pro" icon="flash" bg={colors.ink} fg={colors.limon} />
           ) : (
             <Pill text={`${s.quedanGratis} de ${LIMITE_GRATIS} gratis`} icon="flash-outline" bg={colors.tomateSoft} fg={colors.tomateDark} />
           )}
         </Pressable>
       </View>
 
-      <Rise>
-        <T v="small" style={{ marginBottom: 2 }}>{saludo()}{nombre ? `, ${nombre}` : ''}</T>
-        <T v="hero" style={{ marginBottom: space(5) }}>Tu placard{'\n'}vale plata.</T>
-      </Rise>
+      <T v="small" style={{ marginBottom: 2 }}>{saludo()}{nombre ? `, ${nombre}` : ''}</T>
+      <T v="hero" style={{ marginBottom: space(5) }}>Tu placard{'\n'}vale plata.</T>
 
       {/* Tarjeta principal */}
-      <Rise delay={80}>
-        <Sticker bg={colors.tomate} offset={6} style={{ padding: space(5), overflow: 'hidden' }}>
+      <Sticker bg={colors.tomate} offset={6} style={{ padding: space(5), overflow: 'hidden' }}>
           <View style={st.tagDeco} pointerEvents="none">
             <Tag size={120} color={colors.tomateDark} stroke={colors.tomateDark} hole={colors.tomate} />
           </View>
@@ -58,8 +56,7 @@ export default function Inicio() {
             {ganado >= s.meta ? '¡Cumpliste tu meta! 🎉' : `Meta del mes: ${pesos(s.meta)}`}
           </T>
           <Button title="Vender algo ahora" icon="camera" variant="dark" onPress={() => vender()} style={{ marginTop: space(5) }} />
-        </Sticker>
-      </Rise>
+      </Sticker>
 
       {/* Lo que más se vende */}
       <View style={st.secHead}>
@@ -77,10 +74,7 @@ export default function Inicio() {
               <Icon name="time-outline" size={14} color={colors.ink} />
               <T v="tiny" color={colors.ink}>se venden en ~{idea.dias} días</T>
             </View>
-            <T v="strong" style={{ fontFamily: fonts.bodyBlack, marginTop: 2 }}>desde {pesos(idea.desde)}</T>
-            <View style={st.ideaGo}>
-              <Icon name="arrow-forward" size={16} color="#fff" />
-            </View>
+            <PrecioTag precio={pesos(idea.desde)} size="sm" tilt={-5} style={{ marginTop: space(3), marginLeft: -4 }} />
           </Pressable>
         ))}
       </ScrollView>
@@ -129,6 +123,6 @@ const st = StyleSheet.create({
   idea: { width: 176, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.ink, padding: space(4), paddingBottom: space(5) },
   ideaIcon: { width: 48, height: 48, borderRadius: 14, backgroundColor: '#fff', borderWidth: 2, borderColor: colors.ink, alignItems: 'center', justifyContent: 'center', marginBottom: space(3) },
   ideaGo: { position: 'absolute', right: 12, top: 12, width: 30, height: 30, borderRadius: 15, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
-  vacio: { alignItems: 'center', padding: space(6), borderRadius: radius.lg, borderWidth: 2, borderStyle: 'dashed', borderColor: '#CFCEC8' },
+  vacio: { alignItems: 'center', padding: space(6), borderRadius: radius.lg, borderWidth: 2, borderStyle: 'dashed', borderColor: colors.disabledEdge },
   tip: { flexDirection: 'row', gap: space(3), alignItems: 'flex-start', backgroundColor: colors.limonSoft, borderRadius: radius.md, padding: space(4), marginTop: space(4), borderWidth: 2, borderColor: colors.limonDark },
 });
