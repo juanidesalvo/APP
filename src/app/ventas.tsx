@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Fila } from '../../components/Fila';
-import { Tag } from '../../components/Logo';
-import { Screen, Segmented, T } from '../../components/ui';
-import { pesos } from '../../lib/catalogo';
-import { useStore } from '../../lib/store';
-import { colors, radius, space } from '../../lib/theme';
+import { Fila } from '../components/Fila';
+import { Encabezado } from '../components/Mercado';
+import { Tag } from '../components/Logo';
+import { Screen, Segmented, T } from '../components/ui';
+import { pesos } from '../lib/catalogo';
+import { useStore } from '../lib/store';
+import { colors, radius, space } from '../lib/theme';
 
 type Filtro = 'todas' | 'venta' | 'vendidas';
 const SEMANA = 7 * 24 * 3600 * 1000;
@@ -30,8 +31,9 @@ export default function Ventas() {
   const lista = s.publicaciones.filter((p) => (filtro === 'todas' ? true : filtro === 'venta' ? p.status !== 'vendida' : p.status === 'vendida'));
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <T v="display" style={{ marginBottom: space(5) }}>Mis ventas</T>
+    <Screen edges={['top', 'left', 'right']} pad={false}>
+      <Encabezado titulo="Mis ventas" />
+      <View style={{ paddingHorizontal: space(5) }}>
 
       <View style={st.total}>
         <T v="strong" color={colors.onDark}>Ganaste en total</T>
@@ -75,6 +77,7 @@ export default function Ventas() {
       ) : (
         lista.map((p, i) => <Fila key={p.id} p={p} i={i} />)
       )}
+      </View>
     </Screen>
   );
 }

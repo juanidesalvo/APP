@@ -40,4 +40,10 @@ export type AppState = {
   nombre: string;
   bienvenida: boolean; // ya vio la bienvenida
   meta: number; // meta de plata por mes
+  favoritos: string[]; // ids de productos del mercado
+  siguiendo: string[]; // ids de vendedores
+  chatsExtra: Record<string, { de: 'yo' | 'otro'; texto: string; h: string; oferta?: number }[]>;
+  leidos: string[]; // chats abiertos
+  compras: { id: string; producto: string; total: number; fecha: number }[];
+  busquedas: string[];
 };

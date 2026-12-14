@@ -14,12 +14,32 @@ type Store = AppState & {
   volverAGratis: () => void;
   setPerfil: (c: Partial<Pick<AppState, 'nombre' | 'bienvenida' | 'meta'>>) => void;
   resetAll: () => void;
+  toggleFav: (id: string) => void;
+  toggleSeguir: (id: string) => void;
+  enviar: (chat: string, texto: string, oferta?: number) => void;
+  leer: (chat: string) => void;
+  comprar: (producto: string, total: number) => string;
+  buscar: (q: string) => void;
+  borrarBusquedas: () => void;
   usadasEsteMes: number;
   quedanGratis: number;
   puedeCrear: boolean;
 };
 
-const initial: AppState = { publicaciones: [], plan: 'gratis', uso: {}, nombre: '', bienvenida: false, meta: 150000 };
+const initial: AppState = {
+  publicaciones: [],
+  plan: 'gratis',
+  uso: {},
+  nombre: '',
+  bienvenida: false,
+  meta: 150000,
+  favoritos: [],
+  siguiendo: [],
+  chatsExtra: {},
+  leidos: [],
+  compras: [],
+  busquedas: [],
+};
 const Ctx = createContext<Store | null>(null);
 
 export const mesActual = () => {
@@ -69,6 +89,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     volverAGratis: () => update((s) => ({ ...s, plan: 'gratis' })),
     setPerfil: (c) => update((s) => ({ ...s, ...c })),
     resetAll: () => update(() => initial),
+    toggleFav: (id) => update((s) => ({ ...s, favoritos: s.favoritos.includes(id) ? s.favoritos.filter((x) => x !== id) : [id, ...s.favoritos] })),
+    toggleSeguir: (id) => update((s) => ({ ...s, siguiendo: s.siguiendo.includes(id) ? s.siguiendo.filter((x) => x !== id) : [...s.siguiendo, id] })),
+    enviar: (chat, texto, oferta) => {
+      const d = new Date();
+      const h = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+      update((s) => ({ ...s, chatsExtra: { ...s.chatsExtra, [chat]: [...(s.chatsExtra[chat] ?? []), { de: 'yo', texto, h, oferta }] } }));
+    },
+    leer: (chat) => update((s) => (s.leidos.includes(chat) ? s : { ...s, leidos: [...s.leidos, chat] })),
+    comprar: (producto, total) => {
+      const id = 'o' + Date.now().toString(36);
+      update((s) => ({ ...s, compras: [{ id, producto, total, fecha: Date.now() }, ...s.compras] }));
+      return id;
+    },
+    buscar: (q) => {
+      const t = q.trim();
+      if (!t) return;
+      update((s) => ({ ...s, busquedas: [t, ...s.busquedas.filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, 6) }));
+    },
+    borrarBusquedas: () => update((s) => ({ ...s, busquedas: [] })),
   };
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

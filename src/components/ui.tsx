@@ -170,7 +170,7 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const [down, setDown] = useState(false);
-  const [bg, edge, fg] = disabled ? [colors.disabled, colors.disabledEdge, colors.disabledText] : PAL[variant];
+  const [bg, , fg] = disabled ? [colors.disabled, colors.disabledEdge, colors.disabledText] : PAL[variant];
   return (
     <Pressable
       disabled={disabled}
@@ -182,25 +182,21 @@ export function Button({
       }}
       accessibilityRole="button"
       accessibilityLabel={title}
-      style={[s.btnBase, { backgroundColor: edge }, style]}
+      style={[
+        s.btn,
+        small && { paddingVertical: 11 },
+        { backgroundColor: bg, transform: [{ scale: down ? 0.97 : 1 }] },
+        variant === 'ghost' && { borderWidth: 1.5, borderColor: colors.line, paddingVertical: small ? 9.5 : 14.5 },
+        style,
+      ]}
     >
-      <View
-        style={[
-          s.btn,
-          small && { paddingVertical: 11 },
-          { backgroundColor: bg, transform: [{ translateY: down ? 0 : -5 }] },
-          variant === 'ghost' && { borderWidth: 2, borderColor: colors.line },
-        ]}
-      >
-        {icon ? <Ionicons name={icon} size={small ? 18 : 21} color={fg} /> : null}
-        <Text style={[s.btnText, small && { fontSize: 15 }, { color: fg }]}>{title}</Text>
-        {iconRight ? <Ionicons name={iconRight} size={small ? 18 : 21} color={fg} /> : null}
-      </View>
+      {icon ? <Ionicons name={icon} size={small ? 18 : 20} color={fg} /> : null}
+      <Text style={[s.btnText, small && { fontSize: 14.5 }, { color: fg }]}>{title}</Text>
+      {iconRight ? <Ionicons name={iconRight} size={small ? 18 : 20} color={fg} /> : null}
     </Pressable>
   );
 }
 
-/** Botón redondo con ícono. */
 export function IconBtn({
   icon,
   onPress,
@@ -370,8 +366,7 @@ const s = StyleSheet.create({
   footer: { paddingHorizontal: space(5), paddingTop: space(2), paddingBottom: space(3) },
   sticker: { borderWidth: 2, borderColor: colors.ink, borderRadius: radius.md, padding: space(4) },
   stickerShadow: { position: 'absolute', borderRadius: radius.md },
-  btnBase: { borderRadius: radius.md, marginTop: space(3), paddingTop: 5 },
-  btn: { flexDirection: 'row', gap: 8, justifyContent: 'center', alignItems: 'center', paddingVertical: 16, paddingHorizontal: 18, borderRadius: radius.md },
+  btn: { flexDirection: 'row', gap: 8, justifyContent: 'center', alignItems: 'center', paddingVertical: 16, paddingHorizontal: 18, borderRadius: radius.md, marginTop: space(3) },
   btnText: { fontFamily: fonts.bodyBlack, fontSize: 17 },
   input: { backgroundColor: colors.card, borderWidth: 2, borderColor: colors.line, borderRadius: radius.sm, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16, fontFamily: fonts.body, color: colors.ink },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

@@ -5,7 +5,7 @@
  * Tinta = azul birome (no negro). Un solo gesto fuerte: los precios escritos a mano.
  */
 export const colors = {
-  paper: '#EDEFF5',
+  paper: '#F4F5F9',
   card: '#FFFFFF',
   ink: '#18216E',
   ink2: '#26318A',
@@ -46,6 +46,10 @@ export const fonts = {
   bodyBlack: 'Archivo_800ExtraBold',
   mano: 'PermanentMarker_400Regular',
 };
+
+/** Sombra suave para tarjetas (estilo app comercial). */
+export const sombra = { boxShadow: '0px 6px 20px rgba(24, 33, 110, 0.08)' } as const;
+export const sombraFuerte = { boxShadow: '0px 10px 30px rgba(24, 33, 110, 0.18)' } as const;
 
 export const radius = { sm: 12, md: 18, lg: 26, xl: 34, pill: 999 };
 export const space = (n: number) => n * 4;

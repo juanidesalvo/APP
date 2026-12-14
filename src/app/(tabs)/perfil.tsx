@@ -1,127 +1,162 @@
 import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Share, StyleSheet, Switch, TextInput, View } from 'react-native';
-import { Tag } from '../../components/Logo';
-import { Button, Icon, IconName, Pill, Screen, Sticker, T, tap, useToast } from '../../components/ui';
+import { Pressable, ScrollView, Share, StyleSheet, Switch, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Fila } from '../../components/Fila';
+import { Avatar, ItemMenu } from '../../components/Mercado';
+import { Button, Icon, T, tap, useToast } from '../../components/ui';
+import { useAuth } from '../../lib/auth';
 import { pesos } from '../../lib/catalogo';
+import { useDraft } from '../../lib/draft';
 import { LIMITE_GRATIS, useStore } from '../../lib/store';
-import { colors, fonts, radius, space } from '../../lib/theme';
-
-const METAS = [50000, 100000, 150000, 300000, 500000];
+import { colors, radius, sombra, space } from '../../lib/theme';
 
 export default function Perfil() {
   const s = useStore();
+  const auth = useAuth();
+  const draft = useDraft();
   const toast = useToast();
   const [avisos, setAvisos] = useState(true);
-  const [borrar, setBorrar] = useState(false);
-  const vendidas = s.publicaciones.filter((p) => p.status === 'vendida').length;
-  const codigo = 'REVENDE-' + (s.nombre.split(' ')[0] || 'AMIGO').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').slice(0, 10);
+  const u = auth.user;
+  const vendidas = s.publicaciones.filter((p) => p.status === 'vendida');
+  const ganado = vendidas.reduce((a, p) => a + p.precio, 0);
+  const nombre = u?.nombre || 'Tu perfil';
+  const codigo = 'REVENDE-' + (nombre.split(' ')[0] || 'AMIGO').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').slice(0, 10);
 
-  const invitar = async () => {
-    try {
-      await Share.share({ message: `Estoy vendiendo lo que no uso con Revendé: le sacás una foto y la IA te arma la publicación. Usá mi código ${codigo} y los dos tenemos 1 mes de Pro gratis.` });
-    } catch {}
+  const vender = () => {
+    draft.reset();
+    router.push(s.puedeCrear ? '/camara' : '/pro');
   };
-  const siguienteMeta = () => s.setPerfil({ meta: METAS[(METAS.indexOf(s.meta) + 1) % METAS.length] });
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View style={st.head}>
-        <View style={st.avatar}>
-          <T v="display" color="#fff">{(s.nombre.trim()[0] ?? 'R').toUpperCase()}</T>
-        </View>
-        <View style={{ flex: 1 }}>
-          <TextInput value={s.nombre} onChangeText={(t) => s.setPerfil({ nombre: t })} placeholder="Tu nombre" placeholderTextColor={colors.placeholder} style={st.nombre} />
-          <T v="small">{vendidas} {vendidas === 1 ? 'venta' : 'ventas'} y {s.publicaciones.length} {s.publicaciones.length === 1 ? 'publicación' : 'publicaciones'}</T>
-        </View>
-      </View>
-
-      {/* Plan */}
-      {s.plan === 'pro' ? (
-        <Sticker bg={colors.ink} shadow={colors.limon}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(3) }}>
-            <Icon name="flash" size={26} color={colors.limon} />
-            <View style={{ flex: 1 }}>
-              <T v="h" color="#fff">Revendé Pro</T>
-              <T v="small" color={colors.onDark}>Publicaciones ilimitadas y sin marca.</T>
-            </View>
-            <Pill text="ACTIVO" bg={colors.limon} fg={colors.ink} />
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.paper }} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 130 }} showsVerticalScrollIndicator={false}>
+        <View style={{ paddingHorizontal: space(5) }}>
+          <View style={st.top}>
+            <T v="title">Mi cuenta</T>
+            <Pressable onPress={() => { tap(); router.push('/editar-perfil'); }} style={st.iconoTop} accessibilityLabel="Editar perfil">
+              <Icon name="settings-outline" size={21} color={colors.ink} />
+            </Pressable>
           </View>
-        </Sticker>
-      ) : (
-        <Sticker bg="#fff" onPress={() => router.push('/pro')}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(3) }}>
-            <View style={st.planIcon}><Icon name="flash-outline" size={22} color={colors.ink} /></View>
-            <View style={{ flex: 1 }}>
-              <T v="h">Plan gratis</T>
-              <T v="small">Te quedan {s.quedanGratis} de {LIMITE_GRATIS} este mes</T>
+
+          {/* Cabecera */}
+          <View style={st.card}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(4) }}>
+              <Avatar nombre={nombre} size={68} color={colors.tomate} />
+              <View style={{ flex: 1 }}>
+                <T v="title" numberOfLines={1}>{nombre}</T>
+                <T v="small" numberOfLines={1}>{u?.email}</T>
+                {u?.barrio ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 2 }}>
+                    <Icon name="location-outline" size={13} color={colors.muted} />
+                    <T v="tiny">{u.barrio}</T>
+                  </View>
+                ) : null}
+              </View>
             </View>
-            <Pill text="Pasate a Pro" bg={colors.tomate} fg="#fff" />
+            <View style={st.stats}>
+              <Stat n={String(s.publicaciones.filter((p) => p.status !== 'vendida').length)} t="En venta" />
+              <Stat n={String(vendidas.length)} t="Vendidas" />
+              <Stat n={String(s.compras.length)} t="Compras" />
+              <Stat n={String(s.siguiendo.length)} t="Siguiendo" />
+            </View>
+            <Pressable onPress={() => { tap(); router.push('/ventas'); }} style={st.ganado}>
+              <View style={st.ganadoIcono}>
+                <Icon name="trending-up" size={20} color={colors.ink} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <T v="tiny" color={colors.onDark}>Ganaste vendiendo</T>
+                <T v="h" color="#fff">{pesos(ganado)}</T>
+              </View>
+              <T v="strong" color={colors.limon} style={{ fontSize: 14 }}>Ver ventas</T>
+            </Pressable>
           </View>
-        </Sticker>
-      )}
 
-      {/* Invitar */}
-      <View style={st.invitar}>
-        <View style={st.invitarTag}><Tag size={96} color={colors.limonDark} stroke={colors.limonDark} hole={colors.limon} /></View>
-        <T v="title">Invitá y ganá{'\n'}1 mes de Pro</T>
-        <T v="small" color={colors.ink2} style={{ marginTop: 6, maxWidth: '75%' }}>Por cada amigo que publique algo con tu código, los dos tienen un mes gratis.</T>
-        <Pressable
-          onPress={async () => { tap(); await Clipboard.setStringAsync(codigo); toast.show('Código copiado'); }}
-          style={st.codigo}
-          accessibilityRole="button"
-        >
-          <T v="strong" style={{ fontFamily: fonts.bodyBlack, letterSpacing: 1 }}>{codigo}</T>
-          <Icon name="copy-outline" size={18} color={colors.ink} />
-        </Pressable>
-        <Button title="Invitar amigos" icon="share-social" variant="dark" onPress={invitar} />
-      </View>
+          {/* Plan */}
+          <Pressable onPress={() => { tap(); router.push('/pro'); }} style={[st.plan, s.plan === 'pro' && { backgroundColor: colors.ink }]}>
+            <Icon name="flash" size={24} color={s.plan === 'pro' ? colors.limon : colors.tomate} />
+            <View style={{ flex: 1 }}>
+              <T v="strong" color={s.plan === 'pro' ? '#fff' : colors.ink}>{s.plan === 'pro' ? 'Revendé Pro activo' : 'Plan gratis'}</T>
+              <T v="small" color={s.plan === 'pro' ? colors.onDark : colors.muted} style={{ fontSize: 13 }}>
+                {s.plan === 'pro' ? 'Publicaciones con IA ilimitadas' : `Te quedan ${s.quedanGratis} de ${LIMITE_GRATIS} publicaciones con IA este mes`}
+              </T>
+            </View>
+            {s.plan !== 'pro' ? (
+              <View style={st.proBtn}>
+                <T v="tiny" color="#fff">Pasate a Pro</T>
+              </View>
+            ) : null}
+          </Pressable>
 
-      {/* Ajustes */}
-      <T v="h" style={{ marginTop: space(7), marginBottom: space(3) }}>Ajustes</T>
-      <View style={st.lista}>
-        <Item icon="flag-outline" t="Meta del mes" valor={pesos(s.meta)} onPress={siguienteMeta} />
-        <Item icon="notifications-outline" t="Avisarme cuando conviene bajar el precio" derecha={<Switch value={avisos} onValueChange={setAvisos} trackColor={{ true: colors.ok, false: colors.disabledEdge }} />} />
-        <Item icon="sparkles-outline" t="Ver la bienvenida de nuevo" onPress={() => { s.setPerfil({ bienvenida: false }); router.replace('/bienvenida'); }} />
-        <Item icon="help-circle-outline" t="Ayuda" onPress={() => toast.show('Pronto: ayuda por WhatsApp.')} />
-        <Item
-          icon="trash-outline"
-          t={borrar ? 'Tocá de nuevo para borrar todo' : 'Borrar todos mis datos'}
-          peligro
-          ultimo
-          onPress={() => {
-            if (!borrar) return setBorrar(true);
-            s.resetAll();
-            router.replace('/bienvenida');
-          }}
-        />
-      </View>
-      <T v="tiny" center style={{ marginTop: space(6) }}>Revendé v0.3, prototipo</T>
+          {/* Mis publicaciones */}
+          <View style={st.head}>
+            <T v="h">Mis publicaciones</T>
+            {s.publicaciones.length ? (
+              <Pressable onPress={() => { tap(); router.push('/ventas'); }} hitSlop={8}>
+                <T v="strong" color={colors.cobalto} style={{ fontSize: 14 }}>Ver todas</T>
+              </Pressable>
+            ) : null}
+          </View>
+          {s.publicaciones.length ? (
+            s.publicaciones.slice(0, 3).map((p, i) => <Fila key={p.id} p={p} i={i} />)
+          ) : (
+            <View style={st.vacio}>
+              <Icon name="camera-outline" size={34} color={colors.tomate} />
+              <T v="strong" center style={{ marginTop: space(2) }}>Publicá tu primera prenda</T>
+              <T v="small" center style={{ marginTop: 2 }}>Sacale una foto y la IA arma la publicación.</T>
+              <Button small title="Vender algo" icon="add" onPress={vender} style={{ alignSelf: 'stretch' }} />
+            </View>
+          )}
+        </View>
+
+        {/* Menú */}
+        <T v="h" style={{ marginTop: space(7), marginBottom: space(3), paddingHorizontal: space(5) }}>Mi actividad</T>
+        <View style={st.lista}>
+          <ItemMenu icon="bag-handle-outline" t="Mis compras" sub={s.compras.length ? `${s.compras.length} ${s.compras.length === 1 ? 'compra' : 'compras'}` : undefined} onPress={() => router.push('/compras')} />
+          <ItemMenu icon="heart-outline" t="Favoritos" sub={s.favoritos.length ? `${s.favoritos.length} guardados` : undefined} onPress={() => router.push('/favoritos')} />
+          <ItemMenu icon="bar-chart-outline" t="Mis ventas y ganancias" onPress={() => router.push('/ventas')} />
+          <ItemMenu icon="notifications-outline" t="Notificaciones" onPress={() => router.push('/notificaciones')} />
+        </View>
+
+        <T v="h" style={{ marginTop: space(7), marginBottom: space(3), paddingHorizontal: space(5) }}>Cuenta</T>
+        <View style={st.lista}>
+          <ItemMenu icon="person-outline" t="Datos personales" onPress={() => router.push('/editar-perfil')} />
+          <ItemMenu icon="gift-outline" t="Invitá amigos y ganá Pro" sub={codigo} onPress={async () => {
+            await Clipboard.setStringAsync(codigo);
+            toast.show('Código copiado');
+            Share.share({ message: `Vendé lo que no usás con Revendé: una foto y la IA arma la publicación. Usá mi código ${codigo} y tenemos 1 mes de Pro gratis.` }).catch(() => {});
+          }} />
+          <ItemMenu icon="pricetags-outline" t="Avisarme si baja un favorito" derecha={<Switch value={avisos} onValueChange={setAvisos} trackColor={{ true: colors.ok, false: colors.disabledEdge }} />} />
+          <ItemMenu icon="help-buoy-outline" t="Ayuda" onPress={() => toast.show('Pronto: ayuda por WhatsApp.')} />
+          <ItemMenu icon="document-text-outline" t="Términos y privacidad" onPress={() => toast.show('Pronto.')} />
+          <ItemMenu icon="log-out-outline" t="Cerrar sesión" color={colors.tomateDark} onPress={async () => { await auth.salir(); router.replace('/bienvenida'); }} />
+        </View>
+        <T v="tiny" center style={{ marginTop: space(6) }}>Revendé v0.4 {auth.modo === 'demo' ? '(cuentas de prueba)' : ''}</T>
+      </ScrollView>
       {toast.node}
-    </Screen>
+    </SafeAreaView>
   );
 }
 
-function Item({ icon, t, valor, derecha, onPress, peligro, ultimo }: { icon: IconName; t: string; valor?: string; derecha?: React.ReactNode; onPress?: () => void; peligro?: boolean; ultimo?: boolean }) {
-  return (
-    <Pressable onPress={onPress ? () => { tap(); onPress(); } : undefined} style={[st.item, !ultimo && { borderBottomWidth: 1, borderBottomColor: colors.line }]} accessibilityRole={onPress ? 'button' : undefined}>
-      <Icon name={icon} size={21} color={peligro ? colors.tomateDark : colors.ink} />
-      <T v="strong" color={peligro ? colors.tomateDark : colors.ink} style={{ flex: 1, fontSize: 15 }}>{t}</T>
-      {valor ? <T v="strong" color={colors.muted} style={{ fontSize: 15 }}>{valor}</T> : null}
-      {derecha ?? (onPress && !peligro ? <Icon name="chevron-forward" size={18} color={colors.muted} /> : null)}
-    </Pressable>
-  );
-}
+const Stat = ({ n, t }: { n: string; t: string }) => (
+  <View style={{ flex: 1, alignItems: 'center' }}>
+    <T v="h" style={{ fontSize: 18 }}>{n}</T>
+    <T v="tiny">{t}</T>
+  </View>
+);
 
 const st = StyleSheet.create({
-  head: { flexDirection: 'row', alignItems: 'center', gap: space(4), marginBottom: space(6) },
-  avatar: { width: 76, height: 76, borderRadius: 38, backgroundColor: colors.tomate, borderWidth: 3, borderColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
-  nombre: { fontFamily: fonts.display, fontSize: 24, color: colors.ink, paddingVertical: 2 },
-  planIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: colors.limon, borderWidth: 2, borderColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
-  invitar: { backgroundColor: colors.limon, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.ink, padding: space(5), marginTop: space(3), overflow: 'hidden' },
-  invitarTag: { position: 'absolute', right: -8, top: -22, transform: [{ rotate: '16deg' }] },
-  codigo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#fff', borderWidth: 2, borderColor: colors.ink, borderStyle: 'dashed', borderRadius: radius.sm, paddingHorizontal: 14, paddingVertical: 12, marginTop: space(4) },
-  lista: { backgroundColor: '#fff', borderRadius: radius.md, borderWidth: 2, borderColor: colors.line },
-  item: { flexDirection: 'row', alignItems: 'center', gap: space(3), paddingHorizontal: space(4), paddingVertical: space(4) },
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: space(2), marginBottom: space(4) },
+  iconoTop: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', ...sombra },
+  card: { backgroundColor: '#fff', borderRadius: radius.lg, padding: space(4), ...sombra },
+  stats: { flexDirection: 'row', marginVertical: space(4), paddingVertical: space(3), borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.line },
+  ganado: { flexDirection: 'row', alignItems: 'center', gap: space(3), backgroundColor: colors.ink, borderRadius: radius.md, padding: space(3) },
+  ganadoIcono: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.limon, alignItems: 'center', justifyContent: 'center' },
+  plan: { flexDirection: 'row', alignItems: 'center', gap: space(3), backgroundColor: colors.tomateSoft, borderRadius: radius.lg, padding: space(4), marginTop: space(4) },
+  proBtn: { backgroundColor: colors.tomate, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 7 },
+  head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: space(7), marginBottom: space(3) },
+  vacio: { alignItems: 'center', backgroundColor: '#fff', borderRadius: radius.lg, padding: space(5), ...sombra },
+  lista: { backgroundColor: '#fff', marginHorizontal: space(5), borderRadius: radius.lg, overflow: 'hidden', ...sombra },
 });
+
