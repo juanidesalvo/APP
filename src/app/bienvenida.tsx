@@ -9,9 +9,9 @@ import { producto } from '../lib/mercado';
 import { colors, fonts, radius, space } from '../lib/theme';
 
 const SLIDES = [
-  { titulo: 'Comprá y vendé ropa usada', texto: 'Miles de prendas de marca a precios que no vas a encontrar en ningún shopping.', fotos: ['p23', 'p06', 'p41'], precio: '$ 38.000' },
-  { titulo: 'Una foto y listo', texto: 'La IA escribe el título, la descripción y te dice a cuánto venderlo.', fotos: ['p36', 'p13', 'p29'], precio: '$ 98.000' },
-  { titulo: 'Seguro de punta a punta', texto: 'Pagás dentro de la app y, si no es lo que esperabas, te devolvemos la plata.', fotos: ['p45', 'p03', 'p18'], precio: '$ 26.000' },
+  { titulo: 'Comprá y vendé ropa usada', texto: 'Miles de prendas de marca a precios que no vas a encontrar en ningún shopping.', fotos: ['u13', 'u30', 'u52'], precio: '$ 89.000' },
+  { titulo: 'Una foto y listo', texto: 'La IA escribe el título, la descripción y te dice a cuánto venderlo.', fotos: ['u47', 'u22', 'u39'], precio: '$ 130.000' },
+  { titulo: 'Seguro de punta a punta', texto: 'Pagás dentro de la app y, si no es lo que esperabas, te devolvemos la plata.', fotos: ['u07', 'u20', 'u26'], precio: '$ 75.000' },
 ];
 
 export default function Bienvenida() {

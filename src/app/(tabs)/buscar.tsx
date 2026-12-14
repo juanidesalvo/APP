@@ -41,6 +41,7 @@ export default function Buscar() {
     if (params.cat) setCat(params.cat as CatId);
     if (params.filtro === 'ofertas') setSoloOfertas(true);
     if (params.filtro === 'envio') setEnvio(true);
+    if (params.filtro === 'nuevos') setOrden('nuevo');
   }
 
   const activo = !!(q.trim() || cat || talle || soloOfertas || envio || params.filtro);

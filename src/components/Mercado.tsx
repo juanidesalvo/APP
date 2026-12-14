@@ -28,7 +28,7 @@ export function Corazon({ id, size = 18, flotante = true, n }: { id: string; siz
 }
 
 /** Tarjeta de producto para grillas y carruseles. */
-export function ProductCard({ p, ancho }: { p: Producto; ancho: number }) {
+export function ProductCard({ p, ancho, alto = 1.3 }: { p: Producto; ancho: number; alto?: number }) {
   const off = descuento(p);
   return (
     <Pressable
@@ -36,51 +36,42 @@ export function ProductCard({ p, ancho }: { p: Producto; ancho: number }) {
         tap();
         router.push({ pathname: '/producto/[id]', params: { id: p.id } });
       }}
-      style={({ pressed }) => [{ width: ancho }, pressed && { opacity: 0.85 }]}
+      style={({ pressed }) => [{ width: ancho }, pressed && { opacity: 0.88 }]}
       accessibilityRole="button"
       accessibilityLabel={`${p.titulo}, ${pesos(p.precio)}`}
     >
       <View>
-        <Image source={p.foto} style={{ width: ancho, height: ancho * 1.3, borderRadius: radius.md, backgroundColor: colors.line }} />
-        {off ? (
-          <View style={st.off}>
-            <Text style={st.offText}>-{off}%</Text>
-          </View>
-        ) : null}
+        <Image source={p.foto} style={{ width: ancho, height: ancho * alto, borderRadius: 18, backgroundColor: '#ECEDF1' }} />
         <View style={{ position: 'absolute', top: 8, right: 8 }}>
-          <Corazon id={p.id} />
+          <Corazon id={p.id} size={16} />
         </View>
-        {p.envioGratis ? (
-          <View style={st.envio}>
-            <Icon name="cube" size={12} color={colors.okDark} />
-            <Text style={st.envioText}>Envío gratis</Text>
-          </View>
-        ) : null}
       </View>
-      <View style={{ paddingTop: 8, paddingHorizontal: 2, gap: 1 }}>
+      <View style={{ paddingTop: 9, paddingHorizontal: 2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
           <Text style={st.precio}>{pesos(p.precio)}</Text>
-          {p.antes ? <Text style={st.antes}>{pesos(p.antes)}</Text> : null}
+          {off ? <Text style={st.off}>-{off}%</Text> : null}
         </View>
         <Text style={st.titulo} numberOfLines={1}>{p.titulo}</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 }}>
-          <View style={st.talle}>
-            <Text style={st.talleText}>{p.talle}</Text>
-          </View>
-          <Text style={st.marca} numberOfLines={1}>{p.marca}</Text>
-        </View>
+        <Text style={st.marca} numberOfLines={1}>{p.talle === 'Único' ? 'Talle único' : `Talle ${p.talle}`} · {p.marca}</Text>
       </View>
     </Pressable>
   );
 }
 
-/** Grilla de 2 columnas. */
-export function Grilla({ items, ancho }: { items: Producto[]; ancho: number }) {
+/** Grilla de 2 columnas tipo Pinterest (alturas alternadas). */
+export function Grilla({ items, ancho, masonry = true }: { items: Producto[]; ancho: number; masonry?: boolean }) {
   const col = (ancho - space(3)) / 2;
+  const izq = items.filter((_, i) => i % 2 === 0);
+  const der = items.filter((_, i) => i % 2 === 1);
+  const alto = (i: number, lado: number) => (masonry ? ((i + lado) % 3 === 0 ? 1.5 : 1.22) : 1.3);
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: space(3), rowGap: space(5) }}>
-      {items.map((p) => (
-        <ProductCard key={p.id} p={p} ancho={col} />
+    <View style={{ flexDirection: 'row', gap: space(3), alignItems: 'flex-start' }}>
+      {[izq, der].map((lista, lado) => (
+        <View key={lado} style={{ width: col, gap: space(5) }}>
+          {lista.map((p, i) => (
+            <ProductCard key={p.id} p={p} ancho={col} alto={alto(i, lado)} />
+          ))}
+        </View>
       ))}
     </View>
   );
@@ -197,19 +188,13 @@ export function ItemMenu({ icon, t, sub, onPress, derecha, color = colors.ink }:
 }
 
 const st = StyleSheet.create({
-  corazon: { width: 34, height: 34, borderRadius: 17, backgroundColor: 'rgba(255,255,255,0.94)', alignItems: 'center', justifyContent: 'center' },
+  corazon: { width: 30, height: 30, borderRadius: 15, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center' },
   likes: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.ink },
-  off: { position: 'absolute', top: 8, left: 8, backgroundColor: colors.tomate, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3 },
-  offText: { fontFamily: fonts.bodyBlack, fontSize: 12, color: '#fff' },
-  envio: { position: 'absolute', bottom: 8, left: 8, flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.okSoft, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3 },
-  envioText: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.okDark },
-  precio: { fontFamily: fonts.bodyBlack, fontSize: 17, color: colors.ink },
-  antes: { fontFamily: fonts.body, fontSize: 13, color: colors.muted, textDecorationLine: 'line-through' },
-  titulo: { fontFamily: fonts.body, fontSize: 14, color: colors.ink2 },
-  talle: { borderWidth: 1.5, borderColor: colors.line, borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 },
-  talleText: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.ink },
-  marca: { fontFamily: fonts.body, fontSize: 12.5, color: colors.muted, flex: 1 },
-  buscador: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#fff', borderRadius: radius.pill, paddingHorizontal: 16, height: 48, borderWidth: 1.5, borderColor: colors.line },
+  off: { fontFamily: fonts.bodyBold, fontSize: 12.5, color: colors.tomate },
+  precio: { fontFamily: fonts.bodyBlack, fontSize: 16, color: colors.ink, letterSpacing: -0.2 },
+  titulo: { fontFamily: fonts.body, fontSize: 13.5, color: colors.ink2, marginTop: 1 },
+  marca: { fontFamily: fonts.body, fontSize: 12.5, color: colors.muted, marginTop: 1 },
+  buscador: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#ECEDF2', borderRadius: radius.pill, paddingHorizontal: 16, height: 46 },
   buscadorPh: { fontFamily: fonts.body, fontSize: 15, color: colors.placeholder },
   buscadorInput: { flex: 1, fontFamily: fonts.body, fontSize: 15, color: colors.ink, height: 46, outlineWidth: 0 },
   seccion: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: space(7), marginBottom: space(3) },
