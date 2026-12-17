@@ -1,4 +1,4 @@
-# Tienda Plato Lleno
+# Tienda Cucha Club
 
 Sitio estático (`index.html` + `img/`) con una función de Vercel (`api/pagar.js`) que crea el pago en Mercado Pago.
 

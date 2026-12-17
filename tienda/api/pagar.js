@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
   if (!items.length) return res.status(400).json({ error: "El carrito está vacío." });
   if (!auto && neto < MIN_GRATIS) items.push({ id: "envio", title: "Envío a domicilio", quantity: 1, unit_price: ENVIO, currency_id: "ARS" });
 
-  const pedido = "PL-" + Date.now().toString(36).toUpperCase();
+  const pedido = "CC-" + Date.now().toString(36).toUpperCase();
   const sitio = process.env.SITE_URL || `https://${req.headers["x-forwarded-host"] || req.headers.host}`;
   const vuelta = (estado) => `${sitio}/?pago=${estado}&pedido=${pedido}`;
   const entrega = `${cliente.nombre} | ${cliente.wa} | ${cliente.dir}, ${cliente.barrio}`;
@@ -47,7 +47,7 @@ module.exports = async (req, res) => {
       // Se ve en el detalle del cobro en Mercado Pago: número de pedido y a dónde entregar.
       external_reference: `${pedido} | ${entrega}`.slice(0, 256),
       metadata: { pedido, ...cliente },
-      statement_descriptor: "PLATO LLENO",
+      statement_descriptor: "CUCHA CLUB",
     }),
   });
   const j = await r.json().catch(() => ({}));
