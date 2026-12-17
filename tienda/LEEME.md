@@ -22,5 +22,5 @@ Sitio estático (`index.html`, `img/`, `prod/`, `vid/`) con una función de Verc
 
 ## Páginas para anuncios y lista de espera
 
-- `l/<nombre>.html`: página corta para llevar tráfico de anuncios (pretal, fuente, bolso y alfombra olfativa). El botón manda a `/?comprar=<nombre>`, que agrega el producto y abre el carrito, y conserva las etiquetas `utm_*` del anuncio. No se indexan en Google.
+- `l/<nombre>.html`: página corta para llevar tráfico de anuncios (pretal, bolso y alfombra olfativa; la fuente se sacó porque no tiene proveedor confirmado). El botón manda a `/?comprar=<nombre>`, que agrega el producto y abre el carrito, y conserva las etiquetas `utm_*` del anuncio. No se indexan en Google.
 - `espera.html`: lista de espera con 10% para la primera compra. Guarda en `/api/espera`; si falla, avisa que no se anotó.
