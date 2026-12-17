@@ -773,7 +773,7 @@ function envioTxt(cp,monto){const z=zona(cp);if(!z)return{ok:false,t:"Ese códig
   return{ok:true,z,t:`Envío a <b>${z.z}</b>: ${gratis?"<b>gratis</b>":`<b>${plata(z.c)}</b>`}. Llega entre el <b>${dia(habil(z.d[0]))}</b> y el <b>${dia(habil(z.d[1]))}</b>.${gratis||monto==null?"":` Gratis si tu compra llega a ${plata(MIN_GRATIS)}.`}`}}
 
 let F={esp:[],cat:[],q:"",ord:""},tab="perro",carrito=[],hecho=null,qv=null,cp=lee("cc-cp")||"",cupon=lee("cc-cupon")||"";
-if(!CUPONES[cupon])cupon="";
+{const d=+lee("cc-cupon-d");if(cupon&&!CUPONES[cupon]&&d>0&&d<.5)CUPONES[cupon]=d;else if(!CUPONES[cupon])cupon=""}
 try{const g=JSON.parse(lee("cc-cart")||"[]");if(Array.isArray(g))carrito=g.filter(l=>prod(l.id)&&l.q>0).map(l=>({id:l.id,q:+l.q}))}catch(e){}
 const guardar=()=>pone("cc-cart",JSON.stringify(carrito));
 
@@ -950,8 +950,13 @@ function abrir(o){
 }
 function sumar(id,q){hecho=null;carrito.push({id,q:q||1});fusionar();carro()}
 function ayudin(o){$("#ayudin-panel").classList.toggle("ver",o);$(".ayudin .bot").setAttribute("aria-expanded",o)}
+// Cupones de amigos y premios: los valida el servidor (api/cupon). El precio final lo calcula api/pagar.
+function cuponRemoto(c,error){const m=document.querySelector('#pedido [name="mail"]');
+  fetch("/api/cupon?c="+encodeURIComponent(c)+(m&&m.value?"&m="+encodeURIComponent(m.value):"")).then(r=>r.json().then(j=>({r,j})))
+  .then(({r,j})=>{if(r.ok&&j.descuento){CUPONES[j.cupon]=j.descuento;ponerCupon(j.cupon);carro();avisar("Cupón "+j.cupon+" aplicado",Math.round(j.descuento*100)+" % de descuento en tu compra","img/icono.svg")}else error(j.error||"Ese cupón no existe o ya venció.")})
+  .catch(()=>error("No pudimos revisar el cupón. Probá de nuevo en un rato."))}
 function ponerCp(v){cp=String(v||"").trim();pone("cc-cp",zona(cp)?cp:null);return envioTxt(cp)}
-function ponerCupon(c){cupon=c;pone("cc-cupon",c||null);$("#oferta").classList.remove("ver")}
+function ponerCupon(c){cupon=c;pone("cc-cupon",c||null);pone("cc-cupon-d",c?String(CUPONES[c]):null);$("#oferta").classList.remove("ver")}
 
 /* ---------- eventos ---------- */
 document.addEventListener("click",e=>{
@@ -1007,7 +1012,7 @@ document.addEventListener("submit",e=>{
   if(f.id=="busca"){F.q=$("#q").value;listas();$("#catalogo").scrollIntoView();return}
   if(f.dataset.cp){const r=ponerCp(f.querySelector("input").value),monto=f.dataset.cp=="qv"?prod(qv.id).p:null,x=envioTxt(cp,monto);
     const out=f.dataset.cp=="home"?$("#cp-home-r"):document.querySelector(`[data-cp-r="${f.dataset.cp}"]`);out.className="cp-r "+(x.ok?"ok":"mal");out.innerHTML=x.t;if(r.ok)carro();return}
-  if(f.id=="f-cupon"){const c=String(new FormData(f).get("c")||"").trim().toUpperCase();if(CUPONES[c]){ponerCupon(c);carro()}else $("#cupon-msg").textContent=c?"Ese cupón no existe o ya venció.":"Escribí el código del cupón.";return}
+  if(f.id=="f-cupon"){const c=String(new FormData(f).get("c")||"").trim().toUpperCase();if(CUPONES[c]){ponerCupon(c);carro()}else if(!c)$("#cupon-msg").textContent="Escribí el código del cupón.";else cuponRemoto(c,t=>$("#cupon-msg").textContent=t);return}
   if(f.id=="f-seguir"){const n=$("#n-pedido").value.trim().toUpperCase(),o=$("#seguir-r");
     if(!/^CC-[A-Z0-9]{4,}$/.test(n)){o.className="cp-r mal";o.textContent="Revisá el número: empieza con CC- y lo encontrás en el comprobante de Mercado Pago.";return}
     o.className="cp-r";o.textContent="Buscando tu pedido…";
@@ -1032,7 +1037,7 @@ document.addEventListener("submit",e=>{
   const bot=f.querySelector("button.btn");bot.disabled=true;bot.textContent="Abriendo Mercado Pago…";
   const falla=t=>{aviso(t);bot.disabled=false;bot.textContent="Pagar con Mercado Pago"};
   fetch("/api/pagar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-    items:carrito.map(l=>({id:l.id,q:l.q})),cupon,
+    items:carrito.map(l=>({id:l.id,q:l.q})),cupon,origen:(()=>{try{const o=JSON.parse(lee("cc-origen")||"null");return o&&Date.now()-o.t<30*864e5?o:null}catch(e){return null}})(),
     cliente:{nombre:d.get("nombre"),dir:d.get("dir"),barrio:d.get("barrio"),cp:d.get("cp"),wa:d.get("wa"),mail:d.get("mail")}})})
   .then(r=>r.json().then(j=>({ok:r.ok,j})))
   .then(({ok,j})=>{if(ok&&j.url){guardar();location.href=j.url;return}falla((j&&j.error)||"No pudimos abrir el pago. No se cobró nada. Probá de nuevo en un rato.")})
@@ -1046,6 +1051,15 @@ $("#fiscal").textContent=[TIENDA.razon,TIENDA.cuit&&"CUIT "+TIENDA.cuit,TIENDA.d
 if(cp){const x=envioTxt(cp);$("#cp-home").value=cp;const o=$("#cp-home-r");o.className="cp-r "+(x.ok?"ok":"mal");o.innerHTML=x.t}
 
 lateral();listas();
+(function(){const q=new URLSearchParams(location.search);let cambio=false;
+  // Anuncios: utm_source / utm_campaign / utm_content quedan guardados 30 días para saber qué anuncio vende.
+  if(q.get("utm_source")){pone("cc-origen",JSON.stringify({s:q.get("utm_source"),c:q.get("utm_campaign")||"",n:q.get("utm_content")||"",t:Date.now()}));["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>q.delete(k));cambio=true}
+  // Carrito guardado (mails de carrito abandonado y de recompra): ?carrito=a10.1,a16.2
+  const c=q.get("carrito");if(c){const items=c.split(",").map(x=>x.split(".")).filter(([id,n])=>prod(id)&&+n>0).map(([id,n])=>({id,q:Math.min(20,+n)}));
+    if(items.length){items.forEach(l=>{const e=carrito.find(x=>x.id==l.id);e?e.q=Math.max(e.q,l.q):carrito.push(l)});hecho=null;guardar();carro();abrir(true)}q.delete("carrito");cambio=true}
+  // Código de un amigo (?ref=) o cupón de premio (?cupon=)
+  const k=(q.get("ref")||q.get("cupon")||"").trim().toUpperCase();if(k){if(CUPONES[k]){ponerCupon(k);carro()}else cuponRemoto(k,t=>avisar("No pudimos aplicar el cupón",t,"img/icono.svg"));q.delete("ref");q.delete("cupon");cambio=true}
+  if(cambio){const r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}})();
 (function(){const k=location.hash.slice(1);if(PAG[k]){history.replaceState(null,"",location.pathname+location.search);abrirPag(k)}})();
 (function(){const q=new URLSearchParams(location.search),s=q.get("seguir");if(!s)return;history.replaceState(null,"",location.pathname);
   $("#n-pedido").value=s;$("#seguimiento").scrollIntoView();$("#f-seguir").requestSubmit()})();

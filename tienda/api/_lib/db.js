@@ -17,11 +17,11 @@ async function q(ruta, { method = "GET", body } = {}) {
 }
 
 const listar = (tabla, filtro = "") => q(`${tabla}?${filtro}`);
-const uno = async (tabla, id) => (await q(`${tabla}?id=eq.${encodeURIComponent(id)}`))[0] || null;
+const uno = async (tabla, id, col = "id") => (await q(`${tabla}?${col}=eq.${encodeURIComponent(id)}`))[0] || null;
 const insertar = async (tabla, fila) => (await q(tabla, { method: "POST", body: fila }))[0];
 // Cambia solo las filas que cumplen el filtro y devuelve las cambiadas (sirve para no procesar dos veces lo mismo).
 const actualizar = (tabla, filtro, cambios) => q(`${tabla}?${filtro}`, { method: "PATCH", body: cambios });
 
 const nota = (historial, texto) => [...(historial || []), { en: new Date().toISOString(), texto }];
 
-module.exports = { hayBase, listar, uno, insertar, actualizar, nota };
+module.exports = { q, hayBase, listar, uno, insertar, actualizar, nota };

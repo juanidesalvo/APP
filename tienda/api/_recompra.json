@@ -1,0 +1,13 @@
+{
+  "_nota": "Días desde la compra para el mail de recompra, motivo y productos sugeridos. Los que no están usan 'otros'.",
+  "a1": { "dias": 45, "motivo": "Con la fuente andando, el agua fresca ya es costumbre. Para que también la tenga cuando salen:", "sugeridos": ["a19", "a3", "a2"] },
+  "a2": { "dias": 45, "motivo": "Con las comidas resueltas, lo que más se pide después es el agua siempre limpia:", "sugeridos": ["a1", "a3", "a19"] },
+  "a13": { "dias": 45, "motivo": "Si ya salen a pasear todos los días, esto hace los paseos más fáciles:", "sugeridos": ["a19", "a20", "a12"] },
+  "a15": { "dias": 30, "motivo": "Los juguetes de los que más muerden se gastan. Para que no se aburra:", "sugeridos": ["a16", "a17", "a15"] },
+  "a16": { "dias": 45, "motivo": "Si le gustó buscar premios en la alfombra, estos lo mantienen entretenido:", "sugeridos": ["a15", "a17"] },
+  "a17": { "dias": 45, "motivo": "Después de tanto juego, un buen lugar para descansar:", "sugeridos": ["a4", "a15"] },
+  "a18": { "dias": 60, "motivo": "Para seguir con el cuidado en casa:", "sugeridos": ["a4", "a20"] },
+  "a7": { "dias": 45, "motivo": "Para que el rincón del gato quede completo:", "sugeridos": ["a6", "a5", "a1"] },
+  "a5": { "dias": 60, "motivo": "Si la cama cueva le gustó, mirá lo que más eligen los gatos:", "sugeridos": ["a6", "a1", "a7"] },
+  "otros": { "dias": 60, "motivo": "Lo que más eligen otros clientes:", "sugeridos": ["a1", "a13", "a16"] }
+}

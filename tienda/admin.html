@@ -24,6 +24,14 @@ input{border:1px solid var(--linea);border-radius:10px;padding:9px 11px;font:inh
 #login{max-width:380px;margin:60px auto;text-align:center}#login input{width:100%;margin:12px 0}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--noche);color:#fff;padding:10px 16px;border-radius:999px;display:none}
 .vacio{color:var(--gris)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.tabs button{border:0;border-radius:999px;min-height:40px;padding:0 16px;font-weight:700;background:#fff;color:var(--noche);cursor:pointer;border:1px solid var(--linea)}.tabs button.on{background:var(--noche);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px}.kpi b{display:block;font-size:24px;line-height:1.2}.kpi span{font-size:13px;color:var(--gris)}.kpi.dest{background:var(--noche);color:#fff}.kpi.dest span{color:#c9cbe0}
+.barras{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px;display:flex;align-items:flex-end;gap:3px;height:170px}
+.barras div{flex:1;background:var(--rojo);border-radius:4px 4px 0 0;min-height:2px;position:relative}.barras div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--noche);color:#fff;font-size:12px;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.scroll{overflow-x:auto}table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}table.t th,table.t td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--linea)}table.t th{font-size:12px;color:var(--gris);font-weight:700}table.t td.n,table.t th.n{text-align:right;white-space:nowrap}
+form.gasto{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}form.gasto input{flex:1 1 130px}
+.nota{font-size:13px;color:var(--gris);margin-top:6px}.est{color:#e0a800;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -31,8 +39,20 @@ input{border:1px solid var(--linea);border-radius:10px;padding:9px 11px;font:inh
 <main>
   <form id="login" hidden><p>Escribí la clave del panel (la variable ADMIN_KEY de Vercel).</p><input id="clave" type="password" autocomplete="current-password" aria-label="Clave"><button class="a r">Entrar</button></form>
   <div id="panel" hidden>
-    <h2>Compras a proveedores</h2><div id="compras"></div>
-    <h2>Pedidos</h2><div id="pedidos"></div>
+    <nav class="tabs" id="tabs"><button data-v="pedidos" class="on">Pedidos</button><button data-v="numeros">Números</button><button data-v="resenas">Reseñas</button></nav>
+    <div id="v-pedidos">
+      <h2>Compras a proveedores</h2><div id="compras"></div>
+      <h2>Pedidos</h2><div id="pedidos"></div>
+    </div>
+    <div id="v-numeros" hidden>
+      <div class="tabs" id="periodo" style="margin-top:18px"><button data-d="7">7 días</button><button data-d="30" class="on">30 días</button><button data-d="90">90 días</button></div>
+      <div id="numeros"></div>
+      <h2>Gasto en publicidad</h2>
+      <p class="nota">Cargá lo que gastás en anuncios. Usá en el canal y la campaña los mismos nombres que pusiste en el link del anuncio (utm_source y utm_campaign), así se cruza con las ventas.</p>
+      <form class="gasto" id="f-gasto"><input type="date" id="g-fecha" aria-label="Fecha" required><input id="g-canal" placeholder="Canal (instagram)" aria-label="Canal" required><input id="g-campana" placeholder="Campaña (opcional)" aria-label="Campaña"><input id="g-monto" type="number" min="1" placeholder="Monto $" aria-label="Monto" required><button class="a r">Agregar</button></form>
+      <div id="gastos"></div>
+    </div>
+    <div id="v-resenas" hidden><h2>Reseñas de clientes</h2><p class="nota">Solo se muestran en la tienda las que aprobás.</p><div id="resenas"></div></div>
   </div>
 </main>
 <div id="msg" role="status"></div>
@@ -44,7 +64,7 @@ const fecha=d=>new Date(d).toLocaleString("es-AR",{day:"2-digit",month:"2-digit"
 const NOMBRES={pagado:"pagado",comprado:"comprado",en_camino:"en camino",entregado:"entregado",cancelado:"cancelado",problema:"problema",armada:"por pedir",enviada:"pedida",pagada:"pagada",retirada:"retirada"};
 let clave=sessionStorage.getItem("cc-clave")||"";
 function aviso(t){const m=$("#msg");m.textContent=t;m.style.display="block";clearTimeout(aviso.t);aviso.t=setTimeout(()=>m.style.display="none",3500)}
-async function api(metodo,cuerpo){const r=await fetch("/api/admin",{method:metodo,headers:{"x-clave":clave,"Content-Type":"application/json"},body:cuerpo?JSON.stringify(cuerpo):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Error "+r.status);return j}
+async function api(metodo,cuerpo,qs){const r=await fetch("/api/admin"+(qs||""),{method:metodo,headers:{"x-clave":clave,"Content-Type":"application/json"},body:cuerpo?JSON.stringify(cuerpo):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Error "+r.status);return j}
 async function cargar(){
   try{const {pedidos,compras}=await api("GET");$("#login").hidden=true;$("#panel").hidden=false;$("#salir").hidden=false;
     $("#compras").innerHTML=compras.length?compras.map(c=>`<div class="tarjeta"><div class="fila"><b>${esc(c.id)} · ${esc(c.proveedor)} · ${plata(c.costo_total)}</b><span class="chip ${esc(c.estado)}">${NOMBRES[c.estado]||esc(c.estado)}</span></div>
@@ -55,6 +75,38 @@ async function cargar(){
       ${["entregado","cancelado"].includes(p.estado)?"":`<div class="acc">${p.estado!="en_camino"?`<button class="a" data-p="${esc(p.id)}" data-x="en_camino">En camino</button>`:""}<button class="a" data-p="${esc(p.id)}" data-x="entregado">Entregado</button><button class="a s" data-p="${esc(p.id)}" data-x="problema">Problema</button><button class="a r" data-p="${esc(p.id)}" data-x="cancelado">Cancelar</button></div>`}</div>`).join(""):`<p class="vacio">Todavía no hay pedidos pagados.</p>`;
   }catch(e){if(/Clave/.test(e.message)){sessionStorage.removeItem("cc-clave");clave="";$("#panel").hidden=true;$("#login").hidden=false;if(clave)aviso(e.message)}else aviso(e.message)}
 }
+const pct=x=>x==null?"–":Math.round(x*100)+" %";
+let periodo=30,vista="pedidos";
+function tabla(cols,filas){return `<div class="scroll"><table class="t"><thead><tr>${cols.map(c=>`<th class="${c[1]?"n":""}">${c[0]}</th>`).join("")}</tr></thead><tbody>${filas.join("")||`<tr><td colspan="${cols.length}" class="vacio">Sin datos todavía.</td></tr>`}</tbody></table></div>`}
+async function cargarNumeros(){
+  try{const n=await api("GET",undefined,"?vista=numeros&dias="+periodo),r=n.resumen,max=Math.max(1,...n.porDia.map(d=>d.monto));
+    $("#numeros").innerHTML=`<h2>Últimos ${n.dias} días</h2><div class="kpis">
+      <div class="kpi dest"><span>Facturado</span><b>${plata(r.facturado)}</b><span>${r.ventas} venta(s)</span></div>
+      <div class="kpi"><span>Ganancia estimada</span><b>${plata(r.margen)}</b><span>descontando mayorista, Mercado Pago, envíos (${plata(r.costoEnvios)}, estimado) y publicidad</span></div>
+      <div class="kpi"><span>Ticket promedio</span><b>${plata(r.ticket)}</b></div>
+      <div class="kpi"><span>Publicidad</span><b>${plata(r.gastoPublicidad)}</b><span>${r.costoPorVenta==null?"–":plata(r.costoPorVenta)+" por venta"}</span></div>
+      <div class="kpi"><span>Terminan de pagar</span><b>${pct(r.tasaPago)}</b><span>${r.abandonados} carrito(s) sin pagar</span></div>
+      <div class="kpi"><span>Referidos</span><b>${r.referidos.usos}</b><span>compras con código de amigo · ${r.referidos.codigos} códigos</span></div>
+      <div class="kpi"><span>Reseñas</span><b>${r.resenas.promedio==null?"–":r.resenas.promedio.toFixed(1)+" ★"}</b><span>${r.resenas.cantidad} en total · ${r.resenas.pendientes} sin aprobar</span></div>
+    </div>
+    ${r.ventasSinCosto?`<p class="nota">Hay ${plata(r.ventasSinCosto)} vendidos en productos sin costo mayorista cargado: para no inflar la ganancia, se cuentan como sin margen.</p>`:""}
+    <h2>Ventas por día</h2><div class="barras">${n.porDia.map(d=>`<div style="height:${Math.round(d.monto/max*100)}%" data-t="${d.fecha.slice(5)}: ${plata(d.monto)} (${d.ventas})"></div>`).join("")}</div>
+    <h2>De dónde vienen las ventas</h2>${tabla([["Fuente"],["Campaña"],["Ventas",1],["Facturado",1],["Gasto",1],["Costo por venta",1],["Retorno",1]],n.origenes.map(o=>`<tr><td>${esc(o.fuente)}</td><td>${esc(o.campana||"–")}</td><td class="n">${o.ventas}</td><td class="n">${plata(o.ingresos)}</td><td class="n">${o.gasto?plata(o.gasto):"–"}</td><td class="n">${o.costoPorVenta==null?"–":plata(o.costoPorVenta)}</td><td class="n">${o.retorno==null?"–":o.retorno.toFixed(1)+"x"}</td></tr>`))}
+    <p class="nota">Retorno = facturado ÷ gasto. Más de 3x suele dejar ganancia con nuestros márgenes.</p>
+    <h2>Productos</h2>${tabla([["Producto"],["Unidades",1],["Facturado",1],["Costo",1],["Margen",1]],n.productos.map(p=>`<tr><td>${esc(p.t)}</td><td class="n">${p.unidades}</td><td class="n">${plata(p.ingresos)}</td><td class="n">${p.conCosto?plata(p.costo):"sin cargar"}</td><td class="n">${p.margen==null?"–":plata(p.margen)+" ("+pct(p.margen/p.ingresos)+")"}</td></tr>`))}`;
+    $("#gastos").innerHTML=tabla([["Fecha"],["Canal"],["Campaña"],["Monto",1],[""]],n.gastos.map(g=>`<tr><td>${esc(g.fecha)}</td><td>${esc(g.canal)}</td><td>${esc(g.campana||"–")}</td><td class="n">${plata(g.monto)}</td><td class="n"><button class="a s" data-borrar="${+g.id}">Borrar</button></td></tr>`));
+  }catch(e){aviso(e.message)}}
+async function cargarResenas(){
+  try{const {resenas}=await api("GET",undefined,"?vista=resenas");
+    $("#resenas").innerHTML=resenas.length?resenas.map(r=>`<div class="tarjeta"><div class="fila"><b><span class="est">${"★".repeat(r.estrellas)}${"☆".repeat(5-r.estrellas)}</span> · ${esc(r.nombre||"Cliente")} · ${esc(r.producto)}</b><button class="a ${r.publicar?"s":""}" data-resena="${+r.id}" data-pub="${r.publicar?0:1}">${r.publicar?"Ocultar":"Mostrar en la tienda"}</button></div><div class="det">${esc(r.texto||"Sin comentario")}<br>Pedido ${esc(r.pedido)} · ${fecha(r.creado)}</div></div>`).join(""):`<p class="vacio">Todavía no hay reseñas. Llegan solas 7 días después de cada entrega.</p>`;
+  }catch(e){aviso(e.message)}}
+function verVista(v){vista=v;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));["pedidos","numeros","resenas"].forEach(k=>$("#v-"+k).hidden=k!=v);if(v=="numeros")cargarNumeros();if(v=="resenas")cargarResenas();if(v=="pedidos")cargar()}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)verVista(b.dataset.v)});
+$("#periodo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;periodo=+b.dataset.d;document.querySelectorAll("#periodo button").forEach(x=>x.classList.toggle("on",x===b));cargarNumeros()});
+$("#g-fecha").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("#f-gasto").addEventListener("submit",async e=>{e.preventDefault();try{await api("POST",{gasto:{fecha:$("#g-fecha").value,canal:$("#g-canal").value,campana:$("#g-campana").value,monto:$("#g-monto").value}});$("#g-monto").value="";aviso("Gasto agregado.");cargarNumeros()}catch(err){aviso(err.message)}});
+document.addEventListener("click",async e=>{const b=e.target.closest("button[data-borrar],button[data-resena]");if(!b)return;b.disabled=true;
+  try{if(b.dataset.borrar){await api("POST",{borrarGasto:+b.dataset.borrar});cargarNumeros()}else{await api("POST",{resena:+b.dataset.resena,publicar:b.dataset.pub=="1"});cargarResenas()}}catch(err){aviso(err.message);b.disabled=false}});
 $("#login").addEventListener("submit",e=>{e.preventDefault();clave=$("#clave").value.trim();sessionStorage.setItem("cc-clave",clave);cargar()});
 $("#salir").onclick=()=>{sessionStorage.removeItem("cc-clave");location.reload()};
 document.addEventListener("click",async e=>{const b=e.target.closest("button[data-x]");if(!b)return;

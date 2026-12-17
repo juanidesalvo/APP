@@ -6,6 +6,8 @@ const { alDueno, esc, plata } = require("./_lib/mail");
 const { avisarCliente, detalle } = require("./_lib/cliente");
 const { procesar } = require("./_lib/procesar");
 const { PRODUCTOS_PROV, sitio } = require("./_lib/config");
+const cupones = require("./_lib/cupones");
+const { premiarReferido } = require("./_lib/crecimiento");
 
 // Firma x-signature de Mercado Pago. Si no hay clave cargada, se confía igual en la consulta del pago.
 function firmaValida(req, id) {
@@ -47,12 +49,20 @@ module.exports = async (req, res) => {
 
     const costo = ped.items.reduce((s, i) => s + (PRODUCTOS_PROV[i.id] ? PRODUCTOS_PROV[i.id].costo * i.q : 0), 0);
     const sinCosto = ped.items.filter((i) => !PRODUCTOS_PROV[i.id]).length;
-    const mandado = await avisarCliente(ped, "pagado", sitio(req));
+    // Cupón usado: suma un uso y, si era el código de un amigo, le manda su premio.
+    let referido = null, premio = false;
+    try {
+      if (ped.cupon && !cupones.FIJOS[ped.cupon]) { const k = await cupones.usar(ped.cupon); premio = await premiarReferido(k, ped, sitio(req)); }
+      referido = await cupones.codigoReferido(ped);
+    } catch (e) { console.error("referidos", e.message); }
+    const mandado = await avisarCliente(ped, "pagado", sitio(req), { referido });
     let compras = { html: "" };
     try { compras = await procesar(); } catch (e) { console.error("procesar", e.message); }
     await alDueno(`Venta ${ped.id}: ${plata(ped.total)}`, `<p><b>${esc(ped.cliente.nombre)}</b> · ${esc(ped.cliente.wa)} · ${esc(ped.cliente.mail)}</p>${detalle(ped)}
       <p>Costo mayorista ${plata(costo)}${sinCosto ? ` (sin contar ${sinCosto} producto/s sin proveedor)` : ""}. Margen bruto antes de comisión y envío: ${plata(ped.total - ped.envio_cobrado - costo)}.</p>
-      <p>${mandado ? "El cliente ya recibió su confirmación por mail." : "Al cliente no se le mandó mail (los avisos automáticos están apagados)."}</p>${compras.html}`);
+      <p>${mandado ? "El cliente ya recibió su confirmación por mail." : "Al cliente no se le mandó mail (falta configurar el correo o los avisos están apagados)."}</p>
+      ${ped.cupon ? `<p>Usó el cupón ${esc(ped.cupon)}${premio ? "; quien se lo pasó ya recibió su 10 % de premio" : ""}.</p>` : ""}
+      ${ped.origen ? `<p>Llegó desde ${esc(ped.origen.fuente || "?")}${ped.origen.campana ? `, campaña ${esc(ped.origen.campana)}` : ""}.</p>` : ""}${compras.html}`);
   } else if (["rejected", "cancelled", "refunded", "charged_back"].includes(pago.status) && ["esperando_pago", "pagado"].includes(p.estado)) {
     await db.actualizar("cc_pedidos", `id=eq.${p.id}`, { estado: p.estado === "pagado" ? "problema" : "esperando_pago", historial: db.nota(p.historial, `Pago ${id}: ${pago.status}`) });
     if (p.estado === "pagado") await alDueno(`Pago ${pago.status} en ${p.id}`, `<p>Mercado Pago marcó el pago del pedido ${esc(p.id)} como ${esc(pago.status)}. Revisalo antes de comprar.</p>`);

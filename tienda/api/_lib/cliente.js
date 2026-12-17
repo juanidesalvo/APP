@@ -67,8 +67,47 @@ function boton(texto, link, color = C.rojo) {
     <a href="${esc(link)}" style="display:inline-block;padding:14px 28px;${FUENTE};font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px">${texto}</a></td></tr></table>`;
 }
 
+// Marco común de todos los mails al cliente: logo, franja de color con el título, cuerpo y pie.
+// Con baja (mails de marketing) suma el link para no recibir más.
+function plantilla({ asunto, previa, fondo, tinta, etiqueta, titulo, bajada, cuerpo, sitio, baja }) {
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(asunto)}</title></head>
+<body style="margin:0;padding:0;background:${C.crema}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(previa)}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.crema}"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden">
+  <tr><td align="center" style="background:${C.noche};padding:22px 24px">
+    ${sitio ? `<a href="${sitio}"><img src="${sitio}/img/logo-mail.png" width="190" height="39" alt="Cucha Club" style="display:block;width:190px;height:auto;border:0"></a>` : `<div style="${FUENTE};font-size:24px;font-weight:800;color:${C.amarillo}">Cucha Club</div>`}
+  </td></tr>
+  <tr><td align="center" style="background:${fondo};padding:30px 28px 28px;${FUENTE}">
+    <div style="display:inline-block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:${tinta};opacity:.85">${etiqueta}</div>
+    <div style="font-size:30px;line-height:36px;font-weight:800;color:${tinta};margin-top:8px">${titulo}</div>
+    <div style="font-size:16px;line-height:23px;color:${tinta};margin-top:8px">${bajada}</div>
+  </td></tr>
+  ${cuerpo}
+  <tr><td style="padding:22px 28px 26px;${FUENTE};font-size:13px;line-height:20px;color:${C.gris};text-align:center">
+    ¿Dudas? Respondé este mail y te contestamos nosotros, no un robot.
+  </td></tr>
+  <tr><td align="center" style="background:${C.noche};padding:18px 24px;${FUENTE};font-size:12px;line-height:19px;color:#c9cbe0">
+    Cucha Club · Accesorios para perros y gatos${sitio ? `<br><a href="${sitio}" style="color:${C.amarillo};text-decoration:none">Ir a la tienda</a> · <a href="${sitio}/#arrepentimiento" style="color:#c9cbe0">Botón de arrepentimiento</a>` : ""}
+    ${baja ? `<br><a href="${esc(baja)}" style="color:#9fa3c0">No quiero recibir más estos mails</a>` : ""}
+  </td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+}
+
+function bloqueReferido(codigo, sitio) {
+  const link = sitio ? `${sitio}/?ref=${encodeURIComponent(codigo)}` : "";
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px"><tr><td align="center" style="background:${C.noche};border-radius:16px;padding:22px 20px;${FUENTE}">
+    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:${C.amarillo};font-weight:800">Regalá 10 % y ganá 10 %</div>
+    <div style="font-size:15px;line-height:22px;color:#ffffff;margin:8px 0 12px">Pasale tu código a quien tenga perro o gato. Tiene 10 % en su primera compra y, cuando compra, te mandamos otro 10 % para vos.</div>
+    <div style="display:inline-block;background:${C.amarillo};color:${C.noche};font-size:22px;font-weight:800;letter-spacing:2px;padding:10px 20px;border-radius:12px">${esc(codigo)}</div>
+    ${link ? `<div style="font-size:13px;color:#c9cbe0;margin-top:10px">O compartí este link: <a href="${esc(link)}" style="color:${C.amarillo}">${esc(link.replace(/^https?:\/\//, ""))}</a></div>` : ""}
+  </td></tr></table>`;
+}
+
 // Arma el mail completo de un paso. Devuelve { asunto, html, texto } o null si el paso no lleva mail.
-function armar(p, paso, sitio) {
+function armar(p, paso, sitio, extra = {}) {
   const nombre = esc(primerNombre(p));
   const env = p.envio || {};
   const seguir = sitio ? `${sitio}/?seguir=${encodeURIComponent(p.id)}` : "";
@@ -103,19 +142,7 @@ function armar(p, paso, sitio) {
   }[paso];
   if (!P) return null;
 
-  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(P.asunto)}</title></head>
-<body style="margin:0;padding:0;background:${C.crema}">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(P.previa)}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.crema}"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden">
-  <tr><td align="center" style="background:${C.noche};padding:22px 24px">
-    ${sitio ? `<a href="${sitio}"><img src="${sitio}/img/logo-mail.png" width="190" height="39" alt="Cucha Club" style="display:block;width:190px;height:auto;border:0"></a>` : `<div style="${FUENTE};font-size:24px;font-weight:800;color:${C.amarillo}">Cucha Club</div>`}
-  </td></tr>
-  <tr><td align="center" style="background:${P.fondo};padding:30px 28px 28px;${FUENTE}">
-    <div style="display:inline-block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:${P.tinta};opacity:.85">${P.etiqueta}</div>
-    <div style="font-size:30px;line-height:36px;font-weight:800;color:${P.tinta};margin-top:8px">${P.titulo}</div>
-    <div style="font-size:16px;line-height:23px;color:${P.tinta};margin-top:8px">${P.bajada}</div>
-  </td></tr>
+  const html = plantilla({ ...P, sitio, cuerpo: `
   <tr><td style="padding:26px 28px 6px;${FUENTE}">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
       <td style="${FUENTE};font-size:13px;color:${C.gris}">Pedido<br><span style="font-size:18px;font-weight:800;color:${C.noche};letter-spacing:.5px">${esc(p.id)}</span></td>
@@ -128,25 +155,17 @@ function armar(p, paso, sitio) {
     ${productos(p, sitio)}
     ${caja(paso === "entregado" ? "Entregado en" : "Te lo llevamos a", dir)}
     ${caja("Qué sigue", P.sigue)}
+    ${extra.referido && paso === "pagado" ? bloqueReferido(extra.referido, sitio) : ""}
     ${seguir && paso !== "cancelado" ? boton("Ver el estado de mi pedido", seguir) : ""}
-  </td></tr>
-  <tr><td style="padding:22px 28px 26px;${FUENTE};font-size:13px;line-height:20px;color:${C.gris};text-align:center">
-    ¿Dudas? Respondé este mail y te contestamos nosotros, no un robot.
-  </td></tr>
-  <tr><td align="center" style="background:${C.noche};padding:18px 24px;${FUENTE};font-size:12px;line-height:19px;color:#c9cbe0">
-    Cucha Club · Accesorios para perros y gatos${sitio ? `<br><a href="${sitio}" style="color:${C.amarillo};text-decoration:none">Ir a la tienda</a> · <a href="${sitio}/#arrepentimiento" style="color:#c9cbe0">Botón de arrepentimiento</a>` : ""}
-  </td></tr>
-</table>
-</td></tr></table>
-</body></html>`;
+  </td></tr>` });
 
   const texto = `${P.titulo.replace(/<[^>]+>/g, "")}\n${P.bajada}\n\nPedido ${p.id}\n${p.items.map((i) => `${i.q} x ${i.t}: ${plata(i.p * i.q)}`).join("\n")}\nEnvío: ${Number(p.envio_cobrado) ? plata(p.envio_cobrado) : "gratis"}\nTotal pagado: ${plata(p.total)}\n\n${P.sigue.replace(/<[^>]+>/g, "")}\n${seguir ? `\nEstado del pedido: ${seguir}\n` : ""}\nCucha Club`;
   return { asunto: P.asunto, html, texto };
 }
 
 // Devuelve true si salió el mail.
-async function avisarCliente(p, paso, sitio) {
-  const m = armar(p, paso, sitio);
+async function avisarCliente(p, paso, sitio, extra) {
+  const m = armar(p, paso, sitio, extra);
   if (!m || !autoCliente()) return false;
   return enviar({ para: p.cliente.mail, asunto: m.asunto, html: m.html, texto: m.texto });
 }
@@ -158,4 +177,4 @@ function detalle(p) {
   <p style="font-size:14px;color:#555">Entrega en ${esc(p.cliente.dir)}, ${esc(p.cliente.barrio)} (CP ${esc(p.cliente.cp)}).</p>`;
 }
 
-module.exports = { avisarCliente, armar, ESTADOS, detalle };
+module.exports = { avisarCliente, armar, ESTADOS, detalle, plantilla, productos, caja, boton, primerNombre, C, FUENTE };

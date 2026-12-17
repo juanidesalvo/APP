@@ -31,3 +31,16 @@ Variables de entorno en Vercel:
 | `AUTO_PROVEEDOR=1` | Prende el mail de la orden de compra a los proveedores que tengan `mail` en `_proveedores.json`. Apagado por defecto. |
 
 Lo que todavía no es automático: pagarle al proveedor (transferencia) y pedir la moto. Ningún servicio de motos de Argentina publica una API abierta; Moova y PedidosYa Envíos la dan al abrir cuenta de empresa. Cuando haya credenciales, se agrega en `procesar.js` donde se arma la lista de entregas.
+
+## Ventas que llegan solas
+
+Corren en el resumen diario (`api/cron.js`) y solo si los mails al cliente están prendidos. Nunca le escriben a quien tocó "No quiero recibir más" (`api/baja.js`, tabla `cc_bajas`), y mandan un solo mail de cada tipo por pedido (`cc_pedidos.avisos`). Todo está en `api/_lib/crecimiento.js`.
+
+- **Carrito abandonado:** pedidos sin pagar de hace 2 a 72 horas. Mail con el carrito y un botón que lo vuelve a armar (`/?carrito=a10.1,a16.2`). Si la persona ya compró después, no se manda.
+- **Referidos:** cada cliente recibe en su mail de compra un código propio (`ANA-K3P`) y un link (`/?ref=...`). Su amigo tiene 10 % en la primera compra; cuando paga, quien lo recomendó recibe un cupón de 10 % de un uso, válido 90 días, atado a su mail. Validación en `api/_lib/cupones.js` y `api/cupon.js`.
+- **Recompra:** a los días que dice `api/_recompra.json` para cada producto (30 a 60), mail con tres productos que combinan y un cupón de 10 % de un uso por 15 días. No se manda si la persona volvió a comprar.
+- **Reseñas:** 7 días después de marcar "Entregado" en el panel, mail con estrellas por producto. Llevan a `resena.html` (link firmado) y se guardan en `cc_resenas`. Las de 3 estrellas o menos, y las que traen comentario, le llegan al dueño. En la tienda solo se ven las que el dueño aprueba en el panel (`GET /api/resena?producto=a10`).
+- **Panel de números** (`/admin.html`, pestaña Números): facturado, ganancia estimada (mayorista, comisión de Mercado Pago 7,6 %, envío real estimado en `COSTO_ENVIO`, $6.500 por defecto, y publicidad), ventas por día, ventas y retorno por anuncio, margen por producto, carritos sin pagar, referidos y reseñas. El gasto en publicidad se carga a mano en esa pestaña.
+- **De qué anuncio viene cada venta:** los links de los anuncios tienen que llevar `utm_source` (instagram, facebook, google, tiktok), `utm_campaign` y, si hay varias piezas, `utm_content`. La tienda los guarda 30 días y los manda con el pedido.
+
+Variable opcional: `FIRMA_SECRET` (firma de los links de reseñas y bajas; si falta, usa la clave de Supabase).
