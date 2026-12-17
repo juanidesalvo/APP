@@ -1010,8 +1010,12 @@ document.addEventListener("submit",e=>{
   if(f.id=="f-cupon"){const c=String(new FormData(f).get("c")||"").trim().toUpperCase();if(CUPONES[c]){ponerCupon(c);carro()}else $("#cupon-msg").textContent=c?"Ese cupón no existe o ya venció.":"Escribí el código del cupón.";return}
   if(f.id=="f-seguir"){const n=$("#n-pedido").value.trim().toUpperCase(),o=$("#seguir-r");
     if(!/^CC-[A-Z0-9]{4,}$/.test(n)){o.className="cp-r mal";o.textContent="Revisá el número: empieza con CC- y lo encontrás en el comprobante de Mercado Pago.";return}
-    const ok=mensaje(`Hola, quiero saber cómo va mi pedido ${n}.`,"Seguimiento del pedido "+n);
-    o.className="cp-r "+(ok?"ok":"mal");o.textContent=ok?"Te abrimos el chat con el mensaje listo. Te respondemos con el estado y el código de seguimiento.":SIN_CANAL;return}
+    o.className="cp-r";o.textContent="Buscando tu pedido…";
+    fetch("/api/estado?pedido="+encodeURIComponent(n)).then(r=>r.json().then(j=>({r,j}))).then(({r,j})=>{
+      if(r.ok){o.className="cp-r ok";o.innerHTML=`<b>${esc(j.pedido)}</b>: ${esc(j.texto)}${j.empresa?` Sale con ${esc(j.empresa)}.`:""}${j.codigo?` Código: <b>${esc(j.codigo)}</b>.`:""}${j.link?` <a href="${esc(j.link)}" target="_blank" rel="noopener">Seguir el envío</a>`:""}`;return}
+      if(r.status==404){o.className="cp-r mal";o.textContent=j.error;return}
+      throw 0}).catch(()=>{const ok=mensaje(`Hola, quiero saber cómo va mi pedido ${n}.`,"Seguimiento del pedido "+n);
+      o.className="cp-r "+(ok?"ok":"mal");o.textContent=ok?"Te abrimos el chat con el mensaje listo. Te respondemos con el estado y el código de seguimiento.":SIN_CANAL});return}
   if(f.id=="f-arrep"){if(!f.reportValidity())return;const d=new FormData(f),o=$("#arrep-r");
     const ok=mensaje(`Quiero arrepentirme de mi compra.\nPedido: ${d.get("pedido")}\nNombre: ${d.get("nombre")}\nContacto: ${d.get("contacto")}\n${d.get("nota")||""}`,"Arrepentimiento de compra "+d.get("pedido"));
     o.className="cp-r "+(ok?"ok":"mal");o.textContent=ok?"Listo: se abrió el mensaje con tu pedido de arrepentimiento. Envialo y te respondemos con el código de trámite dentro de las 24 horas.":SIN_CANAL;return}
@@ -1042,10 +1046,12 @@ $("#fiscal").textContent=[TIENDA.razon,TIENDA.cuit&&"CUIT "+TIENDA.cuit,TIENDA.d
 if(cp){const x=envioTxt(cp);$("#cp-home").value=cp;const o=$("#cp-home-r");o.className="cp-r "+(x.ok?"ok":"mal");o.innerHTML=x.t}
 
 lateral();listas();
+(function(){const q=new URLSearchParams(location.search),s=q.get("seguir");if(!s)return;history.replaceState(null,"",location.pathname);
+  $("#n-pedido").value=s;$("#seguimiento").scrollIntoView();$("#f-seguir").requestSubmit()})();
 (function(){const q=new URLSearchParams(location.search),p=q.get("pago");if(!p)return;const ref=esc(q.get("pedido")||"");
   history.replaceState(null,"",location.pathname);
   const seguir=`<button class="btn btn-noche" data-act="cerrar">Seguir comprando</button>`;
-  if(p=="aprobado"){carrito=[];ponerCupon("");hecho=`<div class="listo"><h3>Pago recibido. Gracias por tu compra</h3><p>Tu pedido ${ref} quedó registrado. Guardá ese número: con él seguís el envío. Mercado Pago te manda el comprobante por mail y nosotros te escribimos por WhatsApp para confirmar la entrega.</p></div>${seguir}`}
+  if(p=="aprobado"){carrito=[];ponerCupon("");hecho=`<div class="listo"><h3>Pago recibido. Gracias por tu compra</h3><p>Tu pedido ${ref} quedó registrado. Guardá ese número: con él seguís el envío. Mercado Pago te manda el comprobante y nosotros te avisamos por mail cuando sale.</p></div>${seguir}`}
   else if(p=="pendiente"){carrito=[];hecho=`<div class="listo"><h3>Tu pago está pendiente</h3><p>Pedido ${ref}. Mercado Pago nos avisa cuando se acredite y ahí te escribimos por WhatsApp.</p></div>${seguir}`}
   else{hecho=`<div class="listo"><h3>El pago no se completó</h3><p>No se cobró nada. Tu carrito sigue guardado para que pruebes de nuevo.</p></div><button class="btn btn-rojo" data-act="reintentar">Volver al carrito</button>`}
   $("#capa").classList.add("abierta");

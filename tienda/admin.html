@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de pedidos · Cucha Club</title>
+<style>
+:root{--noche:#1d2340;--rojo:#e63946;--amarillo:#ffd23f;--gris:#5b6075;--linea:#e3e5ee}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Arial,sans-serif;color:var(--noche);background:#f6f7fb}
+header{background:var(--noche);color:var(--amarillo);padding:14px 20px;font-weight:800;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+header button{background:none;border:1px solid #fff5;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+main{max-width:980px;margin:auto;padding:20px}
+h2{font-size:18px;margin:26px 0 10px}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef0f7}
+.chip.pagado,.chip.armada{background:#fff1c2}.chip.comprado,.chip.pagada{background:#dff3ff}.chip.en_camino,.chip.retirada{background:#e5dcff}.chip.entregado{background:#d9f5e1}.chip.problema,.chip.cancelado{background:#ffd9dc}
+.det{color:var(--gris);font-size:14px;margin-top:6px}
+button.a{border:0;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer;background:var(--noche);color:#fff}
+button.a.r{background:var(--rojo)}button.a.s{background:#eef0f7;color:var(--noche)}
+input{border:1px solid var(--linea);border-radius:10px;padding:9px 11px;font:inherit}
+.acc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#login{max-width:380px;margin:60px auto;text-align:center}#login input{width:100%;margin:12px 0}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--noche);color:#fff;padding:10px 16px;border-radius:999px;display:none}
+.vacio{color:var(--gris)}
+</style>
+</head>
+<body>
+<header>Cucha Club · Pedidos <button id="salir" hidden>Salir</button></header>
+<main>
+  <form id="login" hidden><p>Escribí la clave del panel (la variable ADMIN_KEY de Vercel).</p><input id="clave" type="password" autocomplete="current-password" aria-label="Clave"><button class="a r">Entrar</button></form>
+  <div id="panel" hidden>
+    <h2>Compras a proveedores</h2><div id="compras"></div>
+    <h2>Pedidos</h2><div id="pedidos"></div>
+  </div>
+</main>
+<div id="msg" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const plata=n=>"$"+Math.round(+n||0).toLocaleString("es-AR");
+const fecha=d=>new Date(d).toLocaleString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+const NOMBRES={pagado:"pagado",comprado:"comprado",en_camino:"en camino",entregado:"entregado",cancelado:"cancelado",problema:"problema",armada:"por pedir",enviada:"pedida",pagada:"pagada",retirada:"retirada"};
+let clave=sessionStorage.getItem("cc-clave")||"";
+function aviso(t){const m=$("#msg");m.textContent=t;m.style.display="block";clearTimeout(aviso.t);aviso.t=setTimeout(()=>m.style.display="none",3500)}
+async function api(metodo,cuerpo){const r=await fetch("/api/admin",{method:metodo,headers:{"x-clave":clave,"Content-Type":"application/json"},body:cuerpo?JSON.stringify(cuerpo):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Error "+r.status);return j}
+async function cargar(){
+  try{const {pedidos,compras}=await api("GET");$("#login").hidden=true;$("#panel").hidden=false;$("#salir").hidden=false;
+    $("#compras").innerHTML=compras.length?compras.map(c=>`<div class="tarjeta"><div class="fila"><b>${esc(c.id)} · ${esc(c.proveedor)} · ${plata(c.costo_total)}</b><span class="chip ${esc(c.estado)}">${NOMBRES[c.estado]||esc(c.estado)}</span></div>
+      <div class="det">${c.lineas.map(l=>`${l.q} × ${esc(l.t)} (cód. ${esc(l.codigo)})`).join(" · ")}<br>Pedidos: ${c.pedidos.map(esc).join(", ")} · ${fecha(c.creado)}</div>
+      ${["pagada","retirada"].includes(c.estado)&&c.estado=="retirada"?"":`<div class="acc">${c.estado!="pagada"?`<button class="a s" data-c="${esc(c.id)}" data-x="pagada">Ya le pagué</button>`:""}<button class="a" data-c="${esc(c.id)}" data-x="retirada">La moto retiró (avisa a los clientes)</button></div>`}</div>`).join(""):`<p class="vacio">Todavía no hay compras.</p>`;
+    $("#pedidos").innerHTML=pedidos.length?pedidos.map(p=>`<div class="tarjeta"><div class="fila"><b>${esc(p.id)} · ${esc(p.cliente.nombre)} · ${plata(p.total)}</b><span class="chip ${esc(p.estado)}">${NOMBRES[p.estado]||esc(p.estado)}</span></div>
+      <div class="det">${p.items.map(i=>`${i.q} × ${esc(i.t)}`).join(" · ")}<br>${esc(p.cliente.dir)}, ${esc(p.cliente.barrio)} (CP ${esc(p.cliente.cp)}) · ${esc(p.cliente.wa)} · ${esc(p.cliente.mail)} · ${fecha(p.creado)}${p.envio&&p.envio.codigo?`<br>Envío: ${esc(p.envio.empresa)} ${esc(p.envio.codigo)}`:""}</div>
+      ${["entregado","cancelado"].includes(p.estado)?"":`<div class="acc">${p.estado!="en_camino"?`<button class="a" data-p="${esc(p.id)}" data-x="en_camino">En camino</button>`:""}<button class="a" data-p="${esc(p.id)}" data-x="entregado">Entregado</button><button class="a s" data-p="${esc(p.id)}" data-x="problema">Problema</button><button class="a r" data-p="${esc(p.id)}" data-x="cancelado">Cancelar</button></div>`}</div>`).join(""):`<p class="vacio">Todavía no hay pedidos pagados.</p>`;
+  }catch(e){if(/Clave/.test(e.message)){sessionStorage.removeItem("cc-clave");clave="";$("#panel").hidden=true;$("#login").hidden=false;if(clave)aviso(e.message)}else aviso(e.message)}
+}
+$("#login").addEventListener("submit",e=>{e.preventDefault();clave=$("#clave").value.trim();sessionStorage.setItem("cc-clave",clave);cargar()});
+$("#salir").onclick=()=>{sessionStorage.removeItem("cc-clave");location.reload()};
+document.addEventListener("click",async e=>{const b=e.target.closest("button[data-x]");if(!b)return;
+  const x=b.dataset.x,cuerpo=b.dataset.p?{pedido:b.dataset.p,accion:x}:{compra:b.dataset.c,accion:x};
+  if(x=="cancelado"&&!confirm("¿Cancelar el pedido "+b.dataset.p+"? La devolución de la plata se hace desde Mercado Pago."))return;
+  if(x=="en_camino"){const emp=prompt("¿Con qué empresa sale? (por ejemplo Uber Envíos)","Uber Envíos");if(emp===null)return;cuerpo.empresa=emp;cuerpo.codigo=prompt("Código o link de seguimiento (opcional)","")||"";if(/^https:\/\//.test(cuerpo.codigo)){cuerpo.link=cuerpo.codigo;cuerpo.codigo=""}}
+  b.disabled=true;try{const r=await api("POST",cuerpo);const mails=(r.pedidos||[r]).filter(x=>x.mailCliente).length;aviso("Listo."+(mails?` Se avisó por mail a ${mails} cliente(s).`:""));cargar()}catch(err){aviso(err.message);b.disabled=false}});
+if(clave)cargar();else $("#login").hidden=false;
+</script>
+</body>
+</html>
