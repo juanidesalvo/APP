@@ -87,6 +87,7 @@ async function cargarNumeros(){
       <div class="kpi"><span>Publicidad</span><b>${plata(r.gastoPublicidad)}</b><span>${r.costoPorVenta==null?"–":plata(r.costoPorVenta)+" por venta"}</span></div>
       <div class="kpi"><span>Terminan de pagar</span><b>${pct(r.tasaPago)}</b><span>${r.abandonados} carrito(s) sin pagar</span></div>
       <div class="kpi"><span>Referidos</span><b>${r.referidos.usos}</b><span>compras con código de amigo · ${r.referidos.codigos} códigos</span></div>
+      <div class="kpi"><span>Lista de espera</span><b>${r.espera}</b><span>anotados para el lanzamiento</span></div>
       <div class="kpi"><span>Reseñas</span><b>${r.resenas.promedio==null?"–":r.resenas.promedio.toFixed(1)+" ★"}</b><span>${r.resenas.cantidad} en total · ${r.resenas.pendientes} sin aprobar</span></div>
     </div>
     ${r.ventasSinCosto?`<p class="nota">Hay ${plata(r.ventasSinCosto)} vendidos en productos sin costo mayorista cargado: para no inflar la ganancia, se cuentan como sin margen.</p>`:""}

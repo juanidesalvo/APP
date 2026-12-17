@@ -11,11 +11,12 @@ const clave = (s) => String(s || "").trim().toLowerCase();
 
 async function numeros(dias = 30) {
   const desde = new Date(Date.now() - dias * DIA);
-  const [pedidos, gastos, resenas, cupones] = await Promise.all([
+  const [pedidos, gastos, resenas, cupones, espera] = await Promise.all([
     db.listar("cc_pedidos", `creado=gte.${desde.toISOString()}&select=id,creado,estado,total,envio_cobrado,items,origen,cupon,pagado_en`),
     db.listar("cc_gastos", `fecha=gte.${fechaAR(desde)}&order=fecha.desc`),
     db.listar("cc_resenas", "select=estrellas,publicar,producto"),
     db.listar("cc_cupones", "select=codigo,tipo,usos"),
+    db.listar("cc_espera", "select=mail,mascota").catch(() => []),
   ]);
   const pagados = pedidos.filter((p) => !["esperando_pago", "cancelado"].includes(p.estado));
   const abandonados = pedidos.filter((p) => p.estado === "esperando_pago" && Date.now() - new Date(p.creado) > 2 * 3600000);
@@ -62,6 +63,7 @@ async function numeros(dias = 30) {
       costoPorVenta: pagados.length ? gastoTotal / pagados.length : null,
       abandonados: abandonados.length, tasaPago: pagados.length + abandonados.length ? pagados.length / (pagados.length + abandonados.length) : null,
       conCupon: pagados.filter((p) => p.cupon).length,
+      espera: espera.length,
       referidos: { codigos: ref.length, usos: ref.reduce((s, c) => s + c.usos, 0) },
       resenas: { cantidad: est.length, promedio: est.length ? est.reduce((a, b) => a + b, 0) / est.length : null, pendientes: resenas.filter((r) => !r.publicar).length },
     },

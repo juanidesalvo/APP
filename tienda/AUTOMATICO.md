@@ -36,3 +36,7 @@ Corren en el resumen diario (`api/cron.js`) y solo si los mails al cliente está
 - **De qué anuncio viene cada venta:** los links de los anuncios tienen que llevar `utm_source` (instagram, facebook, google, tiktok), `utm_campaign` y, si hay varias piezas, `utm_content`. La tienda los guarda 30 días y los manda con el pedido.
 
 Variable opcional: `FIRMA_SECRET` (firma de los links de reseñas y bajas; si falta, usa la clave de Supabase).
+
+## Lista de espera
+
+`espera.html` (la arma el thread de la tienda) manda a `POST /api/espera` `{nombre, mail, wa, mascota, origen, utm_source, utm_campaign}`. Se guarda en `cc_espera` (un registro por mail; si ya estaba, responde ok igual). La cantidad se ve en el panel, pestaña Números.
