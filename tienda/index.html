@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cucha Club, accesorios para perros y gatos</title>
+<title>Cucha Club | Accesorios para perros y gatos con envío a domicilio</title>
+<meta name="description" content="Accesorios para perros y gatos con envío a domicilio: camas, rascadores, fuentes, pretales, transportadoras y juguetes. Envío gratis desde $50.000.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cucha Club">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Cucha Club, accesorios para perros y gatos">
+<meta property="og:description" content="Accesorios para perros y gatos con envío a domicilio: camas, rascadores, fuentes, pretales, transportadoras y juguetes. Envío gratis desde $50.000.">
+
 <link rel="icon" type="image/svg+xml" href="img/icono.svg">
 <meta name="claude:search" content="Cucha Club: tienda online de accesorios para perros y gatos. Camas, rascadores, fuentes, comederos, pretales, transportadoras, juguetes e higiene. Banners con video, ficha de producto con fotos y medidas, combos con descuento, cupón de primera compra HOLA10, cálculo de envío por código postal, carrito, seguimiento del pedido, cambios y devoluciones y botón de arrepentimiento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -547,7 +554,75 @@ main h2::after{content:"";display:block;width:56px;height:6px;border-radius:3px;
 main{overflow-x:clip}
 .portada .puntos{bottom:46px}
 @media(max-width:639px){.portada .puntos{bottom:28px}}
+
+/* v7: recomendador y asistente */
+[hidden]{display:none!important}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(20,33,61,.14);background:#fff}
+.reco-f{background:var(--noche);color:#fff;padding:30px 30px 28px}
+main .reco-f h2{color:#fff;font-size:clamp(24px,3vw,32px);margin:0 0 6px}
+.reco-f>p{color:#c9d3e6;font-size:15.5px;margin:0 0 14px}
+.reco-f fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+.reco-f legend{font:800 14.5px/1.2 var(--display);padding:0;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ops span{display:flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.38);font-size:14.5px;font-weight:600}
+.ops input:checked+span{background:var(--maiz);border-color:var(--maiz);color:var(--noche)}
+.ops input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.reco-f .btn{margin-top:6px}
+.reco-msg{color:var(--maiz);font-weight:700;font-size:14.5px;margin:10px 0 0;min-height:1em}
+.reco-r{padding:28px 30px;display:flex;flex-direction:column;justify-content:center}
+.reco-r h3{font:800 23px/1.15 var(--display);margin:0 0 10px}
+.reco-vacio{text-align:center;color:var(--gris)}
+.reco-vacio img{width:100%;max-height:260px;object-fit:cover;border-radius:16px;display:block;margin-bottom:14px}
+.reco-vacio p{max-width:34ch;margin:0 auto;font-size:15.5px}
+.reco-l{list-style:none;margin:0;padding:0}
+.reco-l li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}
+.reco-foto{border:0;padding:0;background:var(--tinte);border-radius:12px;overflow:hidden}
+.reco-foto img{display:block;width:84px;height:84px;object-fit:contain;mix-blend-mode:multiply}
+.reco-n{border:0;background:none;padding:0;text-align:left;font:800 16.5px/1.2 var(--display);color:var(--noche)}
+.reco-n:hover{color:var(--rojo)}
+.reco-l p{margin:3px 0 2px;font-size:14.5px;line-height:1.35}
+.reco-l small{color:var(--gris);font-size:13px}
+.reco-l b{font:800 17px/1 var(--display);white-space:nowrap}
+.reco-t{border-top:2px solid var(--noche);padding-top:14px;margin-top:2px}
+.reco-t>div{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.reco-t strong{font:900 26px/1 var(--display);color:var(--rojo)}
+.reco-t p{font-size:14.5px;color:var(--gris);margin:6px 0 14px}
+.reco-t .btn{width:100%}
+@media(max-width:900px){.reco{grid-template-columns:minmax(0,1fr)}.reco-f,.reco-r{padding:22px 18px}.reco-vacio img{max-height:170px}}
+@media(max-width:420px){.reco-l li{grid-template-columns:64px minmax(0,1fr)}.reco-foto img{width:64px;height:64px}.reco-l b{grid-column:2}}
+
+.chat{position:fixed;right:18px;bottom:86px;z-index:36;width:min(370px,calc(100vw - 36px));height:min(540px,calc(100dvh - 110px));background:#fff;border-radius:18px;box-shadow:0 18px 46px rgba(20,33,61,.34);display:none;flex-direction:column;overflow:hidden}
+.chat.ver{display:flex}
+.chat-cab{display:flex;align-items:center;gap:10px;background:var(--noche);color:#fff;padding:12px 10px 12px 14px}
+.chat-cab img{background:#fff;border-radius:50%;flex:none}
+.chat-cab div{flex:1;min-width:0;line-height:1.2}.chat-cab strong{display:block;font:800 16px/1.2 var(--display)}.chat-cab span{font-size:12.5px;color:#c9d3e6}
+.chat-cab button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;line-height:1}
+.chat-log{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:8px;background:var(--tinte)}
+.msj{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.msj.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.msj.yo{background:var(--noche);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msj .enl{display:inline-block;border:0;background:none;padding:6px 0 0;color:var(--rojo);font-weight:700;text-decoration:underline;font-size:14.5px}
+.chat-prods{display:grid;gap:8px;margin-top:8px}
+.chat-prods>div{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--tinte);border-radius:10px;padding:6px}
+.chat-prods>div>button:first-child{border:0;padding:0;background:#fff;border-radius:8px;overflow:hidden}
+.chat-prods img{display:block;width:52px;height:52px;object-fit:contain}
+.chat-prods span{font-size:13.5px;font-weight:600;line-height:1.2}.chat-prods b{display:block;font:800 14px/1.3 var(--display);color:var(--rojo)}
+.chat-prods .mini{border:1.5px solid var(--noche);background:#fff;color:var(--noche);border-radius:999px;min-height:36px;padding:0 11px;font-size:12.5px;font-weight:700}
+.chat-prods .mini.lleno{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.chat-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--tinte);scrollbar-width:none}
+.chat-chips button{flex:none;border:1.5px solid var(--tinte2);background:#fff;border-radius:999px;min-height:36px;padding:0 12px;font-size:13px;font-weight:600;color:var(--noche)}
+.chat-chips button:hover{border-color:var(--noche)}
+.chat-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--linea)}
+.chat-f input{flex:1;min-width:0;border:1.5px solid var(--tinte2);border-radius:999px;padding:0 14px;min-height:44px;font-size:16px}
+.chat-wa{border:0;border-top:1px solid var(--linea);background:#fff;min-height:44px;font-size:13.5px;font-weight:700;color:var(--verde)}
+@media(max-width:639px){.chat{right:8px;left:8px;width:auto;bottom:136px;height:min(520px,calc(100dvh - 200px))}}
+.todos{border-top:1px solid rgba(255,255,255,.16);margin-top:22px;padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+.todos h4{width:100%;margin:0 0 4px}.todos a{color:#c9d3e6;text-decoration:none}.todos a:hover{color:#fff;text-decoration:underline}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "Cucha Club", "description": "Accesorios para perros y gatos con envío a domicilio: camas, rascadores, fuentes, pretales, transportadoras y juguetes. Envío gratis desde $50.000.", "areaServed": "AR", "currenciesAccepted": "ARS"}</script>
 </head>
 <body>
 
@@ -636,6 +711,38 @@ main{overflow-x:clip}
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="encab"><h2>Así se vive en el club</h2><p class="sub-h">Tocá una foto para ver el producto</p></div>
   <div class="mosaico" id="mosaico"></div>
+</div></section>
+
+<section class="sec" id="recomendador" style="padding-top:0"><div class="wrap">
+  <div class="reco">
+    <form class="reco-f" id="f-reco" novalidate>
+      <h2>Armá el combo de tu mascota</h2>
+      <p>Contanos cómo es y te elegimos tres productos que le sirven.</p>
+      <fieldset><legend>¿Quién es?</legend><div class="ops">
+        <label><input type="radio" name="m" value="perro" required><span>Perro</span></label>
+        <label><input type="radio" name="m" value="gato"><span>Gato</span></label></div></fieldset>
+      <fieldset id="reco-tam"><legend>¿Qué tamaño tiene?</legend><div class="ops">
+        <label><input type="radio" name="t" value="c"><span>Chico, hasta 8 kg</span></label>
+        <label><input type="radio" name="t" value="m" checked><span>Mediano, 8 a 20 kg</span></label>
+        <label><input type="radio" name="t" value="g"><span>Grande, más de 20 kg</span></label></div></fieldset>
+      <fieldset><legend>¿Qué edad tiene?</legend><div class="ops">
+        <label><input type="radio" name="e" value="cachorro"><span id="reco-cria">Cachorro</span></label>
+        <label><input type="radio" name="e" value="adulto" checked><span>Adulto</span></label>
+        <label><input type="radio" name="e" value="mayor"><span>Mayor</span></label></div></fieldset>
+      <fieldset><legend>¿Qué estás buscando?</legend><div class="ops">
+        <label><input type="radio" name="n" value="todo" checked><span>Un poco de todo</span></label>
+        <label><input type="radio" name="n" value="paseo"><span>Paseo y viaje</span></label>
+        <label><input type="radio" name="n" value="casa"><span>Descanso</span></label>
+        <label><input type="radio" name="n" value="comer"><span>Comer y tomar</span></label>
+        <label><input type="radio" name="n" value="juego"><span>Jugar</span></label>
+        <label><input type="radio" name="n" value="higiene"><span>Higiene</span></label></div></fieldset>
+      <button class="btn btn-maiz">Armar mi combo</button>
+      <p class="reco-msg" id="reco-msg" role="alert"></p>
+    </form>
+    <div class="reco-r" id="reco-r" aria-live="polite">
+      <div class="reco-vacio"><img src="img/b-celeste.jpg" alt="" loading="lazy"><p>Elegí las opciones y acá aparece el combo a medida, con el total y el envío.</p></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="sec tinte huellas" id="combos"><div class="wrap">
@@ -738,12 +845,18 @@ main{overflow-x:clip}
       <li><a href="https://autogestion.produccion.gob.ar/consumidores" target="_blank" rel="noopener">Defensa de las y los consumidores: reclamos</a></li><li id="pie-wa" hidden></li></ul>
       <div class="fiscal" id="fiscal"></div></div>
   </div>
+  <nav class="todos" aria-label="Todos los productos"><h4>Todos los productos</h4><a href="p/pretal-antitirones.html">Pretal antitirones</a><a href="p/cama-mediana-lavable.html">Cama mediana lavable</a><a href="p/fuente-de-agua-con-filtro.html">Fuente de agua con filtro</a><a href="p/alfombra-olfativa.html">Alfombra olfativa</a><a href="p/mochila-transportadora-con-visor.html">Mochila transportadora con visor</a><a href="p/rascador-torre-de-120-cm.html">Rascador torre de 120 cm</a><a href="p/comedero-automatico-programable.html">Comedero automático programable</a><a href="p/juguete-rellenable-resistente.html">Juguete rellenable resistente</a><a href="p/arenero-cerrado-con-tapa.html">Arenero cerrado con tapa</a><a href="p/rastreador-gps-para-collar.html">Rastreador GPS para collar</a><a href="p/comedero-doble-elevado-regulable.html">Comedero doble elevado regulable</a><a href="p/cama-cueva-para-gatos.html">Cama cueva para gatos</a><a href="p/transportadora-rigida.html">Transportadora rígida</a><a href="p/bolso-transportador.html">Bolso transportador</a><a href="p/cubre-asiento-de-auto.html">Cubre asiento de auto</a><a href="p/lanzador-de-pelotas-automatico.html">Lanzador de pelotas automático</a><a href="p/corral-plegable.html">Corral plegable</a><a href="p/lima-electrica-de-unas.html">Lima eléctrica de uñas</a><a href="p/bebedero-portatil-de-paseo.html">Bebedero portátil de paseo</a><a href="p/chapita-identificadora-con-qr.html">Chapita identificadora con QR</a></nav>
   <p class="legal">CUCHA CLUB · Pagos procesados por Mercado Pago. Fotos y videos generados con IA, ilustrativos.</p>
 </div></footer>
 
 <div class="ayudin"><span class="globo" id="globo">¿Cómo podemos ayudarte?</span><button class="bot" data-act="ayudin" aria-label="Abrir ayuda" aria-expanded="false"><svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 3h22v15H13l-6 6v-6H3z" fill="#fff"/><g fill="#D40017"><circle cx="9" cy="10.500" r="1.800"/><circle cx="14" cy="10.500" r="1.800"/><circle cx="19" cy="10.500" r="1.800"/></g></svg></button></div>
-<div class="ayudin-panel" id="ayudin-panel"><h3>¿En qué te ayudamos?</h3>
-  <button data-act="wa" id="ay-wa" hidden>Escribinos por WhatsApp</button><button data-ir-preg="p-comprar">¿Cómo comprar?</button><button data-ir-preg="p-envios">Costo y demora del envío</button><button data-ir-preg="p-cambios">Cambios y devoluciones</button><button data-act="ir-seguir">Seguir mi pedido</button></div>
+<div class="chat" id="ayudin-panel" role="dialog" aria-label="Asistente de Cucha Club">
+  <div class="chat-cab"><img src="img/icono.svg" width="34" height="34" alt=""><div><strong>Asistente de Cucha Club</strong><span>Respuestas automáticas, al instante</span></div><button data-act="ayudin-cerrar" aria-label="Cerrar el asistente">×</button></div>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="chat-chips" id="chat-chips"></div>
+  <form class="chat-f" id="f-chat"><label class="solo-lector" for="chat-q">Escribí tu consulta</label><input id="chat-q" autocomplete="off" maxlength="200" placeholder="Escribí tu consulta"><button class="btn btn-rojo btn-chico">Enviar</button></form>
+  <button class="chat-wa" data-act="wa" id="ay-wa" hidden>Prefiero hablar con una persona por WhatsApp</button>
+</div>
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 <aside class="oferta" id="oferta" aria-label="Cupón de primera compra">
@@ -1014,13 +1127,13 @@ function abrir(o){
   carro();
 }
 function sumar(id,q){hecho=null;carrito.push({id,q:q||1});fusionar();carro()}
-function ayudin(o){$("#ayudin-panel").classList.toggle("ver",o);$(".ayudin .bot").setAttribute("aria-expanded",o)}
+function ayudin(o){$("#ayudin-panel").classList.toggle("ver",o);$(".ayudin .bot").setAttribute("aria-expanded",o);$("#globo").hidden=o;if(o){chatInicio();if(matchMedia("(min-width:640px)").matches)$("#chat-q").focus()}}
 function ponerCp(v){cp=String(v||"").trim();pone("cc-cp",zona(cp)?cp:null);return envioTxt(cp)}
 function ponerCupon(c){cupon=c;pone("cc-cupon",c||null);$("#oferta").classList.remove("ver")}
 
 /* ---------- eventos ---------- */
 document.addEventListener("click",e=>{
-  if(!e.target.closest(".ayudin,.ayudin-panel"))ayudin(false);
+  if(!e.target.closest(".ayudin,#ayudin-panel"))ayudin(false);
   const pgn=e.target.closest("[data-pag]");if(pgn){abrirPag(pgn.dataset.pag,pgn);return}
   const v=e.target.closest("[data-ver]");if(v){const d=v.closest(".desp");if(d){d.classList.add("cerrado");document.activeElement.blur();setTimeout(()=>d.classList.remove("cerrado"),400)}ver(JSON.parse(v.dataset.ver));return}
   const tb=e.target.closest("[data-tab]");if(tb){tab=tb.dataset.tab;$$("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b==tb));listas();$("#por-mascota").scrollLeft=0;return}
@@ -1044,6 +1157,9 @@ document.addEventListener("click",e=>{
   if(a=="qv-cerrar")cerrarCapa("#capa-qv");
   if(a=="pag-cerrar")cerrarCapa("#capa-pag");
   if(a=="ayudin"){if(TIENDA.wa&&!$("#ayudin-panel").classList.contains("ver")&&t.dataset.directo){mensaje("Hola, tengo una consulta sobre Cucha Club.")}else ayudin(!$("#ayudin-panel").classList.contains("ver"))}
+  if(a=="ayudin-cerrar"){ayudin(false);$(".ayudin .bot").focus()}
+  if(a=="ir-reco"){ayudin(false);$("#recomendador").scrollIntoView()}
+  if(a=="reco-agregar"){recIds.forEach(id=>{if(!carrito.some(l=>l.id==id))carrito.push({id,q:1})});hecho=null;carro();abrir(true)}
   if(a=="wa"){ayudin(false);mensaje("Hola, tengo una consulta sobre Cucha Club.")}
   if(a=="ir-seguir"){ayudin(false);$("#seguimiento").scrollIntoView();$("#n-pedido").focus({preventScroll:true})}
   if(a=="buscar"){window.scrollTo({top:0});$("#q").focus()}
@@ -1099,6 +1215,102 @@ document.addEventListener("submit",e=>{
   .then(({ok,j})=>{if(ok&&j.url){guardar();location.href=j.url;return}falla((j&&j.error)||"No pudimos abrir el pago. No se cobró nada. Probá de nuevo en un rato.")})
   .catch(()=>falla("No pudimos abrir el pago. No se cobró nada. Revisá tu conexión y probá de nuevo."));
 });
+
+/* ---------- recomendador por mascota ---------- */
+/* e: especies (p perro, g gato) · tam: tamaños de perro (c, m, g) · por: motivo que se muestra */
+const REC={
+ a13:{e:"p",tam:"mg",por:"Reparte la fuerza en el pecho y el paseo deja de ser un tironeo"},
+ a4:{e:"pg",tam:"cm",por:"Un lugar propio y mullido, con funda que va al lavarropas"},
+ a1:{e:"pg",tam:"c",por:"El agua en movimiento hace que tome más"},
+ a16:{e:"p",tam:"cmg",por:"Diez minutos de olfato lo cansan como un paseo largo"},
+ a9:{e:"pg",tam:"c",por:"Viaja en tu espalda, seguro y mirando todo"},
+ a6:{e:"g",por:"Trepa, rasca y duerme lejos de tu sillón"},
+ a2:{e:"pg",tam:"cm",por:"Come a horario y la porción justa aunque no estés"},
+ a15:{e:"p",tam:"mg",por:"Lo rellenás y lo entretiene un buen rato"},
+ a7:{e:"g",por:"Contiene el olor y las piedras quedan adentro"},
+ a12:{e:"pg",tam:"cmg",por:"Sabés dónde está desde el celular"},
+ a3:{e:"p",tam:"mg",por:"Come con el cuello recto y cuida las articulaciones"},
+ a5:{e:"pg",tam:"c",por:"Un escondite cerrado y calentito para dormir"},
+ a8:{e:"pg",tam:"c",por:"Para ir al veterinario sin sustos"},
+ a10:{e:"pg",tam:"c",por:"Liviano para llevarlo al hombro"},
+ a11:{e:"p",tam:"cmg",por:"El asiento del auto queda sin pelos ni barro"},
+ a17:{e:"p",tam:"cm",por:"Juega solo y gasta energía"},
+ a14:{e:"p",tam:"c",por:"Un espacio seguro mientras aprende"},
+ a18:{e:"pg",tam:"cmg",por:"Uñas cortas sin riesgo de cortar de más"},
+ a19:{e:"p",tam:"cmg",por:"Agua fresca en cada paseo"},
+ a20:{e:"pg",tam:"cmg",por:"Si se pierde, quien lo encuentra ve tu contacto"}};
+const REC_EDAD={perro:{cachorro:["a14","a16","a15","a20"],mayor:["a3","a4","a18"]},gato:{cachorro:["a6","a5","a20"],mayor:["a1","a5","a18"]}};
+let recIds=[];
+function recomendar(m,t,e,n){
+  const bonus=(REC_EDAD[m][e]||[]);
+  const c=P.map((x,i)=>{const r=REC[x.id];
+    if(!r.e.includes(m[0]))return null;
+    if(m=="perro"&&!(r.tam.includes(t)||(x.id=="a14"&&e=="cachorro")))return null;
+    let pts=(P.length-i)*.1+(x.cat==n?5:0)+(bonus.includes(x.id)?3:0)+(x.t==m?1:0)-(x.p>100000&&n!="casa"?2:0);
+    return{x,pts}}).filter(Boolean).sort((a,b)=>b.pts-a.pts);
+  const out=[],porCat={},tope=n=="todo"?1:2;
+  for(const k of c){if(out.length==3)break;if((porCat[k.x.cat]||0)>=tope)continue;porCat[k.x.cat]=(porCat[k.x.cat]||0)+1;out.push(k.x)}
+  for(const k of c){if(out.length==3)break;if(!out.includes(k.x))out.push(k.x)}
+  return out}
+function pintarReco(d){
+  const m=d.get("m"),e=d.get("e"),l=recomendar(m,d.get("t")||"m",e,d.get("n"));recIds=l.map(x=>x.id);
+  const s=l.reduce((a,x)=>a+x.p,0),quien=(m=="perro"?{cachorro:"tu cachorro",adulto:"tu perro",mayor:"tu perro mayor"}:{cachorro:"tu gatito",adulto:"tu gato",mayor:"tu gato mayor"})[e];
+  const armado=COMBOS.find(k=>k.ids.every(id=>recIds.includes(id)));
+  $("#reco-r").innerHTML=`<h3>El combo para ${quien}</h3><ul class="reco-l">${l.map(x=>`<li><button class="reco-foto" data-qv="${x.id}" aria-label="Ver ${esc(x.n)}"><img src="prod/${x.id}.jpg" alt="" loading="lazy"></button><div><button class="reco-n" data-qv="${x.id}">${esc(x.n)}</button><p>${REC[x.id].por}.</p><small>${esc(x.para)}</small></div><b>${plata(x.p)}</b></li>`).join("")}</ul>
+  <div class="reco-t"><div><span>Los tres juntos</span><strong>${plata(s)}</strong></div><p>${s>=MIN_GRATIS?"Con envío gratis.":`Te faltan ${plata(MIN_GRATIS-s)} para el envío gratis.`}${armado?` Incluye el combo ${armado.n}: 8% menos en esos productos.`:" En tu primera compra, el cupón HOLA10 te descuenta 10%."}</p>
+  <button class="btn btn-rojo" data-act="reco-agregar">Agregar los tres al carrito</button></div>`}
+$("#f-reco").addEventListener("change",e=>{const g=$("#f-reco").elements.m.value=="gato";$("#reco-tam").hidden=g;$("#reco-cria").textContent=g?"Gatito":"Cachorro";if(recIds.length)pintarReco(new FormData($("#f-reco")))});
+$("#f-reco").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target),o=$("#reco-msg");
+  if(!d.get("m")){o.textContent="Elegí primero si es perro o gato.";e.target.elements.m[0].focus();return}
+  o.textContent="";pintarReco(d);if(matchMedia("(max-width:900px)").matches)$("#reco-r").scrollIntoView({block:"nearest"})});
+
+/* ---------- asistente de atención (respuestas automáticas, sin servicios externos) ---------- */
+const sinT=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const slug=s=>sinT(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const CLAVES={a13:"pretal arnes antitirones tira tironea",a4:"cama colchon colchoneta",a1:"fuente agua filtro",a16:"alfombra olfativa olfato ansiedad ansioso",a9:"mochila visor",a6:"rascador torre gimnasio sillon",a2:"comedero automatico programable dispenser",a15:"juguete rellenable mordedor muerde rompe",a7:"arenero piedras sanitaria bandeja",a12:"gps rastreador localizador escapa",a3:"comedero elevado doble plato",a5:"cueva iglu",a8:"transportadora rigida jaula veterinario",a10:"bolso transportador",a11:"cubre asiento auto funda",a17:"lanzador pelota pelotas",a14:"corral",a18:"lima unas cortaunas",a19:"bebedero portatil botella",a20:"chapita identificadora qr placa"};
+const PARADAS="para con por una uno los las del que tiene tienen hay quiero busco necesito precio cuanto sale cuesta vale perro perros gato gatos mascota algo como esta este".split(" ");
+function buscarProd(t){const q=sinT(t),esp=/\bgat/.test(q)&&!/\bperr/.test(q)?"gato":/\bperr|cachorr/.test(q)&&!/\bgat/.test(q)?"perro":"";const pal=sinT(t).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!PARADAS.includes(w)).map(w=>w.replace(/(es|s)$/,""));
+  return P.map(x=>{const base=sinT(x.n)+" "+CLAVES[x.id];let n=0;pal.forEach(w=>{if(w.length>2&&base.includes(w))n++});return{x,n}}).filter(k=>k.n).sort((a,b)=>b.n-a.n).map(k=>k.x).filter(x=>!esp||x.t==esp||x.t=="ambos").slice(0,3)}
+const tarj=l=>`<div class="chat-prods">${l.map(x=>`<div><button data-qv="${x.id}" aria-label="Ver ${esc(x.n)}"><img src="prod/${x.id}.jpg" alt="" loading="lazy"></button><span>${esc(x.n)}<b>${plata(x.p)}</b></span><button class="mini" data-qv="${x.id}">Ver</button><button class="mini lleno" data-act="agregar" data-id="${x.id}">Agregar</button></div>`).join("")}</div>`;
+const CHIPS=["Costo de envío","Medios de pago","Cambios y devoluciones","Seguir mi pedido","Armar un combo a medida"];
+let chatCp=false,chatOk=false,chatProd=null;
+function chatDecir(html,quien){const d=document.createElement("div");d.className="msj "+(quien||"bot");d.innerHTML=html;const l=$("#chat-log");l.appendChild(d);l.scrollTop=l.scrollHeight}
+function chatInicio(){if(chatOk)return;chatOk=true;
+  chatDecir("Hola. Soy el asistente automático de Cucha Club. Preguntame por un producto, medidas, envíos, pagos o cambios.");
+  $("#chat-chips").innerHTML=CHIPS.map(c=>`<button data-chat="${c}">${c}</button>`).join("")}
+function chatResponder(txt){
+  const t=sinT(txt),hay=r=>r.test(t);
+  const ped=t.match(/cc-[a-z0-9]{4,}/);
+  if(ped){const n=ped[0].toUpperCase();$("#n-pedido").value=n;setTimeout(()=>{ayudin(false);$("#seguimiento").scrollIntoView();$("#f-seguir").requestSubmit()},900);return `Busco el pedido <b>${esc(n)}</b> en "Seguí tu pedido".`}
+  const num=t.match(/\b\d{4}\b/);
+  if(num&&(chatCp||hay(/envio|postal|\bcp\b|llega|mand/))){chatCp=false;ponerCp(num[0]);const x=envioTxt(num[0],null);if(x.ok)carro();return x.t}
+  if(hay(/mi pedido|seguimiento|seguir|donde esta|no (me )?llego|codigo de envio/))return `Decime tu número de pedido. Empieza con CC- y está en el comprobante de Mercado Pago.`;
+  if(hay(/envio|envia|llega|demora|tarda|entrega|correo|moto|retir|mandan/)){chatCp=true;return `El envío es gratis desde ${plata(MIN_GRATIS)}. Por menos de eso sale $4.500 en CABA y Gran Buenos Aires y $7.500 al resto del país. Llega en 1 a 3 días hábiles en CABA, 2 a 4 en Gran Buenos Aires y 4 a 8 en el interior. Por ahora no hay retiro en persona.<br><br>Si me escribís tu código postal te digo el costo y la fecha.`}
+  if(hay(/pag|cuota|tarjeta|mercado ?pago|transferencia|efectivo|debito|credito|factura/))return hay(/factura/)?`El comprobante de pago te lo manda Mercado Pago por mail. Si necesitás factura, pedila con tu número de pedido y tus datos fiscales.`:`Se paga con Mercado Pago: tarjeta de crédito o débito, dinero en cuenta o efectivo en puntos de pago. Las cuotas disponibles para tu tarjeta las ves en Mercado Pago antes de confirmar.`;
+  if(hay(/arrepent/))return `Podés arrepentirte dentro de los 10 días corridos desde que recibís el producto, sin dar motivos y sin costo. <button class="enl" data-pag="arrepentimiento">Abrir el botón de arrepentimiento</button>`;
+  if(hay(/cambi|devol|reembolso|no me gusto|no le gusto|no le entra/))return `Tenés 10 días corridos desde que lo recibís para cambiarlo o devolverlo sin costo. El producto tiene que estar sin uso y con su empaque. <button class="enl" data-pag="cambios">Ver cambios y devoluciones</button>`;
+  if(hay(/garantia|falla|roto|danad|defecto|no anda|no funciona/))return `Todos los productos tienen 6 meses de garantía legal por fallas. Si llega dañado, sacale una foto al paquete y al producto y avisanos dentro de las 48 horas: lo cambiamos o te devolvemos la plata.`;
+  if(hay(/cupon|descuento|promo|oferta|hola10|rebaja/))return `En tu primera compra, el cupón <b>HOLA10</b> te descuenta 10%. Los combos armados tienen 8%. No se suman: se aplica el mayor. <button class="enl" data-act="cupon-usar">Usar HOLA10</button>`;
+  if(hay(/persona|humano|asesor|whatsapp|telefono|llamar|contacto|hablar con/)){if(TIENDA.wa){setTimeout(()=>mensaje("Hola, tengo una consulta sobre Cucha Club."),600);return "Te abro WhatsApp para que te atienda una persona."}return "Todavía no tenemos cargado el WhatsApp de atención, así que por ahora no puedo pasarte con una persona. Preguntame acá lo que necesites."}
+  if(hay(/recomend|que le compro|regal|no se que|a medida|armar (un|el|mi) combo/))return `Te armo un combo según tu mascota: elegís si es perro o gato, tamaño y edad, y te muestro tres productos. <button class="enl" data-act="ir-reco">Armar mi combo</button>`;
+  if(hay(/\bcombos?\b/))return `Hay cuatro combos armados con 8% de descuento: ${COMBOS.map(c=>c.n).join(", ")}. <a class="enl" href="#combos" data-cierra>Ver los combos</a>`;
+  const l=buscarProd(txt);
+  if(hay(/cuanto pesa|\bpeso\b/))return "Todavía no tenemos cargado el peso de cada producto. Las medidas y para qué tamaño de mascota sirve están en la ficha.";
+  if(hay(/talle|medida|tamano|mide|\bkg\b|kilos|le entra|le sirve|sirve para|dimension/)){const x=l[0]||chatProd;
+    if(x){chatProd=x;return `<b>${esc(x.n)}</b>: ${esc(x.med)}. Pensado para ${esc(x.para.charAt(0).toLowerCase()+x.para.slice(1))}. Las medidas son de referencia y pueden variar un poco.${tarj([x])}`}
+    return "¿De qué producto querés saber las medidas? Escribime el nombre, por ejemplo: pretal, cama o transportadora."}
+  if(hay(/stock|disponible|tienen|hay /)&&!l.length)return "Lo que ves publicado está a la venta. Si por algún motivo no pudiéramos entregarte un producto, te avisamos y te devolvemos el total.";
+  if(l.length){chatProd=l[0];return (l.length==1?"Encontré este producto:":"Esto es lo que encontré:")+tarj(l)}
+  if(hay(/\bgat/)||hay(/\bperr|cachorr/)){const m=hay(/\bgat/)?"gato":"perro";return `Estos son los más elegidos para ${m}s:${tarj(P.filter(x=>x.t==m).slice(0,3))}`}
+  if(hay(/^(hola|buenas|buen dia|buenos dias|que tal)/))return "Hola. ¿Qué estás buscando para tu mascota?";
+  if(hay(/gracias|genial|perfecto|listo|dale/))return "De nada. Si necesitás algo más, escribime.";
+  return `No encontré una respuesta para eso. Puedo ayudarte con productos, medidas, envíos, pagos, cambios y el estado de tu pedido.${TIENDA.wa?' También podés hablar con una persona por WhatsApp.':''}`}
+function chatEnviar(txt){txt=String(txt||"").trim();if(!txt)return;chatDecir(esc(txt),"yo");setTimeout(()=>chatDecir(chatResponder(txt)),350)}
+$("#f-chat").addEventListener("submit",e=>{e.preventDefault();chatEnviar($("#chat-q").value);$("#chat-q").value=""});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-chat]");if(c)chatEnviar(c.dataset.chat);if(e.target.closest("[data-cierra]"))ayudin(false)});
+
+/* ---------- enlace directo a un producto: /?producto=pretal-antitirones ---------- */
+(function(){const q=new URLSearchParams(location.search).get("producto");if(!q)return;const x=P.find(k=>slug(k.n)==q||k.id==q);if(x)setTimeout(()=>abrirQv(x.id),200)})();
 
 /* ---------- datos de contacto de la tienda ---------- */
 if(TIENDA.wa){$("#ay-wa").hidden=false;$("#globo").textContent="Escribinos por WhatsApp";const li=$("#pie-wa");li.hidden=false;li.innerHTML=`<button data-act="wa">WhatsApp de atención</button>`}

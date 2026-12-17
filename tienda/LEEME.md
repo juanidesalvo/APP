@@ -7,3 +7,15 @@ Sitio estático (`index.html`, `img/`, `prod/`, `vid/`) con una función de Verc
 - Datos de contacto de la tienda: constante `TIENDA` al comienzo del script de `index.html` (WhatsApp, mail, Instagram, razón social, CUIT, domicilio). Lo que queda vacío no se muestra. Sin WhatsApp ni mail, el botón de arrepentimiento y el seguimiento avisan que el mensaje no se envió.
 - La credencial de Mercado Pago va en Vercel, en la variable de entorno `MP_ACCESS_TOKEN` (Production). Nunca en el código.
 - Sin esa variable, el botón de pago avisa que el pago no está habilitado y no cobra nada.
+
+## Buscadores y Google Shopping
+
+- Cada producto tiene su página en `p/<nombre>.html`, con título, descripción y datos estructurados. El botón Comprar lleva a `/?producto=<nombre>`, que abre la ficha en la tienda.
+- `/api/feed` es el catálogo para Google Merchant Center y `/api/sitemap` el mapa del sitio para Search Console. Los dos usan la dirección real del sitio, así que no hay que tocarlos al cambiar de dominio.
+- Los textos salen de `api/_catalogo.json` y el precio de `api/_productos.json`.
+- Antes de cargar el catálogo en Merchant Center hay que reemplazar las fotos por fotos reales del producto: Google no acepta imágenes ilustrativas.
+
+## Asistente y recomendador
+
+- El asistente de la página responde con reglas escritas en `index.html` (función `chatResponder`). No usa ningún servicio externo ni clave.
+- El recomendador elige tres productos según mascota, tamaño, edad y necesidad (tabla `REC`).
