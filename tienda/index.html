@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plato Lleno, alimento para mascotas a domicilio</title>
-<meta name="claude:search" content="Tienda online de alimento y productos para perros y gatos con entrega a domicilio y envío automático opcional con descuento. Tiene buscador, menú desplegable por mascota y marca, banners con fotos, categorías, productos destacados, calculadora de cuánto dura la bolsa, catálogo con filtros laterales, vista rápida de producto y un carrito donde se completa un pedido de prueba. Tienda blanca y prolija con rojo y azul noche y fotos de perros y gatos. Parecida a un supermercado online o a Chewy.">
+<meta name="claude:search" content="Tienda online de alimento y productos para perros y gatos con entrega a domicilio y envío automático opcional con descuento. Banners con video, Tiene buscador, menú desplegable por mascota y marca, banners con fotos, categorías, productos destacados, calculadora de cuánto dura la bolsa, catálogo con filtros laterales, vista rápida de producto y un carrito donde se completa un pedido de prueba. Tienda blanca y prolija con rojo y azul noche y fotos de perros y gatos. Parecida a un supermercado online o a Chewy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Red+Hat+Text:wght@400..700&display=swap" rel="stylesheet">
@@ -344,11 +344,74 @@ form.pedido input{min-height:48px;border:1px solid #8E9BB0;border-radius:8px;pad
 .fichas dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}.fichas dt{font-weight:600;color:var(--noche)}.fichas dd{margin:0}
 @media(max-width:700px){.qv{grid-template-columns:1fr;padding:16px}.qv .vis{min-height:250px}.qv .vis .pack{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v5: imágenes y animación ===== */
+.lamina{min-height:clamp(360px,41vw,600px)}
+.lamina .foto.llena{object-position:100% 50%}
+.lamina::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,var(--bg) 22%,transparent 52%);opacity:.55;pointer-events:none}
+.lamina .wrap,.lamina .sello{z-index:1}
+.portada .puntos,.portada .flecha{z-index:2}
+.lamina h1,.lamina .tit{font-size:clamp(36px,6vw,84px)}
+.cinta-maiz{background:var(--maiz);color:var(--noche)}
+.btn-maiz{background:var(--maiz);color:var(--noche)}.btn-maiz:hover{background:#ffd61f}
+@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.lamina:first-child .txt>*{animation:sube .7s cubic-bezier(.2,.7,.2,1) both}
+.lamina:first-child .txt>*:nth-child(2){animation-delay:.08s}.lamina:first-child .txt>*:nth-child(3){animation-delay:.16s}.lamina:first-child .txt>*:nth-child(4){animation-delay:.26s}.lamina:first-child .txt>*:nth-child(5){animation-delay:.36s}
+@keyframes late{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(4deg) scale(1.07)}}
+.sello{animation:late 2.6s ease-in-out infinite}
+.cats{gap:clamp(10px,1.6vw,22px)}
+.cat{position:relative;padding:0;overflow:hidden;aspect-ratio:1/1.08;border-radius:18px;background:var(--tinte);display:block;box-shadow:0 2px 0 rgba(20,33,61,.06)}
+.cat:hover{transform:translateY(-5px);box-shadow:0 16px 28px rgba(20,33,61,.22)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cat:hover img{transform:scale(1.09)}
+.cat span{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;color:var(--noche);border-radius:999px;padding:9px 6px;font:800 clamp(12px,1.25vw,16px)/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-align:center;box-shadow:0 4px 12px rgba(20,33,61,.2)}
+img.pack{font-size:10px;width:19em;height:19em;max-width:100%;object-fit:contain;clip-path:none;background:none;padding:0;border-radius:0;display:block;flex:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sombra{filter:none}
+.prod .foto{height:214px;overflow:hidden;border-radius:6px}
+.prod:hover img.pack{transform:scale(1.07)}
+.prod{border-radius:14px;transition:box-shadow .2s,border-color .2s,transform .2s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 18px 30px rgba(20,33,61,.16)}
+.qv .vis img.pack{font-size:17px}
+.renglon .mini img.pack{font-size:3.6px;border-radius:6px}
+.promo .trio{height:auto;display:block}
+.promo .trio img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;display:block;box-shadow:0 18px 34px rgba(20,33,61,.28)}
+.promo .trio .sello{right:-10px;bottom:-14px}
+.cierre{min-height:clamp(300px,36vw,520px)}
+.cierre img{object-position:100% 50%}
+.franja{overflow:hidden}
+.rota{position:relative;height:1.3em;min-width:min(30em,78vw);overflow:hidden}
+.rota span{position:absolute;inset:0;white-space:nowrap;opacity:0;transform:translateY(100%);animation:rota 16s infinite}
+.rota span:nth-child(2){animation-delay:4s}.rota span:nth-child(3){animation-delay:8s}.rota span:nth-child(4){animation-delay:12s}
+@keyframes rota{0%{opacity:0;transform:translateY(100%)}2.5%,22.5%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-100%)}}
+.aviso{position:fixed;left:50%;bottom:22px;z-index:60;display:flex;align-items:center;gap:12px;background:#fff;color:var(--noche);border-radius:16px;padding:10px 12px 10px 10px;box-shadow:0 14px 40px rgba(20,33,61,.35);border:1px solid var(--linea);width:min(430px,calc(100vw - 24px));transform:translate(-50%,160%);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.2,1.1),opacity .25s;pointer-events:none}
+.aviso.ver{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.aviso img{width:54px;height:54px;object-fit:contain;flex:none}
+.aviso div{flex:1;min-width:0;text-align:left}.aviso strong{display:block;font:800 15px/1.2 var(--display)}.aviso span{display:block;font-size:13px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes salta{0%{transform:scale(1)}35%{transform:scale(1.6)}100%{transform:scale(1)}}
+.n-carro.salta{animation:salta .5s ease}
+.oferta{position:fixed;left:18px;bottom:18px;z-index:34;width:268px;background:var(--maiz);color:var(--noche);border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(20,33,61,.35);transform:translateY(130%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.2,1.05),opacity .3s;pointer-events:none}
+.oferta.ver{transform:none;opacity:1;pointer-events:auto}
+.oferta video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:78% 50%}
+.oferta .cuerpo{padding:12px 14px 14px}
+.oferta .gran{font:900 30px/1 var(--display);letter-spacing:-.01em}.oferta .gran small{font:700 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.oferta p{font-size:13.5px;line-height:1.3;margin:6px 0 10px}
+.oferta .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(20,33,61,.75);color:#fff;font:700 18px/1 var(--display);z-index:1}
+@media(max-width:639px){
+  .lamina{min-height:560px;align-items:flex-start}
+  .lamina .foto.llena{height:56%;top:auto;bottom:0;object-position:82% 100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%);mask-image:linear-gradient(180deg,transparent,#000 24%)}
+  .lamina::after{display:none}
+  .lamina h1,.lamina .tit{font-size:40px}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prod .foto{height:150px}img.pack{font-size:7.6px}
+  .aviso{bottom:78px}.oferta{left:10px;bottom:78px;width:210px}.oferta p{display:none}.oferta .gran{font-size:24px;margin-bottom:8px}
+  .promo .trio .sello{right:6px}
+}
+@media(prefers-reduced-motion:reduce){.sello,.rota span,.lamina:first-child .txt>*,.n-carro.salta{animation:none!important}.rota span:first-child{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<div class="franja"><svg width="22" height="16" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 2h14v11H1zM15 6h5l5 4v3H15z" fill="#fff"/><circle cx="6.5" cy="14.5" r="2.6" fill="#fff" stroke="#D40017" stroke-width="1.6"/><circle cx="19.5" cy="14.5" r="2.6" fill="#fff" stroke="#D40017" stroke-width="1.6"/></svg><span>ENVÍO SIN CARGO desde $60.000 | Con envío automático, siempre gratis y 5% OFF</span></div>
+<div class="franja"><svg width="22" height="16" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 2h14v11H1zM15 6h5l5 4v3H15z" fill="#fff"/><circle cx="6.5" cy="14.5" r="2.6" fill="#fff" stroke="#D40017" stroke-width="1.6"/><circle cx="19.5" cy="14.5" r="2.6" fill="#fff" stroke="#D40017" stroke-width="1.6"/></svg><div class="rota" id="rota"><span>ENVÍO SIN CARGO desde $60.000</span><span>5% OFF siempre con envío automático</span><span>Pagá con Mercado Pago, en cuotas</span><span>Entrega a domicilio en 24 a 48 hs</span></div></div>
 
 <header class="cab" id="inicio">
   <div class="wrap cab-1">
@@ -393,14 +456,14 @@ form.pedido input{min-height:48px;border:1px solid #8E9BB0;border-radius:8px;pad
 <main>
 <section class="portada" aria-label="Novedades" aria-roledescription="carrusel">
   <div class="pista" id="laminas" tabindex="0">
-    <div class="lamina" style="--bg:#D40017;color:#fff"><img class="foto" src="img/b-perro-rojo.jpg" alt="Perro salchicha mirando hacia arriba" style="object-position:50% 44%">
+    <div class="lamina" style="--bg:#C4121F;color:#fff"><video class="foto llena" autoplay muted loop playsinline preload="metadata" poster="img/b-rojo.jpg" aria-label="Un golden retriever mueve la cola frente a un plato lleno de alimento"><source src="vid/v1.mp4" type="video/mp4"></video>
       <div class="wrap"><div class="txt"><span class="cinta">A domicilio en 24 a 48 hs</span><div class="sobre">Alimento para perros y gatos</div><h1>Que el plato nunca quede vacío</h1><p class="baja">La bolsa la cargamos nosotros hasta tu puerta</p><a class="btn btn-blanco" href="#catalogo">Ver productos</a></div></div></div>
-    <div class="lamina" style="--bg:#F2C303"><img class="foto" src="img/b-perro-amarillo.jpg" alt="Perro marrón mirando a la cámara" style="object-position:50% 22%">
-      <span class="sello" style="right:47%;top:12%"><span><big>5%</big>OFF siempre</span></span>
+    <div class="lamina" style="--bg:#F2B705"><video class="foto llena" autoplay muted loop playsinline preload="none" poster="img/b-amarillo.jpg" aria-label="Un perro contento apoya la pata sobre una caja de envío"><source src="vid/v2.mp4" type="video/mp4"></video>
+      <span class="sello" style="right:37%;top:7%"><span><big>5%</big>OFF siempre</span></span>
       <div class="wrap"><div class="txt"><span class="cinta">Envío automático</span><div class="sobre">Elegís cada cuánto y llega solo</div><div class="tit">Más barato y sin acordarte</div><p class="baja">5% OFF y envío gratis en cada entrega</p><a class="btn btn-noche" href="#automatico">Cómo funciona</a></div></div></div>
-    <div class="lamina" style="--bg:#EE9FAD"><img class="foto" src="img/b-gato-rosa.jpg" alt="Gato naranja comiendo de su plato" style="object-position:50% 52%">
-      <div class="wrap"><div class="txt"><span class="cinta">Gatos</span><div class="sobre">Alimento, piedras y premios</div><div class="tit">Todo para tu gato en un pedido</div><p class="baja">Las marcas que ya comprás, a domicilio</p><button class="btn btn-noche" data-ver='{"esp":"gato"}'>Ver productos para gatos</button></div></div></div>
-    <div class="lamina" style="--bg:#8FC3D3"><img class="foto llena" src="img/b-perro-celeste.jpg" alt="Perro blanco y negro sentado" style="object-position:100% 38%">
+    <div class="lamina" style="--bg:#14213D;color:#fff"><video class="foto llena" autoplay muted loop playsinline preload="none" poster="img/b-noche.jpg" aria-label="Un gato atigrado mira su plato de alimento"><source src="vid/v3.mp4" type="video/mp4"></video>
+      <div class="wrap"><div class="txt"><span class="cinta cinta-maiz">Gatos</span><div class="sobre">Alimento, piedras y premios</div><div class="tit">Todo para tu gato en un pedido</div><p class="baja">Las marcas que ya comprás, a domicilio</p><button class="btn btn-maiz" data-ver='{"esp":"gato"}'>Ver productos para gatos</button></div></div></div>
+    <div class="lamina" style="--bg:#DCE8F5"><img class="foto llena" src="img/b-celeste.jpg" alt="Un cachorro beagle y un gatito naranja junto a un plato de alimento" loading="lazy">
       <div class="wrap"><div class="txt"><span class="cinta">Calculadora</span><div class="sobre">Con el peso de tu mascota</div><div class="tit">¿Cuánto te dura la bolsa?</div><p class="baja">Te decimos qué día se termina</p><a class="btn btn-noche" href="#calculadora">Calcular</a></div></div></div>
   </div>
   <button class="flecha ant" data-lam="-1" aria-label="Banner anterior"><svg width="16" height="26" viewBox="0 0 16 26" aria-hidden="true"><path d="M13 2 3 13l10 11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -409,12 +472,12 @@ form.pedido input{min-height:48px;border:1px solid #8E9BB0;border-radius:8px;pad
 </section>
 
 <section class="sec" id="categorias" aria-label="Categorías" style="padding-bottom:36px"><div class="wrap"><div class="cats">
-  <button class="cat" data-ver='{"esp":"perro","cat":"alimento"}'><img src="img/p-lab.jpg" alt="" loading="lazy">Perros</button>
-  <button class="cat" data-ver='{"esp":"gato","cat":"alimento"}'><img src="img/c-gato.jpg" alt="" loading="lazy">Gatos</button>
-  <button class="cat" data-ver='{"edad":"cria"}'><img src="img/c-crias.jpg" alt="" loading="lazy">Cachorros</button>
-  <button class="cat" data-ver='{"cat":"premios"}'><img src="img/c-premios.jpg" alt="" loading="lazy">Premios</button>
-  <button class="cat" data-ver='{"esp":"gato","cat":"cuidado"}'><img src="img/c-piedras.jpg" alt="" loading="lazy">Piedras</button>
-  <button class="cat" data-ver='{"cat":"cuidado"}'><img src="img/c-cuidado.jpg" alt="" loading="lazy">Cuidado</button>
+  <button class="cat" data-ver='{"esp":"perro","cat":"alimento"}'><img src="img/c-perros.jpg" alt="" loading="lazy"><span>Perros</span></button>
+  <button class="cat" data-ver='{"esp":"gato","cat":"alimento"}'><img src="img/c-gatos.jpg" alt="" loading="lazy"><span>Gatos</span></button>
+  <button class="cat" data-ver='{"edad":"cria"}'><img src="img/c-crias.jpg" alt="" loading="lazy"><span>Cachorros</span></button>
+  <button class="cat" data-ver='{"cat":"premios"}'><img src="img/c-premios.jpg" alt="" loading="lazy"><span>Premios</span></button>
+  <button class="cat" data-ver='{"esp":"gato","cat":"cuidado"}'><img src="img/c-piedras.jpg" alt="" loading="lazy"><span>Piedras</span></button>
+  <button class="cat" data-ver='{"cat":"cuidado"}'><img src="img/c-cuidado.jpg" alt="" loading="lazy"><span>Cuidado</span></button>
 </div></div></section>
 
 <section class="sec" style="padding-top:20px"><div class="wrap">
@@ -453,7 +516,7 @@ form.pedido input{min-height:48px;border:1px solid #8E9BB0;border-radius:8px;pad
 </div></section>
 
 <section class="sec" id="calculadora"><div class="wrap calc-sec">
-  <div class="intro"><h2>¿Cuánto te dura la bolsa?</h2><p>Con el peso de tu mascota y el tamaño de la bolsa calculamos qué día se termina y cada cuánto te conviene que llegue la próxima.</p><img src="img/b-living.jpg" alt="Perro echado en el living junto a su plato de alimento" loading="lazy"></div>
+  <div class="intro"><h2>¿Cuánto te dura la bolsa?</h2><p>Con el peso de tu mascota y el tamaño de la bolsa calculamos qué día se termina y cada cuánto te conviene que llegue la próxima.</p><img src="img/b-celeste.jpg" style="object-position:92% 50%" alt="Un cachorro y un gatito junto a un plato de alimento" loading="lazy"></div>
   <div class="calc">
     <div class="campo"><div class="seg" role="radiogroup" aria-label="Tipo de mascota">
       <label><input type="radio" name="esp" value="perro" checked>Perro</label>
@@ -491,7 +554,7 @@ form.pedido input{min-height:48px;border:1px solid #8E9BB0;border-radius:8px;pad
   </div>
 </div></section>
 
-<section class="cierre"><img src="img/b-juntos.jpg" alt="Un gato y un perro echados juntos en el pasto" loading="lazy">
+<section class="cierre"><img src="img/b-puerta.jpg" alt="Un perro y un gato huelen una caja de envío recién llegada a casa" loading="lazy">
   <div class="wrap"><div class="tarj"><div class="tit">Todo para tu perro y tu gato en un solo lugar</div><p>Alimento, premios, piedras y cuidado, a domicilio</p><a class="btn btn-rojo" href="#catalogo">Ver el catálogo completo</a></div></div>
 </section>
 
@@ -518,13 +581,19 @@ form.pedido input{min-height:48px;border:1px solid #8E9BB0;border-radius:8px;pad
     <div><h4>Ayuda</h4><ul><li><a href="#ayuda">Preguntas frecuentes</a></li><li><a href="#p-comprar">¿Cómo comprar?</a></li><li><a href="#p-envios">Envíos</a></li></ul></div>
     <div><h4>Contacto</h4><ul><li>Entregas en zonas de AMBA, Buenos Aires, Argentina.</li><li>Atención por WhatsApp</li></ul></div>
   </div>
-  <p class="legal">PLATO LLENO · Pagos procesados por Mercado Pago. Las imágenes de los envases son ilustrativas. Fotos de Unsplash.</p>
+  <p class="legal">PLATO LLENO · Pagos procesados por Mercado Pago. Las imágenes de los envases son ilustrativas. Imágenes y videos generados con IA.</p>
 </div></footer>
 
 <div class="ayudin"><span class="globo">¿Cómo podemos ayudarte?</span><button class="bot" data-act="ayudin" aria-label="Abrir ayuda" aria-expanded="false"><svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 3h22v15H13l-6 6v-6H3z" fill="#fff"/><g fill="#D40017"><circle cx="9" cy="10.5" r="1.8"/><circle cx="14" cy="10.5" r="1.8"/><circle cx="19" cy="10.5" r="1.8"/></g></svg></button></div>
 <div class="ayudin-panel" id="ayudin-panel"><h3>¿En qué te ayudamos?</h3>
   <button data-ir-preg="p-comprar">¿Cómo comprar?</button><button data-ir-preg="p-envios">Zonas y costo de envío</button><button data-ir-preg="p-auto">¿Cómo funciona el envío automático?</button><button data-act="ir-calc">¿Cuánto me dura la bolsa?</button></div>
 
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<aside class="oferta" id="oferta" aria-label="Promoción de envío automático">
+  <button class="x" data-act="oferta-cerrar" aria-label="Cerrar promoción">×</button>
+  <video muted loop playsinline preload="none" poster="img/b-amarillo.jpg"><source src="vid/v2.mp4" type="video/mp4"></video>
+  <div class="cuerpo"><div class="gran">5% OFF <small>siempre</small></div><p>Activá el envío automático y te llega solo, con envío gratis.</p><button class="btn btn-noche btn-chico" data-act="oferta-ir">Ver cómo funciona</button></div>
+</aside>
 <nav class="abajo" aria-label="Accesos rápidos">
   <a href="#inicio"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 10 11 3l8 7v9h-5v-6H8v6H3z" fill="#D40017"/></svg>Inicio</a>
   <button data-act="buscar"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#D40017" stroke-width="2.4"/><path d="m13 13 5 5" stroke="#D40017" stroke-width="2.4" stroke-linecap="round"/></svg>Buscar</button>
@@ -589,7 +658,7 @@ const guardar=()=>{try{localStorage.setItem("pl-cart",JSON.stringify(carrito))}c
 
 /* ---------- envases y tarjetas ---------- */
 function pack(x){
-  return `<div class="pack ${x.forma||""}" style="--c:${x.c}"><b>${esc(x.l1)}</b><span>${esc(x.l2)}</span><img src="img/${x.f}.jpg" alt="" loading="lazy"><em>${x.kg}</em>${x.k?`<u style="background-image:url(img/p-croquetas.jpg)"></u>`:""}</div>`;
+  return `<img class="pack" src="prod/${x.id}.jpg" alt="" loading="lazy">`;
 }
 const ICO={perro:`<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 9a3 3 0 1 1 4-3h6a3 3 0 1 1 4 3 3 3 0 1 1-4 3H8a3 3 0 1 1-4-3z" fill="#fff" transform="translate(0 2)"/></svg>`,
  gato:`<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11q6-7 12 0-6 7-12 0z" fill="#fff"/><path d="M14 11l5-4v8z" fill="#fff"/></svg>`};
@@ -634,7 +703,7 @@ function ver(f){
 }
 $("#marcas").innerHTML=MARCAS.map(m=>`<button data-ver='${JSON.stringify({marca:m})}'>${esc(m)}</button>`).join("");
 $("#menu-marcas").innerHTML=MARCAS.map(m=>`<li><button data-ver='${JSON.stringify({marca:m})}'>${esc(m)}</button></li>`).join("");
-$("#trio").innerHTML=["p5","p1","p3"].map(id=>`<span class="sombra">${pack(prod(id))}</span>`).join("")+`<span class="sello"><span><big>5%</big>OFF</span></span>`;
+$("#trio").innerHTML=`<img src="img/plato.jpg" alt="Un plato amarillo lleno de alimento" loading="lazy"><span class="sello"><span><big>5%</big>OFF</span></span>`;
 
 /* ---------- vista rápida ---------- */
 function describir(x){
@@ -700,6 +769,19 @@ function calcular(){
   $("#calc-btn").textContent=calc.esp=="perro"?"Ver alimento para perros":"Ver alimento para gatos";
 }
 
+/* ---------- avisos ---------- */
+let avisoT=null;
+function avisar(x,auto){const a=$("#aviso");
+  a.innerHTML=`<img src="prod/${x.id}.jpg" alt=""><div><strong>Agregado al carrito</strong><span>${esc(titulo(x))}${auto?" · envío automático":""}</span></div><button class="btn btn-rojo btn-chico" data-act="aviso-carro">Ver carrito</button>`;
+  a.classList.remove("ver");void a.offsetWidth;a.classList.add("ver");clearTimeout(avisoT);avisoT=setTimeout(()=>a.classList.remove("ver"),4200);
+  $$(".n-carro").forEach(b=>{b.classList.remove("salta");void b.offsetWidth;b.classList.add("salta")})}
+setTimeout(()=>{let v=null;try{v=sessionStorage.getItem("pl-oferta")}catch(e){}
+  if(!v&&!$("#capa").classList.contains("abierta")&&!$("#capa-qv").classList.contains("abierta")){const o=$("#oferta");o.classList.add("ver");const vd=o.querySelector("video");vd&&vd.play&&vd.play().catch(()=>{})}},7000);
+/* videos de portada: solo se reproduce el banner visible */
+(function(){const vs=$$("#laminas video");if(!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.play().catch(()=>{})}else v.pause()}),{root:$("#laminas"),threshold:.6});
+  vs.forEach(v=>io.observe(v))})();
+
 /* ---------- carrito ---------- */
 function fusionar(){const o=[];carrito.forEach(l=>{const e=o.find(x=>x.id==l.id&&x.a==l.a&&(!l.a||x.f==l.f));e?e.q+=l.q:o.push(l)});carrito=o}
 function totales(){
@@ -763,6 +845,8 @@ document.addEventListener("click",e=>{
   const a=t.dataset.act,i=+t.dataset.i;
   if(a=="abrir")abrir(true);
   if(a=="cerrar")abrir(false);
+  if(a=="aviso-carro"){$("#aviso").classList.remove("ver");abrir(true)}
+  if(a=="oferta-cerrar"||a=="oferta-ir"){$("#oferta").classList.remove("ver");try{sessionStorage.setItem("pl-oferta","1")}catch(e){};if(a=="oferta-ir")$("#automatico").scrollIntoView()}
   if(a=="reintentar"){hecho=null;carro()}
   if(a=="qv-cerrar")cerrarQv();
   if(a=="ayudin")ayudin(!$("#ayudin-panel").classList.contains("ver"));
@@ -772,7 +856,7 @@ document.addEventListener("click",e=>{
   if(a=="calc-ir"){P.forEach(x=>{if(x.t==rec.esp&&x.cat=="alimento")autos[x.id]=true});ver({esp:rec.esp,cat:"alimento"})}
   if(a=="agregar"){
     const id=t.dataset.id,x=prod(id);sumar(id,!!autos[id],x.t==rec.esp?rec.f:4);
-    t.textContent="Agregado";setTimeout(()=>{t.isConnected&&(t.innerHTML='Agregar<span class="largo">&nbsp;al carrito</span>')},1400);
+    t.textContent="Agregado";setTimeout(()=>{t.isConnected&&(t.innerHTML='Agregar<span class="largo">&nbsp;al carrito</span>')},1400);avisar(x,!!autos[id]);
   }
   if(a=="qv-agregar"){sumar(qv.id,qv.a,qv.f);cerrarQv();abrir(true)}
   if(a=="mas"){carrito[i].q++;carro()}
