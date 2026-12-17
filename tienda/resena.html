@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu opinión · Cucha Club</title>
+<style>
+:root{--noche:#1d2340;--rojo:#e63946;--amarillo:#ffd23f;--crema:#f6f1e7;--gris:#6b7088}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--crema);font:16px/1.5 system-ui,Arial,sans-serif;color:var(--noche);display:grid;place-items:center;padding:16px}
+main{background:#fff;border-radius:22px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 10px 30px #1d234014}
+header{background:var(--noche);padding:18px;text-align:center}header img{height:34px}
+section{padding:24px;text-align:center}
+.foto{width:120px;height:120px;border-radius:18px;object-fit:cover;background:var(--crema);margin:0 auto 12px;display:block}
+h1{font-size:24px;line-height:1.15;margin:0 0 6px}
+p{color:var(--gris);margin:0 0 14px}
+.estrellas{display:flex;justify-content:center;gap:4px;margin:6px 0 16px}
+.estrellas button{border:0;background:none;font-size:40px;line-height:1;cursor:pointer;color:#ddd6c4;min-width:44px;min-height:44px;padding:0}
+.estrellas button.on{color:var(--amarillo)}
+.estrellas button:focus-visible{outline:3px solid var(--noche);border-radius:8px}
+label{display:block;text-align:left;font-weight:700;font-size:14px;margin:12px 0 4px}
+textarea,input{width:100%;font:16px system-ui,Arial,sans-serif;border:1px solid #e3ddd0;border-radius:12px;padding:10px 12px;color:var(--noche)}
+.btn{margin-top:16px;width:100%;border:0;border-radius:999px;background:var(--rojo);color:#fff;font:700 16px system-ui;min-height:48px;cursor:pointer}
+.btn:disabled{opacity:.6}
+#estado{min-height:22px;font-size:14px;margin-top:10px}
+.ok{color:#1f9d55}.mal{color:#c62828}
+</style>
+</head>
+<body>
+<main>
+  <header><a href="/"><img src="img/logo-mail.png" alt="Cucha Club"></a></header>
+  <section>
+    <img class="foto" id="foto" alt="">
+    <h1 id="titulo">¡Gracias por tu opinión!</h1>
+    <p id="bajada">Guardamos tus estrellas. Si querés, contá un poco más: ayuda mucho a otras familias.</p>
+    <div class="estrellas" id="estrellas" role="radiogroup" aria-label="Estrellas"></div>
+    <form id="f">
+      <label for="texto">¿Qué te pareció? (opcional)</label>
+      <textarea id="texto" rows="4" maxlength="800" placeholder="Por ejemplo: a mi perra le encantó, es resistente, llegó rápido…"></textarea>
+      <label for="nombre">Tu nombre como querés que aparezca (opcional)</label>
+      <input id="nombre" maxlength="40" autocomplete="given-name">
+      <button class="btn" id="enviar">Enviar mi opinión</button>
+    </form>
+    <div id="estado" role="status"></div>
+  </section>
+</main>
+<script>
+{
+  const q = new URLSearchParams(location.search), $ = (s) => document.querySelector(s);
+  const datos = { p: q.get("p") || "", i: q.get("i") || "", t: q.get("t") || "" };
+  let e = Math.min(5, Math.max(1, parseInt(q.get("e"), 10) || 5));
+  if (/^a\d+$/.test(datos.i)) { $("#foto").src = "prod/" + datos.i + ".jpg"; } else { $("#foto").hidden = true; }
+  const pintar = () => { $("#estrellas").innerHTML = [1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === e}" aria-label="${n} estrella${n > 1 ? "s" : ""}" data-n="${n}" class="${n <= e ? "on" : ""}">&#9733;</button>`).join(""); };
+  const aviso = (t, c) => { const s = $("#estado"); s.textContent = t; s.className = c || ""; };
+  const mandar = (extra) => fetch("/api/resena", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...datos, e, ...extra }) })
+    .then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error || "No se pudo guardar."); return j; }));
+  pintar();
+  if (!datos.p || !datos.t) { $("#titulo").textContent = "Falta información"; $("#bajada").textContent = "Abrí esta página desde el link del mail."; $("#f").hidden = true; }
+  else mandar({}).catch((err) => aviso(err.message, "mal"));
+  $("#estrellas").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; e = +b.dataset.n; pintar(); mandar({}).then(() => aviso("Guardamos " + e + " estrella" + (e > 1 ? "s" : "") + ".", "ok")).catch((err) => aviso(err.message, "mal")); });
+  $("#f").addEventListener("submit", (ev) => {
+    ev.preventDefault(); const b = $("#enviar"); b.disabled = true;
+    mandar({ texto: $("#texto").value, nombre: $("#nombre").value })
+      .then(() => { aviso("¡Gracias! Ya recibimos tu opinión.", "ok"); $("#f").hidden = true; })
+      .catch((err) => { aviso(err.message, "mal"); b.disabled = false; });
+  });
+}
+</script>
+</body>
+</html>
