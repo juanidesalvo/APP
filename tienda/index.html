@@ -950,13 +950,13 @@ function abrir(o){
 }
 function sumar(id,q){hecho=null;carrito.push({id,q:q||1});fusionar();carro()}
 function ayudin(o){$("#ayudin-panel").classList.toggle("ver",o);$(".ayudin .bot").setAttribute("aria-expanded",o)}
+function ponerCp(v){cp=String(v||"").trim();pone("cc-cp",zona(cp)?cp:null);return envioTxt(cp)}
+function ponerCupon(c){cupon=c;pone("cc-cupon",c||null);pone("cc-cupon-d",c?String(CUPONES[c]):null);$("#oferta").classList.remove("ver")}
 // Cupones de amigos y premios: los valida el servidor (api/cupon). El precio final lo calcula api/pagar.
 function cuponRemoto(c,error){const m=document.querySelector('#pedido [name="mail"]');
   fetch("/api/cupon?c="+encodeURIComponent(c)+(m&&m.value?"&m="+encodeURIComponent(m.value):"")).then(r=>r.json().then(j=>({r,j})))
   .then(({r,j})=>{if(r.ok&&j.descuento){CUPONES[j.cupon]=j.descuento;ponerCupon(j.cupon);carro();avisar("Cupón "+j.cupon+" aplicado",Math.round(j.descuento*100)+" % de descuento en tu compra","img/icono.svg")}else error(j.error||"Ese cupón no existe o ya venció.")})
   .catch(()=>error("No pudimos revisar el cupón. Probá de nuevo en un rato."))}
-function ponerCp(v){cp=String(v||"").trim();pone("cc-cp",zona(cp)?cp:null);return envioTxt(cp)}
-function ponerCupon(c){cupon=c;pone("cc-cupon",c||null);pone("cc-cupon-d",c?String(CUPONES[c]):null);$("#oferta").classList.remove("ver")}
 
 /* ---------- eventos ---------- */
 document.addEventListener("click",e=>{
