@@ -494,6 +494,59 @@ footer .fiscal{font-size:12.5px;margin-top:10px;line-height:1.5}
 .enlace{border:0;background:none;padding:0;color:var(--rojo);font-weight:700;text-decoration:underline}
 .calc .cp .btn{width:auto;margin-top:0}
 @media(max-width:639px){.combo .fotos .sello{width:46px;font-size:8.5px;top:4px;right:4px;outline-width:2px}}
+/* ---------- v6.1: más impacto visual ---------- */
+main h2{font-weight:900;letter-spacing:-.015em;font-size:clamp(26px,3.3vw,40px)}
+main h2::after{content:"";display:block;width:56px;height:6px;border-radius:3px;background:var(--maiz);margin-top:10px}
+.encab{align-items:flex-end}.sub-h{color:var(--gris);font-size:15.5px}
+.cinta-m{background:var(--noche);color:#fff;overflow:hidden;padding:15px 0;transform:rotate(-1deg) scale(1.02);margin:8px 0 6px}
+.cinta-m div{display:flex;width:max-content;align-items:center;gap:26px;animation:corre 38s linear infinite;font:900 clamp(15px,1.7vw,21px)/1 var(--display);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.cinta-m span:nth-of-type(odd){color:var(--maiz)}
+.cinta-m i{width:11px;height:11px;border-radius:50%;background:var(--rojo);flex:none}
+@keyframes corre{to{transform:translateX(-50%)}}
+.prod .foto{background:var(--tinte);border-radius:12px}
+.prod .foto img.pack{mix-blend-mode:multiply;padding:10px}
+.prod{padding:10px 10px 14px;border-color:transparent;box-shadow:0 1px 0 var(--linea),0 0 0 1px var(--linea)}
+.prod .precio{font-size:25px;font-weight:900}
+.prod .rapida{border-radius:999px}
+.mosaico{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:12px}
+.mosaico button{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--tinte)}
+.mosaico button:first-child{grid-column:span 2;grid-row:span 2}
+.mosaico button:nth-child(4){grid-column:span 2}
+.mosaico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mosaico button:hover img,.mosaico button:focus-visible img{transform:scale(1.06)}
+.mosaico span{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);display:flex;gap:8px;align-items:center;background:#fff;color:var(--noche);border-radius:999px;padding:8px 8px 8px 14px;font:700 13.5px/1.1 var(--display);text-align:left;box-shadow:0 6px 16px rgba(20,33,61,.25)}
+.mosaico b{background:var(--rojo);color:#fff;border-radius:999px;padding:6px 10px;font-weight:900;white-space:nowrap}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:44px}
+.duo button{position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;min-height:clamp(200px,24vw,320px);text-align:left;color:#fff;background:var(--noche)}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.duo button:hover img{transform:scale(1.05)}
+.duo button::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,33,61,.82),rgba(20,33,61,.35) 55%,transparent 80%)}
+.duo span{position:absolute;z-index:1;left:clamp(18px,3vw,36px);bottom:clamp(18px,3vw,34px);display:grid;gap:8px;justify-items:start}
+.duo small{font:700 12.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--maiz)}
+.duo b{font:900 clamp(28px,4.2vw,54px)/.95 var(--display);letter-spacing:-.015em}
+.duo i{font-style:normal;margin-top:4px}
+.combo .fotos{display:block}
+.combo .fotos img.uso{aspect-ratio:16/11;object-fit:cover}
+.combo .mini-c{position:absolute;left:12px;bottom:-22px;display:flex}
+.combo .mini-c img{width:54px;height:54px;aspect-ratio:1;border-radius:50%;background:#fff;object-fit:contain;border:3px solid #fff;box-shadow:0 4px 10px rgba(20,33,61,.25);margin-right:-12px}
+.combo .cuerpo{padding-top:32px;border-top:0}
+.combo{transition:transform .2s,box-shadow .2s}.combo:hover{transform:translateY(-4px);box-shadow:0 20px 36px rgba(20,33,61,.2)}
+.huellas{background-color:var(--tinte2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%2314213D' fill-opacity='.045'%3E%3Cg transform='translate(30 34) rotate(-18)'%3E%3Cellipse cx='0' cy='10' rx='11' ry='9'/%3E%3Ccircle cx='-14' cy='-4' r='5'/%3E%3Ccircle cx='-5' cy='-12' r='5'/%3E%3Ccircle cx='6' cy='-12' r='5'/%3E%3Ccircle cx='15' cy='-4' r='5'/%3E%3C/g%3E%3Cg transform='translate(120 124) rotate(22)'%3E%3Cellipse cx='0' cy='10' rx='11' ry='9'/%3E%3Ccircle cx='-14' cy='-4' r='5'/%3E%3Ccircle cx='-5' cy='-12' r='5'/%3E%3Ccircle cx='6' cy='-12' r='5'/%3E%3Ccircle cx='15' cy='-4' r='5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.confia{position:relative;z-index:3;transform:translateY(-34px);margin-bottom:-34px}.confia div{background:#fff;box-shadow:0 8px 22px rgba(20,33,61,.1)}
+.resenas img,.envio-sec .calc{box-shadow:0 22px 44px rgba(20,33,61,.18)}
+.nosotros div{border-top:5px solid var(--rojo)}.nosotros div:nth-child(2){border-top-color:var(--maiz)}.nosotros div:nth-child(3){border-top-color:var(--noche)}
+@media(max-width:900px){.mosaico{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,36vw,260px)}.mosaico button:nth-child(4){grid-column:auto}.mosaico button:last-child{grid-column:span 2}}
+@media(max-width:639px){
+  .duo{grid-template-columns:1fr;gap:12px;margin-bottom:32px}.duo button{min-height:170px}
+  .mosaico span{font-size:11.5px;padding:6px 6px 6px 10px}.mosaico b{padding:5px 8px}
+  .combo .mini-c img{width:40px;height:40px}.combo .mini-c{bottom:-16px}.combo .cuerpo{padding-top:24px}
+  .confia{transform:translateY(-18px);margin-bottom:-18px}
+  .cinta-m{padding:11px 0}
+}
+@media(prefers-reduced-motion:reduce){.cinta-m div{animation:none}}
+main{overflow-x:clip}
+.portada .puntos{bottom:46px}
+@media(max-width:639px){.portada .puntos{bottom:28px}}
 </style>
 </head>
 <body>
@@ -571,19 +624,30 @@ footer .fiscal{font-size:12.5px;margin-top:10px;line-height:1.5}
   <button class="cat" data-ver='{"esp":"gato"}'><img src="img/c-gatos.jpg" alt="" loading="lazy"><span>Gatos</span></button>
 </div></div></section>
 
-<section class="sec" style="padding-top:20px"><div class="wrap">
+<div class="cinta-m" aria-hidden="true"><div><span>Envío gratis desde $50.000</span><i></i><span>10% OFF con HOLA10</span><i></i><span>10 días para devolverlo</span><i></i><span>Pagá con Mercado Pago</span><i></i><span>Combos con 8% OFF</span><i></i><span>Envío gratis desde $50.000</span><i></i><span>10% OFF con HOLA10</span><i></i><span>10 días para devolverlo</span><i></i><span>Pagá con Mercado Pago</span><i></i><span>Combos con 8% OFF</span><i></i></div></div>
+
+<section class="sec"><div class="wrap">
   <div class="encab"><h2>Los más elegidos</h2></div>
   <div class="carr"><button class="flecha ant" data-mov="-1" aria-label="Anteriores"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M9 1 3 7l6 6" fill="none" stroke="#14213D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="pista" id="destacados" tabindex="0"></div>
   <button class="flecha sig" data-mov="1" aria-label="Siguientes"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="m3 1 6 6-6 6" fill="none" stroke="#14213D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></section>
 
-<section class="sec tinte" id="combos"><div class="wrap">
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="encab"><h2>Así se vive en el club</h2><p class="sub-h">Tocá una foto para ver el producto</p></div>
+  <div class="mosaico" id="mosaico"></div>
+</div></section>
+
+<section class="sec tinte huellas" id="combos"><div class="wrap">
   <div class="encab"><h2>Combos armados: llevás todo junto y ahorrás 8%</h2></div>
   <div class="combos" id="lista-combos"></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
+  <div class="duo">
+    <button data-ver='{"esp":"perro"}'><img src="prod/a13b.jpg" alt="" loading="lazy"><span><small>16 productos</small><b>Para perros</b><i class="btn btn-blanco btn-chico">Ver todo</i></span></button>
+    <button data-ver='{"esp":"gato"}'><img src="prod/a6b.jpg" alt="" loading="lazy"><span><small>11 productos</small><b>Para gatos</b><i class="btn btn-maiz btn-chico">Ver todo</i></span></button>
+  </div>
   <div class="encab"><h2>Comprá por mascota</h2>
     <div class="tabs" role="tablist" aria-label="Comprá por mascota">
       <button class="tab" role="tab" data-tab="perro" aria-selected="true">Perros</button>
@@ -595,7 +659,7 @@ footer .fiscal{font-size:12.5px;margin-top:10px;line-height:1.5}
   <button class="flecha sig" data-mov="1" aria-label="Siguientes"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="m3 1 6 6-6 6" fill="none" stroke="#14213D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </div></section>
 
-<section class="sec tinte" id="envios"><div class="wrap envio-sec">
+<section class="sec tinte huellas" id="envios"><div class="wrap envio-sec">
   <div class="intro"><h2>¿Cuánto sale y cuándo llega?</h2><p>Poné tu código postal y te decimos el costo y la fecha estimada antes de pagar.</p>
     <ul><li>Gratis en compras desde $50.000</li><li>Te pasamos el seguimiento por WhatsApp</li><li>Si llega mal o no es lo que esperabas, lo cambiamos</li></ul></div>
   <div class="calc">
@@ -790,7 +854,7 @@ function tarjeta(x){
   <h3><button data-qv="${x.id}">${esc(x.n)}</button></h3>
   <div class="precio">${plata(x.p)}</div>
   <div class="llega">${gratis?"Envío gratis":"&nbsp;"}</div>
-  <button class="btn btn-noche" data-act="agregar" data-id="${x.id}">Agregar<span class="largo">&nbsp;al carrito</span></button></article>`;
+  <button class="btn btn-noche" data-act="agregar" data-id="${x.id}">Agregar<span class="largo">al carrito</span></button></article>`;
 }
 function filtrados(){
   const q=F.q.trim().toLowerCase();
@@ -819,9 +883,10 @@ function ver(f){
   F={esp:l(f.esp),cat:l(f.cat),q:f.q||"",ord:F.ord};
   $("#q").value=F.q;lateral();listas();$("#catalogo").scrollIntoView();
 }
+$("#mosaico").innerHTML=["a4","a1","a9","a16","a11","a17"].map(id=>{const x=prod(id);return `<button data-qv="${id}"><img src="prod/${id}b.jpg" alt="${esc(x.n)} en uso" loading="lazy"><span>${esc(x.n)}<b>${plata(x.p)}</b></span></button>`}).join("");
 const sumaC=c=>c.ids.reduce((s,id)=>s+prod(id).p,0);
 $("#lista-combos").innerHTML=COMBOS.map(c=>{const s=sumaC(c);
-  return `<article class="combo"><div class="fotos">${c.ids.map(id=>`<img src="prod/${id}.jpg" alt="" loading="lazy">`).join("")}<span class="sello"><span><big>8%</big>OFF</span></span></div>
+  return `<article class="combo"><div class="fotos"><img class="uso" src="prod/${c.ids[0]}b.jpg" alt="" loading="lazy"><div class="mini-c">${c.ids.map(id=>`<img src="prod/${id}.jpg" alt="">`).join("")}</div><span class="sello"><span><big>8%</big>OFF</span></span></div>
   <div class="cuerpo"><h3>${c.n}</h3><ul>${c.ids.map(id=>`<li>${esc(prod(id).n)}</li>`).join("")}</ul>
   <div class="precio">${plata(s*(1-COMBO))}<s>${plata(s)}</s></div><div class="ahorro">Ahorrás ${plata(s*COMBO)}${s*(1-COMBO)>=MIN_GRATIS?" y el envío es gratis":""}</div>
   <button class="btn btn-rojo" data-act="combo" data-id="${c.id}">Agregar el combo</button></div></article>`}).join("");
@@ -985,7 +1050,7 @@ document.addEventListener("click",e=>{
   if(a=="ir-tienda"){abrir(false);$("#catalogo").scrollIntoView()}
   if(a=="agregar"){
     const x=prod(t.dataset.id);sumar(x.id);
-    t.textContent="Agregado";setTimeout(()=>{t.isConnected&&(t.innerHTML='Agregar<span class="largo">&nbsp;al carrito</span>')},1400);
+    t.textContent="Agregado";setTimeout(()=>{t.isConnected&&(t.innerHTML='Agregar<span class="largo">al carrito</span>')},1400);
     const f=totales().falta;avisar("Agregado al carrito",f?`${x.n} · te faltan ${plata(f)} para el envío gratis`:`${x.n} · ya tenés envío gratis`,`prod/${x.id}.jpg`);
   }
   if(a=="combo"){const c=COMBOS.find(k=>k.id==t.dataset.id);c.ids.forEach(id=>{if(!carrito.some(l=>l.id==id))carrito.push({id,q:1})});hecho=null;carro();abrir(true)}
