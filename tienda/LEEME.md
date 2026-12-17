@@ -19,3 +19,8 @@ Sitio estático (`index.html`, `img/`, `prod/`, `vid/`) con una función de Verc
 
 - El asistente de la página responde con reglas escritas en `index.html` (función `chatResponder`). No usa ningún servicio externo ni clave.
 - El recomendador elige tres productos según mascota, tamaño, edad y necesidad (tabla `REC`).
+
+## Páginas para anuncios y lista de espera
+
+- `l/<nombre>.html`: página corta para llevar tráfico de anuncios (pretal, fuente, bolso y alfombra olfativa). El botón manda a `/?comprar=<nombre>`, que agrega el producto y abre el carrito, y conserva las etiquetas `utm_*` del anuncio. No se indexan en Google.
+- `espera.html`: lista de espera con 10% para la primera compra. Guarda en `/api/espera`; si falla, avisa que no se anotó.

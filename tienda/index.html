@@ -1311,6 +1311,8 @@ document.addEventListener("click",e=>{const c=e.target.closest("[data-chat]");if
 
 /* ---------- enlace directo a un producto: /?producto=pretal-antitirones ---------- */
 (function(){const q=new URLSearchParams(location.search).get("producto");if(!q)return;const x=P.find(k=>slug(k.n)==q||k.id==q);if(x)setTimeout(()=>abrirQv(x.id),200)})();
+/* desde una página de anuncio: /?comprar=pretal-antitirones lo agrega y abre el carrito */
+(function(){const q=new URLSearchParams(location.search).get("comprar");if(!q)return;const x=P.find(k=>slug(k.n)==q);if(!x)return;if(!carrito.some(l=>l.id==x.id))carrito.push({id:x.id,q:1});hecho=null;carro();setTimeout(()=>abrir(true),200)})();
 
 /* ---------- datos de contacto de la tienda ---------- */
 if(TIENDA.wa){$("#ay-wa").hidden=false;$("#globo").textContent="Escribinos por WhatsApp";const li=$("#pie-wa");li.hidden=false;li.innerHTML=`<button data-act="wa">WhatsApp de atención</button>`}
