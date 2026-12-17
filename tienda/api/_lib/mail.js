@@ -23,13 +23,13 @@ function marco(titulo, cuerpo) {
   <div style="border:1px solid #e3e5ee;border-top:0;padding:18px;border-radius:0 0 12px 12px"><h2 style="margin:0 0 12px;font-size:20px">${esc(titulo)}</h2>${cuerpo}</div></div>`;
 }
 
-async function enviar({ para, asunto, html, responderA }) {
+async function enviar({ para, asunto, html, texto, responderA }) {
   const t = smtp();
   if (!t || !para) {
     console.log("[mail no enviado]", para || "(sin destinatario)", asunto);
     return false;
   }
-  await t.sendMail({ from: `"Cucha Club" <${process.env.SMTP_USER}>`, to: para, subject: asunto, html, replyTo: responderA || process.env.AVISOS_A || undefined });
+  await t.sendMail({ from: `"Cucha Club" <${process.env.SMTP_USER}>`, to: para, subject: asunto, html, text: texto || undefined, replyTo: responderA || process.env.AVISOS_A || undefined });
   return true;
 }
 

@@ -27,7 +27,7 @@ Variables de entorno en Vercel:
 | `ADMIN_KEY` | Clave del panel, 12 caracteres o más. |
 | `SITE_URL` | Dirección pública del sitio (para los links de los mails y el aviso de Mercado Pago). |
 | `CRON_SECRET`, `MP_WEBHOOK_SECRET` | Opcionales: protegen el resumen diario y verifican la firma de Mercado Pago. |
-| `AUTO_CLIENTE=1` | Prende los mails al cliente (confirmación, en camino, entregado). Apagado por defecto. |
+| `AUTO_CLIENTE=0` | Apaga los mails al cliente (confirmación, en camino, entregado). Prendidos por defecto. |
 | `AUTO_PROVEEDOR=1` | Prende el mail de la orden de compra a los proveedores que tengan `mail` en `_proveedores.json`. Apagado por defecto. |
 
 Lo que todavía no es automático: pagarle al proveedor (transferencia) y pedir la moto. Ningún servicio de motos de Argentina publica una API abierta; Moova y PedidosYa Envíos la dan al abrir cuenta de empresa. Cuando haya credenciales, se agrega en `procesar.js` donde se arma la lista de entregas.

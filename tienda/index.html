@@ -1046,6 +1046,7 @@ $("#fiscal").textContent=[TIENDA.razon,TIENDA.cuit&&"CUIT "+TIENDA.cuit,TIENDA.d
 if(cp){const x=envioTxt(cp);$("#cp-home").value=cp;const o=$("#cp-home-r");o.className="cp-r "+(x.ok?"ok":"mal");o.innerHTML=x.t}
 
 lateral();listas();
+(function(){const k=location.hash.slice(1);if(PAG[k]){history.replaceState(null,"",location.pathname+location.search);abrirPag(k)}})();
 (function(){const q=new URLSearchParams(location.search),s=q.get("seguir");if(!s)return;history.replaceState(null,"",location.pathname);
   $("#n-pedido").value=s;$("#seguimiento").scrollIntoView();$("#f-seguir").requestSubmit()})();
 (function(){const q=new URLSearchParams(location.search),p=q.get("pago");if(!p)return;const ref=esc(q.get("pedido")||"");
