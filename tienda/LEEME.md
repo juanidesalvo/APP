@@ -24,3 +24,9 @@ Sitio estático (`index.html`, `img/`, `prod/`, `vid/`) con una función de Verc
 
 - `l/<nombre>.html`: página corta para llevar tráfico de anuncios (pretal, bolso y alfombra olfativa; la fuente se sacó porque no tiene proveedor confirmado). El botón manda a `/?comprar=<nombre>`, que agrega el producto y abre el carrito, y conserva las etiquetas `utm_*` del anuncio. No se indexan en Google.
 - `espera.html`: lista de espera con 10% para la primera compra. Guarda en `/api/espera`; si falla, avisa que no se anotó.
+
+## Catálogo de arranque (18/12)
+
+- 9 productos que se venden sueltos y 2 complementos (bebedero y chapita) que solo van dentro de combos: constante `SOLO` en `index.html`.
+- 8 combos con 8 %. El descuento se aplica una sola vez por producto aunque esté en dos combos; la misma regla está en `index.html` (`totales`) y en `api/pagar.js` (`calcular`).
+- Las fichas usan los datos reales de cada aviso donde se compra. Las fotos siguen siendo ilustrativas.
