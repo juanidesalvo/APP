@@ -73,14 +73,15 @@ function mailResena(p, sitio) {
 function mailRecompra(p, sitio, cfg, codigo) {
   const nombre = esc(primerNombre(p));
   const ya = new Set(p.items.map((i) => i.id));
-  const sug = cfg.sugeridos.filter((id) => !ya.has(id));
+  // Sugeridos que existan en el catálogo y no haya comprado; si quedan menos de 3, se completa con los más elegidos.
+  const sug = [...new Set([...cfg.sugeridos, ...RECOMPRA.otros.sugeridos])].filter((id) => PRODUCTOS[id] && (!ya.has(id) || id === "a15")).slice(0, 3);
   return {
     asunto: `${nombre ? nombre + ", u" : "U"}n 10 % para lo que sigue`,
     html: plantilla({
       asunto: "Un 10 % para lo que sigue", previa: "Elegimos algo que combina con lo que compraste, y te dejamos un descuento.", sitio, baja: linkBaja(sitio, p.cliente.mail),
       fondo: C.rojo, tinta: "#ffffff", etiqueta: "Para vos", titulo: "¿Cómo le va con lo nuevo?",
       bajada: `Hace un tiempo te llevamos ${esc(p.items[0].t.toLowerCase())}${p.items.length > 1 ? " y más" : ""}. Esperamos que lo estén disfrutando.`,
-      cuerpo: fila(`<div style="font-size:15px;line-height:22px;color:${C.noche}">${esc(cfg.motivo)}</div>${tarjetas(sug.length ? sug : RECOMPRA.otros.sugeridos, sitio)}
+      cuerpo: fila(`<div style="font-size:15px;line-height:22px;color:${C.noche}">${esc(cfg.motivo)}</div>${sug.length ? tarjetas(sug, sitio) : ""}
         ${codigo ? cajaCupon(codigo, "Tu 10 % de descuento, válido por 15 días:") : ""}`),
     }),
   };

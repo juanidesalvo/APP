@@ -1,13 +1,15 @@
 {
-  "_nota": "Días desde la compra para el mail de recompra, motivo y productos sugeridos. Los que no están usan 'otros'.",
-  "a1": { "dias": 45, "motivo": "Con la fuente andando, el agua fresca ya es costumbre. Para que también la tenga cuando salen:", "sugeridos": ["a19", "a3", "a2"] },
-  "a2": { "dias": 45, "motivo": "Con las comidas resueltas, lo que más se pide después es el agua siempre limpia:", "sugeridos": ["a1", "a3", "a19"] },
-  "a13": { "dias": 45, "motivo": "Si ya salen a pasear todos los días, esto hace los paseos más fáciles:", "sugeridos": ["a19", "a20", "a12"] },
-  "a15": { "dias": 30, "motivo": "Los juguetes de los que más muerden se gastan. Para que no se aburra:", "sugeridos": ["a16", "a17", "a15"] },
-  "a16": { "dias": 45, "motivo": "Si le gustó buscar premios en la alfombra, estos lo mantienen entretenido:", "sugeridos": ["a15", "a17"] },
-  "a17": { "dias": 45, "motivo": "Después de tanto juego, un buen lugar para descansar:", "sugeridos": ["a4", "a15"] },
-  "a18": { "dias": 60, "motivo": "Para seguir con el cuidado en casa:", "sugeridos": ["a4", "a20"] },
-  "a7": { "dias": 45, "motivo": "Para que el rincón del gato quede completo:", "sugeridos": ["a6", "a5", "a1"] },
-  "a5": { "dias": 60, "motivo": "Si la cama cueva le gustó, mirá lo que más eligen los gatos:", "sugeridos": ["a6", "a1", "a7"] },
-  "otros": { "dias": 60, "motivo": "Lo que más eligen otros clientes:", "sugeridos": ["a1", "a13", "a16"] }
+  "_nota": "Días desde la compra para el mail de recompra, motivo y productos sugeridos (ids de _productos.json). Los que no están usan 'otros'. Un id que no exista en el catálogo se saltea.",
+  "a2": { "dias": 45, "motivo": "Con las comidas resueltas, lo que más se pide después es para los paseos:", "sugeridos": ["a19", "a13", "a20"] },
+  "a10": { "dias": 60, "motivo": "Para que los viajes juntos sean más cómodos:", "sugeridos": ["a19", "a20", "a22"] },
+  "a13": { "dias": 45, "motivo": "Si ya salen a pasear todos los días, esto hace los paseos más fáciles:", "sugeridos": ["a21", "a19", "a24"] },
+  "a15": { "dias": 30, "motivo": "Los juguetes de los que más muerden se gastan. Para que no se aburra:", "sugeridos": ["a15", "a24", "a22"] },
+  "a18": { "dias": 60, "motivo": "Para seguir con el cuidado en casa:", "sugeridos": ["a23", "a22", "a15"] },
+  "a19": { "dias": 45, "motivo": "Para completar el kit de paseo:", "sugeridos": ["a21", "a24", "a20"] },
+  "a20": { "dias": 60, "motivo": "Con la chapita puesta, esto completa la salida:", "sugeridos": ["a13", "a21", "a19"] },
+  "a21": { "dias": 45, "motivo": "Para los paseos largos:", "sugeridos": ["a19", "a24", "a20"] },
+  "a22": { "dias": 45, "motivo": "Para que la pase bien en casa:", "sugeridos": ["a23", "a15", "a2"] },
+  "a23": { "dias": 60, "motivo": "Para el descanso y el juego en casa:", "sugeridos": ["a22", "a15", "a18"] },
+  "a24": { "dias": 30, "motivo": "Si están entrenando, estos ayudan:", "sugeridos": ["a15", "a13", "a21"] },
+  "otros": { "dias": 60, "motivo": "Lo que más eligen otros clientes:", "sugeridos": ["a13", "a15", "a19", "a2", "a20"] }
 }
