@@ -688,7 +688,7 @@ a.cat{text-decoration:none}
   <button class="cat" data-ver='{"cat":"comer"}'><img src="prod/a2b.jpg" alt="" loading="lazy"><span>Comederos</span></button>
   <button class="cat" data-ver='{"cat":"juego"}'><img src="img/c-juego.jpg" alt="" loading="lazy"><span>Juguetes</span></button>
   <button class="cat" data-ver='{"cat":"higiene"}'><img src="prod/a18b.jpg" alt="" loading="lazy"><span>Higiene</span></button>
-  <a class="cat" href="#combos"><img src="prod/a19b.jpg" alt="" loading="lazy"><span>Combos</span></a>
+  <a class="cat" href="#combos"><img src="prod/c4.jpg" alt="" loading="lazy"><span>Combos</span></a>
 </div></div></section>
 
 <div class="cinta-m" aria-hidden="true"><div><span>Envío gratis desde $50.000</span><i></i><span>10% OFF con HOLA10</span><i></i><span>10 días para devolverlo</span><i></i><span>Pagá con Mercado Pago</span><i></i><span>Combos con 8% OFF</span><i></i><span>Envío gratis desde $50.000</span><i></i><span>10% OFF con HOLA10</span><i></i><span>10 días para devolverlo</span><i></i><span>Pagá con Mercado Pago</span><i></i><span>Combos con 8% OFF</span><i></i></div></div>
@@ -988,7 +988,7 @@ function ver(f){
 $("#mosaico").innerHTML=["a13","a23","a15","a2","a22","a10"].map(id=>{const x=prod(id);return `<button data-qv="${id}"><img src="prod/${id}b.jpg" alt="${esc(x.n)} en uso" loading="lazy"><span>${esc(x.n)}<b>${plata(x.p)}</b></span></button>`}).join("");
 const sumaC=c=>c.ids.reduce((s,id)=>s+prod(id).p,0);
 $("#lista-combos").innerHTML=COMBOS.map(c=>{const s=sumaC(c);
-  return `<article class="combo"><div class="fotos"><img class="uso" src="prod/${c.f}b.jpg" alt="" loading="lazy"><div class="mini-c">${c.ids.map(id=>`<img src="prod/${id}.jpg" alt="">`).join("")}</div><span class="sello"><span><big>8%</big>OFF</span></span></div>
+  return `<article class="combo"><div class="fotos"><img class="uso" src="prod/${c.id}.jpg" alt="" loading="lazy"><div class="mini-c">${c.ids.map(id=>`<img src="prod/${id}.jpg" alt="">`).join("")}</div><span class="sello"><span><big>8%</big>OFF</span></span></div>
   <div class="cuerpo"><h3>${c.n}</h3><ul>${c.ids.map(id=>`<li>${esc(prod(id).n)}</li>`).join("")}</ul>
   <div class="precio">${plata(s*(1-COMBO))}<s>${plata(s)}</s></div><div class="ahorro">Ahorrás ${plata(s*COMBO)}${s*(1-COMBO)>=MIN_GRATIS?" y el envío es gratis":""}</div>
   <button class="btn btn-rojo" data-act="combo" data-id="${c.id}">Agregar el combo</button></div></article>`}).join("");
