@@ -4,7 +4,7 @@
 const PRODUCTOS = require("./_productos.json");
 const db = require("./_lib/db");
 const cupones = require("./_lib/cupones");
-const MIN_GRATIS = 50000, COMBO = 0.08, CUPONES = cupones.FIJOS;
+const MIN_GRATIS = 50000, COMBO = 0.08, CUPONES = { HOLA10: 0.1 };
 const COMBOS = [
   { n: "Paseo completo", ids: ["a13", "a19", "a20"] },
   { n: "Gato feliz", ids: ["a1", "a5", "a7"] },
@@ -40,8 +40,7 @@ function calcular(pedidos, cupon, cp) {
     const k = Math.min(...c.ids.map((id) => cant[id] || 0));
     if (k > 0) dCombo += k * c.ids.reduce((s, id) => s + PRODUCTOS[id].p, 0) * COMBO;
   }
-  // cupon puede ser la tasa ya validada (0.1) o el código fijo (HOLA10).
-  const cup = typeof cupon === "number" ? cupon : CUPONES[String(cupon || "").toUpperCase()] || 0;
+  const cup = CUPONES[String(cupon || "").toUpperCase()] || 0;
   const desc = Math.round(Math.max(dCombo, sub * cup));
   const neto = sub - desc;
   const envio = neto >= MIN_GRATIS ? 0 : z.c;
@@ -69,7 +68,9 @@ module.exports = async (req, res) => {
   let cup = { tasa: 0, cupon: "" };
   try { cup = await cupones.validar(body.cupon, cliente.mail); } catch (e) { console.error("cupon", e.message); cup = { error: "No pudimos revisar el cupón. Sacalo o probá de nuevo en un rato." }; }
   if (cup.error) return res.status(400).json({ error: cup.error });
-  const k = calcular(Array.isArray(body.items) ? body.items.slice(0, 40) : [], cup.tasa, cliente.cp);
+  // Los cupones de referidos y premios se validaron recién contra la base: se suman a la lista para este cálculo.
+  if (cup.cupon) CUPONES[cup.cupon] = cup.tasa;
+  const k = calcular(Array.isArray(body.items) ? body.items.slice(0, 40) : [], cup.cupon, cliente.cp);
   const o = body.origen || {};
   const origen = o.s || o.c ? { fuente: texto(o.s, 40), campana: texto(o.c, 80), anuncio: texto(o.n, 80) } : null;
   if (k.error) return res.status(400).json({ error: k.error });
