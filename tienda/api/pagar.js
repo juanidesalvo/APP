@@ -4,10 +4,14 @@
 const PRODUCTOS = require("./_productos.json");
 const MIN_GRATIS = 50000, COMBO = 0.08, CUPONES = { HOLA10: 0.1 };
 const COMBOS = [
+  { n: "Perro feliz", ids: ["a15", "a18", "a13"] },
+  { n: "Cuidado en casa", ids: ["a2", "a18"] },
   { n: "Paseo completo", ids: ["a13", "a19", "a20"] },
-  { n: "Gato feliz", ids: ["a1", "a5", "a7"] },
-  { n: "Auto y viaje", ids: ["a11", "a8"] },
-  { n: "Jugar en casa", ids: ["a15", "a16"] },
+  { n: "Primer perro", ids: ["a13", "a15", "a20", "a19"] },
+  { n: "Verano fresco", ids: ["a22", "a15", "a19"] },
+  { n: "Adiestramiento", ids: ["a24", "a15", "a13"] },
+  { n: "Tarde en casa", ids: ["a23", "a15"] },
+  { n: "Paseo largo", ids: ["a21", "a13"] },
 ];
 
 const texto = (v, max) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max);
@@ -33,11 +37,13 @@ function calcular(pedidos, cupon, cp) {
   const z = zona(cp);
   if (!z) return { error: "El código postal no es válido." };
   const sub = ids.reduce((s, id) => s + PRODUCTOS[id].p * cant[id], 0);
-  let dCombo = 0;
+  // 8 % sobre cada producto que forma parte de algún combo completo. Un producto que está en dos combos se descuenta una sola vez.
+  const enCombo = {};
   for (const c of COMBOS) {
     const k = Math.min(...c.ids.map((id) => cant[id] || 0));
-    if (k > 0) dCombo += k * c.ids.reduce((s, id) => s + PRODUCTOS[id].p, 0) * COMBO;
+    if (k > 0) for (const id of c.ids) enCombo[id] = Math.max(enCombo[id] || 0, k);
   }
+  const dCombo = Object.keys(enCombo).reduce((s, id) => s + enCombo[id] * PRODUCTOS[id].p, 0) * COMBO;
   const cup = CUPONES[String(cupon || "").toUpperCase()] || 0;
   const desc = Math.round(Math.max(dCombo, sub * cup));
   const neto = sub - desc;
