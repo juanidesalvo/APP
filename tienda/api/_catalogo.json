@@ -1,0 +1,181 @@
+[
+ {
+  "id": "a15",
+  "slug": "juguete-rellenable-de-caucho",
+  "nombre": "Juguete rellenable de caucho",
+  "titulo": "Juguete rellenable de caucho para perros",
+  "resumen": "Juguete de caucho natural de 8 cm para rellenar con alimento o premios. Entretiene a perros chicos y medianos. Envío a domicilio.",
+  "descripcion": "De caucho natural. Lo rellenás con premios y lo entretiene un buen rato mientras muerde y juega. Rebota para cualquier lado.",
+  "para": "Perros chicos y medianos",
+  "medidas": "8 cm de alto x 5 cm · 135 g",
+  "detalles": [
+   "Caucho natural",
+   "Se rellena con premios",
+   "Rebote irregular",
+   "Para perros chicos y medianos"
+  ],
+  "precio": 36990,
+  "mascota": "perro",
+  "categoria": "Juguetes",
+  "gcat": 5
+ },
+ {
+  "id": "a18",
+  "slug": "lima-electrica-de-unas",
+  "nombre": "Lima eléctrica de uñas",
+  "titulo": "Lima eléctrica de uñas para perros y gatos",
+  "resumen": "Lima eléctrica portátil y recargable por USB. Lima las uñas de a poco, sin riesgo de cortar de más.",
+  "descripcion": "Lima las uñas de a poco, sin el riesgo de cortar de más. Se carga por USB y trae el cable.",
+  "para": "Perros y gatos de tamaño mediano",
+  "medidas": "13 cm de largo · recargable por USB",
+  "detalles": [
+   "Recargable por USB",
+   "Incluye el cable",
+   "Para perros y gatos",
+   "Lima de a poco, sin cortar de más"
+  ],
+  "precio": 31990,
+  "mascota": "ambos",
+  "categoria": "Higiene",
+  "gcat": 2
+ },
+ {
+  "id": "a13",
+  "slug": "pretal-acolchado-con-correa",
+  "nombre": "Pretal acolchado con correa",
+  "titulo": "Pretal acolchado con correa, talle S",
+  "resumen": "Pretal talle S de malla acolchada, ajustable, con correa de 115 cm incluida. Para perros chicos y gatos. Envío a domicilio.",
+  "descripcion": "Reparte la fuerza en el pecho en vez del cuello, para pasear más cómodos. Es de malla acolchada que respira, ajustable y viene con su correa.",
+  "para": "Perros chicos y gatos (talle S)",
+  "medidas": "Talle S, ajustable · correa de 115 x 1,5 cm",
+  "detalles": [
+   "Malla acolchada y transpirable",
+   "Ajustable",
+   "Detalle reflectante",
+   "Incluye correa de 115 cm"
+  ],
+  "precio": 25990,
+  "mascota": "ambos",
+  "categoria": "Paseo y viaje",
+  "gcat": 2
+ },
+ {
+  "id": "a2",
+  "slug": "comedero-automatico-con-temporizador",
+  "nombre": "Comedero automático con temporizador",
+  "titulo": "Comedero automático con temporizador",
+  "resumen": "Plato con tapa y temporizador de hasta 48 horas, 400 ml. Deja una comida servida para gatos y perros chicos aunque no estés.",
+  "descripcion": "Un plato con tapa que se abre a la hora que programes, hasta 48 horas después. Deja servida una comida aunque no estés en casa.",
+  "para": "Gatos y perros chicos",
+  "medidas": "400 ml (160 g de alimento) · 21 x 13 x 7 cm",
+  "detalles": [
+   "Temporizador de hasta 48 horas",
+   "Una comida programada",
+   "Base antideslizante",
+   "Se desarma para lavar",
+   "Usa 1 pila AA, no incluida"
+  ],
+  "precio": 61990,
+  "mascota": "ambos",
+  "categoria": "Comederos",
+  "gcat": 2
+ },
+ {
+  "id": "a10",
+  "slug": "bolso-transportador",
+  "nombre": "Bolso transportador",
+  "titulo": "Bolso transportador para gatos y perros chicos",
+  "resumen": "Bolso transportador de 35 x 22 cm para mascotas de hasta 4 kg. Liviano, impermeable, con ventilación y apto para cabina de avión.",
+  "descripcion": "Blando y liviano, con ventilación de malla. Para ir al veterinario, de paseo o de viaje con mascotas chicas.",
+  "para": "Gatos y perros de hasta 4 kg",
+  "medidas": "35 x 22 cm · pesa 764 g",
+  "detalles": [
+   "Hasta 4 kg",
+   "Ventilación de malla",
+   "Impermeable",
+   "Apto para cabina de avión"
+  ],
+  "precio": 45990,
+  "mascota": "ambos",
+  "categoria": "Paseo y viaje",
+  "gcat": 2
+ },
+ {
+  "id": "a23",
+  "slug": "cubre-sillon-de-un-cuerpo",
+  "nombre": "Cubre sillón de un cuerpo",
+  "titulo": "Cubre sillón de un cuerpo para mascotas",
+  "resumen": "Funda de loneta impermeable de 65 cm de ancho para sillón de un cuerpo. Protege de pelos y rasguños y va al lavarropas.",
+  "descripcion": "Una funda de loneta impermeable que protege el sillón de pelos, barro y rasguños. Va al lavarropas.",
+  "para": "Sillones de un cuerpo",
+  "medidas": "65 cm de ancho",
+  "detalles": [
+   "Para sillón de un cuerpo",
+   "Loneta impermeable",
+   "Apto lavarropas",
+   "Una funda, sin ajuste"
+  ],
+  "precio": 44990,
+  "mascota": "ambos",
+  "categoria": "Para la casa",
+  "gcat": 2
+ },
+ {
+  "id": "a22",
+  "slug": "manta-refrescante",
+  "nombre": "Manta refrescante",
+  "titulo": "Manta refrescante para perros y gatos",
+  "resumen": "Manta refrescante de 60 x 40 cm con gel refrigerante, para perros chicos y gatos en los días de calor.",
+  "descripcion": "Una manta con gel refrigerante para que se eche en los días de calor.",
+  "para": "Perros chicos y gatos",
+  "medidas": "60 x 40 cm",
+  "detalles": [
+   "Gel refrigerante",
+   "60 x 40 cm",
+   "Para perros y gatos"
+  ],
+  "precio": 31990,
+  "mascota": "ambos",
+  "categoria": "Para la casa",
+  "gcat": 2
+ },
+ {
+  "id": "a24",
+  "slug": "rinonera-porta-premios",
+  "nombre": "Riñonera porta premios",
+  "titulo": "Riñonera porta premios para adiestramiento",
+  "resumen": "Riñonera para llevar los premios a mano en el paseo y el adiestramiento de tu perro. Se ajusta a la cintura.",
+  "descripcion": "Llevás los premios a mano para el paseo y el adiestramiento, sin llenarte los bolsillos.",
+  "para": "Para quien pasea o adiestra a su perro",
+  "medidas": "Correa ajustable a la cintura",
+  "detalles": [
+   "Acceso rápido a los premios",
+   "Bolsillo con cierre",
+   "Correa ajustable"
+  ],
+  "precio": 24990,
+  "mascota": "perro",
+  "categoria": "Paseo y viaje",
+  "gcat": 5
+ },
+ {
+  "id": "a21",
+  "slug": "correa-retractil-de-5-metros",
+  "nombre": "Correa retráctil de 5 metros",
+  "titulo": "Correa retráctil de 5 metros para perros",
+  "resumen": "Correa retráctil de 5 metros para perros de hasta 30 kg. Se extiende para que explore y se recoge sola.",
+  "descripcion": "Se extiende hasta 5 metros para que explore con libertad y se recoge sola. Tiene botón de freno.",
+  "para": "Perros de hasta 30 kg",
+  "medidas": "5 metros de largo",
+  "detalles": [
+   "5 metros",
+   "Para perros de hasta 30 kg",
+   "Cinta de nailon",
+   "Botón de freno"
+  ],
+  "precio": 19990,
+  "mascota": "perro",
+  "categoria": "Paseo y viaje",
+  "gcat": 5
+ }
+]
