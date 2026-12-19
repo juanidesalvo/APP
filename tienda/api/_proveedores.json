@@ -1,0 +1,20 @@
+{
+  "proveedores": {
+    "m-once": {
+      "nombre": "M-Once",
+      "whatsapp": "5491131102366",
+      "mail": "",
+      "retiro": "",
+      "modo": "lote",
+      "minimo": 100000,
+      "max_dias": 3,
+      "nota": "Mínimo $100.000 pagando por transferencia y retirando en el local de Once ($50.000 en efectivo, $150.000 con envío). No hace dropshipping."
+    }
+  },
+  "productos": {
+    "a10": { "prov": "m-once", "codigo": "820497", "t": "Bolso transparente chico", "costo": 21650 },
+    "a1": { "prov": "m-once", "codigo": "996891", "t": "Fuente bebedero automático 1.5L", "costo": 12280 },
+    "a16": { "prov": "m-once", "codigo": "904804", "t": "Juego de olfato", "costo": 7780 },
+    "a13": { "prov": "m-once", "codigo": "105124", "t": "Pretal acolchado 4.0", "costo": 12350 }
+  }
+}

@@ -2,6 +2,8 @@
 // La credencial se lee de la variable de entorno MP_ACCESS_TOKEN; nunca va en el código.
 // Precios, combos, cupones y envío se calculan acá: nunca se confía en lo que manda el navegador.
 const PRODUCTOS = require("./_productos.json");
+const db = require("./_lib/db");
+const cupones = require("./_lib/cupones");
 const MIN_GRATIS = 50000, COMBO = 0.08, CUPONES = { HOLA10: 0.1 };
 const COMBOS = [
   { n: "Perro feliz", ids: ["a15", "a18", "a13"] },
@@ -70,13 +72,34 @@ module.exports = async (req, res) => {
   if (!cliente.nombre || !cliente.dir || !cliente.barrio || !cliente.wa || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cliente.mail))
     return res.status(400).json({ error: "Faltan datos de entrega o el mail no es válido." });
 
-  const k = calcular(Array.isArray(body.items) ? body.items.slice(0, 40) : [], body.cupon, cliente.cp);
+  let cup = { tasa: 0, cupon: "" };
+  try { cup = await cupones.validar(body.cupon, cliente.mail); } catch (e) { console.error("cupon", e.message); cup = { error: "No pudimos revisar el cupón. Sacalo o probá de nuevo en un rato." }; }
+  if (cup.error) return res.status(400).json({ error: cup.error });
+  // Los cupones de referidos y premios se validaron recién contra la base: se suman a la lista para este cálculo.
+  if (cup.cupon) CUPONES[cup.cupon] = cup.tasa;
+  const k = calcular(Array.isArray(body.items) ? body.items.slice(0, 40) : [], cup.cupon, cliente.cp);
+  const o = body.origen || {};
+  const origen = o.s || o.c ? { fuente: texto(o.s, 40), campana: texto(o.c, 80), anuncio: texto(o.n, 80) } : null;
   if (k.error) return res.status(400).json({ error: k.error });
 
   const pedido = "CC-" + Date.now().toString(36).toUpperCase();
   const sitio = process.env.SITE_URL || `https://${req.headers["x-forwarded-host"] || req.headers.host}`;
   const vuelta = (estado) => `${sitio}/?pago=${estado}&pedido=${pedido}`;
   const entrega = `${cliente.nombre} | ${cliente.wa} | ${cliente.dir}, ${cliente.barrio} (CP ${cliente.cp})`;
+
+  // El pedido se guarda antes de cobrar; cuando Mercado Pago avisa el pago, pasa a "pagado" y arranca el circuito.
+  if (db.hayBase()) {
+    try {
+      await db.insertar("cc_pedidos", {
+        id: pedido, cliente, total: k.total, envio_cobrado: k.envio, cupon: cup.cupon || null, origen,
+        items: k.items.filter((i) => PRODUCTOS[i.id]).map((i) => ({ id: i.id, t: i.title, q: i.quantity, p: i.unit_price })),
+        historial: db.nota([], `Pedido creado${k.desc ? `, descuento ${k.desc}` : ""}`),
+      });
+    } catch (e) {
+      console.error("No se pudo guardar el pedido", pedido, e.message);
+      return res.status(503).json({ error: "No pudimos registrar el pedido. No se cobró nada. Probá de nuevo en un rato." });
+    }
+  }
 
   const r = await fetch("https://api.mercadopago.com/checkout/preferences", {
     method: "POST",
@@ -88,8 +111,9 @@ module.exports = async (req, res) => {
       auto_return: "approved",
       // Se ve en el detalle del cobro en Mercado Pago: número de pedido y a dónde entregar.
       external_reference: `${pedido} | ${entrega}`.slice(0, 256),
-      metadata: { pedido, ...cliente, descuento: k.desc, cupon: texto(body.cupon, 20) },
+      metadata: { pedido, ...cliente, descuento: k.desc, cupon: cup.cupon },
       statement_descriptor: "CUCHA CLUB",
+      notification_url: `${sitio}/api/mp-webhook?source_news=webhooks`,
     }),
   });
   const j = await r.json().catch(() => ({}));
