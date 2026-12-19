@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
   if (tipo !== "payment" || !id) return res.status(200).json({ ok: true, ignorado: true });
   if (!firmaValida(req, id)) return res.status(401).json({ error: "firma inválida" });
 
-  const r = await fetch(`https://api.mercadopago.com/v1/payments/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}` } });
+  const r = await fetch(`https://api.mercadopago.com/v1/payments/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN || process.env.MP}` } });
   if (!r.ok) return res.status(502).json({ error: "no se pudo consultar el pago" }); // Mercado Pago reintenta
   const pago = await r.json();
   const pedidoId = (pago.metadata && pago.metadata.pedido) || String(pago.external_reference || "").split(" | ")[0];
