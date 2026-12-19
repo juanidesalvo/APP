@@ -62,7 +62,8 @@ function calcular(pedidos, cupon, cp) {
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "Método no permitido." });
-  const token = process.env.MP_ACCESS_TOKEN;
+  // En Vercel la variable quedó guardada con el nombre corto MP; se aceptan los dos.
+  const token = process.env.MP_ACCESS_TOKEN || process.env.MP;
   if (!token) return res.status(503).json({ error: "El pago todavía no está habilitado. No se cobró nada." });
 
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
